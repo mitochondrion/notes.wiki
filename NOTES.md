@@ -43,7 +43,7 @@
   listener: nc -l [PORT] -v`
 ```
 
-###OSX kernel resources
+###Kernel resources (OSX only?)
 * Processes
 ```
   sysctl -a | grep maxproc
@@ -92,7 +92,7 @@ adb install [path to .apk]
 * `rm -rf [ProjectRoot]/.gradle`
 * `[ProjectRoot]/gradlew assemble`
 
-
+#SQL
 ###DB QUERIES
 * Most X of the Day
 ```
@@ -118,7 +118,7 @@ SELECT * FROM some_table WHERE some_column LIKE "%string to look for%"
 SELECT DISTINCT(DATE(date_column)), count(date_column) FROM some_table GROUP BY DATE(date_column)
 ```
 
-##GROOVY
+#GROOVY
 ###Object to JSON
 ```
   import groovy.json.*
@@ -131,7 +131,7 @@ SELECT DISTINCT(DATE(date_column)), count(date_column) FROM some_table GROUP BY 
   groovy.xml.XmlUtil.serialize(node).toString()
 ```
 
-##OSX
+#OSX
 ###Remote Login (SSH) Address
 ```
 dns-sd -B _ssh._tcp
