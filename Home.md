@@ -1,1 +1,1 @@
-[[NOTES|Brain dump]].
+[[Brain dump|NOTES]].
