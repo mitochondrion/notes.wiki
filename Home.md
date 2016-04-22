@@ -1,1 +1,1 @@
-Welcome to the notes wiki!
+Brain dump.
