@@ -93,7 +93,7 @@ adb install [path to .apk]
 * `[ProjectRoot]/gradlew assemble`
 
 #SQL
-###DB QUERIES
+##Examples
 * Most X of the Day
 ```
 SELECT X, count(X) FROM some_table WHERE some_condition AND date_column between '2016-04-01 00:00:00' and '2016-04-01 23:59:00' GROUP BY X ORDER BY COUNT(X) DESC
