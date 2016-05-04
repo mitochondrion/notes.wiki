@@ -118,6 +118,11 @@ SELECT * FROM some_table WHERE some_column LIKE "%string to look for%"
 SELECT DISTINCT(DATE(date_column)), count(date_column) FROM some_table GROUP BY DATE(date_column)
 ```
 
+#NODE
+###Debug
+* `npm install -g node-inspector`
+* `node-debug bin/www`
+
 #GROOVY
 ###Object to JSON
 ```
