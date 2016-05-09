@@ -92,6 +92,14 @@ adb install [path to .apk]
 * `rm -rf [ProjectRoot]/.gradle`
 * `[ProjectRoot]/gradlew assemble`
 
+###Fixing Logcat in Android Studio
+* Restart logcat (button on sidebar of Android Studio debugger panel)
+* Change the log level to Debug (or anything else) and back to Verbose.
+* Unplugging and plugging back in the device
+* Running `adb kill-server && adb start-server`
+* Close Android Studio and launch `ddms` on the command line.
+* Restart Android Studio
+
 #SQL
 ##Examples
 * Most X of the Day
