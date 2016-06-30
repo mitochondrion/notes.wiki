@@ -160,3 +160,18 @@ var activityIndicator : UIActivityIndicatorView = UIActivityIndicatorView(frame:
             view.addSubview(activityIndicator)
             activityIndicator.startAnimating()
 ```
+
+#UITest examples
+###Async assertions using NSPredicate
+```
+let firstCell = app.cells.elementBoundByIndex(0)
+
+let predicateExists = NSPredicate(format: "exists == 1")
+expectationForPredicate(predicateExists, evaluatedWithObject: firstCell, handler: nil)
+waitForExpectationsWithTimeout(5, handler: nil)
+
+let cells = app.cells
+let predicateGreaterThanZero = NSPredicate(format: "count > 0")
+expectationForPredicate(predicateGreaterThanZero, evaluatedWithObject: cells, handler: nil)
+waitForExpectationsWithTimeout(5, handler: nil)
+```
