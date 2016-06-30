@@ -149,3 +149,14 @@ SELECT DISTINCT(DATE(date_column)), count(date_column) FROM some_table GROUP BY 
 ```
 dns-sd -B _ssh._tcp
 ```
+
+#Swift
+###Activity Indicator
+```
+var activityIndicator : UIActivityIndicatorView = UIActivityIndicatorView(frame: CGRectMake(0,0, 50, 50)) as UIActivityIndicatorView
+            activityIndicator.center = self.view.center
+            activityIndicator.hidesWhenStopped = true
+            activityIndicator.activityIndicatorViewStyle = UIActivityIndicatorViewStyle.Gray
+            view.addSubview(activityIndicator)
+            activityIndicator.startAnimating()
+```
