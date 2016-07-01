@@ -67,6 +67,12 @@
 ```
   lsof | awk '{print $1}' | uniq -c | sort -rn | head`
 ```
+
+###OSX Remote Login (SSH) Address
+```
+dns-sd -B _ssh._tcp
+```
+
 ###Hammer Time
 ```
   while true; do ps aux | grep curl | wc -l; sleep .2; done
@@ -142,12 +148,6 @@ SELECT DISTINCT(DATE(date_column)), count(date_column) FROM some_table GROUP BY 
 ```
   import groovy.xml.XmlUtil
   groovy.xml.XmlUtil.serialize(node).toString()
-```
-
-#OSX
-###Remote Login (SSH) Address
-```
-dns-sd -B _ssh._tcp
 ```
 
 #Swift
