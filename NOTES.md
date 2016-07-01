@@ -153,12 +153,14 @@ dns-sd -B _ssh._tcp
 #Swift
 ###Activity Indicator
 ```
-var activityIndicator : UIActivityIndicatorView = UIActivityIndicatorView(frame: CGRectMake(0,0, 50, 50)) as UIActivityIndicatorView
-            activityIndicator.center = self.view.center
-            activityIndicator.hidesWhenStopped = true
-            activityIndicator.activityIndicatorViewStyle = UIActivityIndicatorViewStyle.Gray
-            view.addSubview(activityIndicator)
-            activityIndicator.startAnimating()
+var activityIndicator = UIActivityIndicatorView()
+func initializeActivityIndicator() {
+    activityIndicator.activityIndicatorViewStyle = UIActivityIndicatorViewStyle.WhiteLarge
+    activityIndicator.color = UIColor.darkGrayColor()
+    activityIndicator.center = self.view.center
+    activityIndicator.hidesWhenStopped = true
+    view.addSubview(activityIndicator)
+}
 ```
 
 #UITest examples
