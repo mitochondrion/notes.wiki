@@ -182,7 +182,11 @@ SELECT DISTINCT(DATE(date_column)), count(date_column) FROM some_table GROUP BY 
   groovy.xml.XmlUtil.serialize(node).toString()
 ```
 
-#Swift
+#PYTHON
+Stop urllib3 from spewing:
+`requests.packages.urllib3.disable_warnings()`
+
+#SWIFT
 ###Activity Indicator
 ```
 var activityIndicator = UIActivityIndicatorView()
@@ -195,7 +199,7 @@ func initializeActivityIndicator() {
 }
 ```
 
-#UITest examples
+##UITest examples
 ###Async assertions using NSPredicate
 ```
 let firstCell = app.cells.elementBoundByIndex(0)
