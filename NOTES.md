@@ -27,9 +27,7 @@
   groovy.xml.XmlUtil.serialize(node).toString()
 ```
 
-#PYTHON
-Stop urllib3 from spewing:
-`requests.packages.urllib3.disable_warnings()`
+
 
 #SWIFT
 ###Activity Indicator
