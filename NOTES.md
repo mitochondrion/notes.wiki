@@ -14,18 +14,5 @@
 * `npm install -g node-inspector`
 * `node-debug bin/www`
 
-#GROOVY
-###Object to JSON
-```
-  import groovy.json.*
-  new JsonBuilder(object).toPrettyString()
-```
-
-###ChildNode to XML
-```
-  import groovy.xml.XmlUtil
-  groovy.xml.XmlUtil.serialize(node).toString()
-```
-
 
 
