@@ -37,41 +37,42 @@ time for i in {1..10000}; do curl -NSso /dev/null [ENDPOINT] & done
 psef curl | wc -l
 ```
 
+#Zombie Processes
+* `ps aux | awk '"[Zz]" ~ $8 { printf("%s, PID = %d\n", $8, $2); }'`
+
+# Terminal Control Characters
 ###Overwrite previous line
 * Append carriage return `"\r"` without a new line
 * wipe out entire line with `"\x1b[2K\r"`
 
-###Zombies
-* `ps aux | awk '"[Zz]" ~ $8 { printf("%s, PID = %d\n", $8, $2); }'`
-
 ###Colors
 ```
-      END = '\033[0m'
+END = '\033[0m'
 
-      GREY = '\033[90m'
-      RED = '\033[91m'
-      GREEN = '\033[92m'
-      YELLOW = '\033[93m'
-      BLUE = '\033[94m'
-      MAGENTA = '\033[95m'
-      CYAN = '\033[96m'
+GREY = '\033[90m'
+RED = '\033[91m'
+GREEN = '\033[92m'
+YELLOW = '\033[93m'
+BLUE = '\033[94m'
+MAGENTA = '\033[95m'
+CYAN = '\033[96m'
 
-      BLACK = '\033[30m'
-      D_RED = '\033[31m'
-      D_GREEN = '\033[32m'
-      D_YELLOW = '\033[33m'
-      D_BLUE = '\033[34m'
-      D_MAGENTA = '\033[35m'
-      D_CYAN = '\033[36m'
+BLACK = '\033[30m'
+D_RED = '\033[31m'
+D_GREEN = '\033[32m'
+D_YELLOW = '\033[33m'
+D_BLUE = '\033[34m'
+D_MAGENTA = '\033[35m'
+D_CYAN = '\033[36m'
 
-      B_GREY = '\033[100m'
-      B_RED = '\033[101m'
-      B_GREEN = '\033[102m'
-      B_YELLOW = '\033[103m'
-      B_BLUE = '\033[104m'
-      B_MAGENTA = '\033[105m'
-      B_CYAN = '\033[106m'
+B_GREY = '\033[100m'
+B_RED = '\033[101m'
+B_GREEN = '\033[102m'
+B_YELLOW = '\033[103m'
+B_BLUE = '\033[104m'
+B_MAGENTA = '\033[105m'
+B_CYAN = '\033[106m'
 
-      BOLD = '\033[1m'
-      UNDERLINE = '\033[4m'
+BOLD = '\033[1m'
+UNDERLINE = '\033[4m'
 ```
