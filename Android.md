@@ -24,6 +24,7 @@ JCenter repo:
 * `./gradlew install`
  * Look for `BUILD SUCCESSFUL`
 * `./gradlew bintrayUpload`
+ * Look for `BUILD SUCCESSFUL`
  * Run with `--debug` if anything goes wrong
 * Check the JCenter repo to make sure the upload worked.
 
