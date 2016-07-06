@@ -22,6 +22,7 @@ JCenter repo:
 * For details see: https://inthecheesefactory.com/blog/how-to-upload-library-to-jcenter-maven-central-as-dependency/en
 * Bump `libraryVersion` # in `AndroidSDK/[app name]/build.gradle`
 * `./gradlew install`
+ * Look for `BUILD SUCCESSFUL`
 * `./gradlew bintrayUpload`
  * Run with `--debug` if anything goes wrong
 * Check the JCenter repo to make sure the upload worked.
