@@ -1,6 +1,9 @@
 #Activity Indicator
 ```
 var activityIndicator = UIActivityIndicatorView()
+
+...
+
 func initializeActivityIndicator() {
     activityIndicator.activityIndicatorViewStyle = UIActivityIndicatorViewStyle.WhiteLarge
     activityIndicator.color = UIColor.darkGrayColor()
