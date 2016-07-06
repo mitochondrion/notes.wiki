@@ -28,5 +28,5 @@
 ```
 
 #Remove a pushed /Pods folder
-  git filter-branch --index-filter 'git rm --cached --ignore-unmatch Pods/*' --tag-name-filter cat -- --all
-  git push --force
+* `git filter-branch --index-filter 'git rm --cached --ignore-unmatch Pods/*' --tag-name-filter cat -- --all`
+* `git push --force`
