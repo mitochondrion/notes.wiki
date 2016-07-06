@@ -29,30 +29,3 @@
 
 
 
-#SWIFT
-###Activity Indicator
-```
-var activityIndicator = UIActivityIndicatorView()
-func initializeActivityIndicator() {
-    activityIndicator.activityIndicatorViewStyle = UIActivityIndicatorViewStyle.WhiteLarge
-    activityIndicator.color = UIColor.darkGrayColor()
-    activityIndicator.center = self.view.center
-    activityIndicator.hidesWhenStopped = true
-    view.addSubview(activityIndicator)
-}
-```
-
-##UITest examples
-###Async assertions using NSPredicate
-```
-let firstCell = app.cells.elementBoundByIndex(0)
-
-let predicateExists = NSPredicate(format: "exists == 1")
-expectationForPredicate(predicateExists, evaluatedWithObject: firstCell, handler: nil)
-waitForExpectationsWithTimeout(5, handler: nil)
-
-let cells = app.cells
-let predicateGreaterThanZero = NSPredicate(format: "count > 0")
-expectationForPredicate(predicateGreaterThanZero, evaluatedWithObject: cells, handler: nil)
-waitForExpectationsWithTimeout(5, handler: nil)
-```
