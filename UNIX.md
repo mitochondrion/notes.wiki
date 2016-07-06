@@ -1,4 +1,4 @@
-#netcat
+#Netcat
 Log full request to localhost:port
 ```
 listener: nc -l [PORT] -v`
