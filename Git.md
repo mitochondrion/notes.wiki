@@ -1,4 +1,5 @@
-#Clean local branches
+#Cleanup
+###Clean local branches
 ```
   git branch
   git co develop
@@ -9,7 +10,7 @@
 ```
 * http://railsware.com/blog/2014/08/11/git-housekeeping-tutorial-clean-up-outdated-branches-in-local-and-remote-repositories/
 
-#Clean remote branches
+###Clean remote branches
 ```
   git fetch -p (OR git remote prune origin)
   git branch -r
@@ -17,7 +18,7 @@
   git push origin --delete [REMOTE BRANCH TO DELETE]
 ```
 
-#List remote merged branches
+###List remote merged branches
 Merged:
 ```
   for branch in `git branch -r --merged | grep -v HEAD`; do echo -e `git show --format="%ci %cr %an" $branch | head -n 1` \\t$branch; done | sort -r
