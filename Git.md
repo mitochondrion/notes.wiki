@@ -1,3 +1,9 @@
+#.gitconfig
+https://github.com/mitochondrion/dotfiles/blob/master/.gitconfig
+
+#.gitignore
+https://github.com/mitochondrion/dotfiles/blob/master/.gitignore
+
 #Bisect
 ```
 git bisect start
