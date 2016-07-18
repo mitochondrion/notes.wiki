@@ -1,3 +1,12 @@
+#Bisect
+```
+git bisect start
+git bisect good [working commit]
+git bisect bad [broken commit]
+git bisect [good|bad] # repeat until git finds the first bad commit
+git bisect reset
+```
+
 #Cleanup
 ###Clean local branches
 ```
