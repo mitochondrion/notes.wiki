@@ -157,4 +157,27 @@ jobs                              - list background jobs
 pstack [pid]                      - stack trace on process
 . [command | path]                - run in current shell
 strings [binary] | grep [string]  - search a binary for ascii string
+ifconfig                          - network interface settings
+whois [domain]                    - whois info for a domain
+ping [domain|host]                - latency to a host
+traceroute [domain|host]          - network hops to host
+netstat                           – network status (initiated connections)
+arp -a                            - all visible hosts on local network
+lsof -i                           - open network sockets
+nslookup [domain]                 - DNS lookup for domain
+tcpdump -i en0 -w [file] -s0      - capture all network traffic on the en0 interface, write to file
+tcpdump -i en0 -s0                - dump all network traffic on the en0 interface to stdout
+scp [user@host:/path] [user@host:/path]
+                                  - secure transfer file from host to host
+scp [user@host:/path] [user@host:/path]
+                                  - insecure transfer file from host to host
+ssh [user@host]                   - ssh
+gzip [files]                      - zip files
+gunzip [files]                    - unzip files
+tar xzvf [tarfile] [files]        - decompress and untar a tarball
+tar czvf [tarfile]                - create a compressed tarball from files
+tree -shCL [level]                - display directory tree to a certain depth
+                                    (human readable size, colors)
+tree -dshCL [level]               - display directory tree with directories only to a certain depth
+                                    (human readable size, colors)
 ```
