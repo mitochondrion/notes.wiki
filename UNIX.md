@@ -176,8 +176,8 @@ gzip [files]                      - zip files
 gunzip [files]                    - unzip files
 tar xzvf [tarfile] [files]        - decompress and untar a tarball
 tar czvf [tarfile]                - create a compressed tarball from files
-tree -shCL [level]                - display directory tree to a certain depth
+tree -shCL [depth level]          - display directory tree to a certain depth
                                     (human readable size, colors)
-tree -dshCL [level]               - display directory tree with directories only to a certain depth
+tree -dshCL [depth level]         - display directory tree with directories only to a certain depth
                                     (human readable size, colors)
 ```
