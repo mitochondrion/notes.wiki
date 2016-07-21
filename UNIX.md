@@ -90,16 +90,70 @@ UNDERLINE = '\033[4m'
 ```
 curl 'https://api.ipify.org'
 ```
-#Cron
-###List
+#Cron Examples
+###Examples
 ```
-crontab -l
+
 ```
-###Edit
+
+#Random Useful Stuff
 ```
-crontab -e
-```
-or
-```
-crontab ~/.crontab
+man [command]                                  - manual page
+finger [username]                              - get user info
+crontab -l                                     - list cron jobs
+crontab -e                                     - edit crontab(le)
+crontab ~/.crontab                             - load crontab(le) from file
+chmod -Rv [permissions]                        - changes permissions recursively
+                                                 read: 4, write: 2, exec: 1
+                                                 user class, group class, "others"
+                                                 777: anarchy
+                                                 700: lockdown
+                                                 755: read-only
+du -hs ./*                                     - disk usage (human readable, silent)
+find [path] -name [pattern]                    - find a file(s)
+alias [mnemonic]='command'                     - assign alias shortcut to a command
+alias                                          - print all aliases
+xterm -e [command] &                           - run command in new xterm
+top                                            - monitor running processes
+ps -eaf                                        - print running processes (all users, all tasks, verbose)
+less -iMN [file]                               - open read only buffer with vim-style search (case insensitive,
+                                                 file status, line numbers)
+cat [file]                                     - print file (to stdout)
+echo                                           - write shell args to stdout
+time [command]                                 - time a command
+wc [file]                                      - counts the number of lines, words, letters in the file
+ls -laFht [path]                               - list path contents (verbose format, list hidden files, 
+                                                 indicate file type, formatted file size, sort by timestamp)
+head -[#] [path]                               - display the first # lines of a file (default 10 lines)
+tail -[#] [path]                               - display the last # lines of a file (default 10 lines)
+tail -f [path]                                 - monitor file to stdout
+pwd                                            - print working directory (path)
+clear                                          - clear screen
+cd -                                           - go back to last working directory
+od -cx [file]                                  - examine a file char by char as hex
+od -x [file]                                   - dump raw hex of file
+kill -9 [pid] -[process group id]              - KILL IT WITH FIRE
+set -o emacs                                   - set command line to emacs style
+[command] | tee [file]                         - split stdin to a file and std-out
+sum [file]                                     - checksum (old algo)
+cksum [file]                                   - checksum
+man -k time                                    - timing
+mkfifo [file]                                  - create FIFO pipe
+which [executable]                             - path to executable
+whereis [executable]                           - instances of executable in path
+whoami                                         - current user
+hostname                                       - hostname
+xset b [volume(%)] [pitch(hz)] [duration(ms)]  - set terminal bell
+xset -b                                        - kill bell
+Ctrl+z                                         - background current process
+[command] &                                    - run in background
+fg                                             - bring backgroud job to foreground
+fg %[job number]                               - bring background job # to foreground
+jobs                                           - list background jobs
+[command] > [file]                             - output stdout to new file
+[command] >> [file]                            - append stdout to file
+pstack [pid]                                   - stack trace on process
+. [command | path]                              - run in current shell
+df -lk                                         - displays number of free disk blocks and free files (in kb, local only)
+strings [binary] | grep [string]               - search a binary for ascii string
 ```
