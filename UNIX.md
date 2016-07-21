@@ -82,7 +82,9 @@ curl 'https://api.ipify.org'
 ```
 #Cron
 ###List
+```
 crontab -l
+```
 ###Edit
 ```
 crontab -e
