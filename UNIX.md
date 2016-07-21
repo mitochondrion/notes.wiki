@@ -147,16 +147,6 @@ jobs                              - list background jobs
 pstack [pid]                      - stack trace on process
 . [command | path]                - run in current shell
 strings [binary] | grep [string]  - search a binary for ascii string
-ifconfig                          - network interface settings
-whois [domain]                    - whois info for a domain
-ping [domain|host]                - latency to a host
-traceroute [domain|host]          - network hops to host
-netstat                           – network status (initiated connections)
-arp -a                            - all visible hosts on local network
-lsof -i                           - open network sockets
-nslookup [domain]                 - DNS lookup for domain
-tcpdump -i en0 -w [file] -s0      - capture all network traffic on the en0 interface, write to file
-tcpdump -i en0 -s0                - dump all network traffic on the en0 interface to stdout
 scp [user@host:/path] [user@host:/path]
                                   - secure transfer file from host to host
 scp [user@host:/path] [user@host:/path]
@@ -170,4 +160,58 @@ tree -shCL [depth level]          - display directory tree to a certain depth
                                     (human readable size, colors)
 tree -dshCL [depth level]         - display directory tree with directories only to a certain depth
                                     (human readable size, colors)
+sort
+uniq
+cut
+
+-------------
+   NETWORK
+-------------
+ifconfig                          - network interface settings
+whois [domain]                    - whois info for a domain
+ping [domain|host]                - latency to a host
+traceroute [domain|host]          - network hops to host
+netstat                           – network status (initiated connections)
+arp -a                            - all visible hosts on local network
+lsof -i                           - open network sockets
+nslookup [domain]                 - DNS lookup for domain
+tcpdump -i en0 -w [file] -s0      - capture all network traffic on the en0 interface, write to file
+tcpdump -i en0 -s0                - dump all network traffic on the en0 interface to stdout
+netcat
+wget
+curl
+
+----------------
+      SORT
+----------------
++[col#]                sort by col# (start /at 0)
+-k [col#]              sort by col# (start at 1)
+-n                     sort numerically
+-t'[delimiting char]'  set colun delimiter
+-r                     sort in reverse order
+-u                     sort and filter dupes
+
+Print unique records sorted by key:
+sort -u [inputfile] +[begin field].[end char position] -[end field].[end char position]
+
+List dupe lines by frequency:
+sort [file] | uniq -c | sort -n
+
+Count unique lines in file:
+sort -u [file] | wc
+
+----------------
+      GREP
+----------------
+grep [pattern] [file/text] - find text in file(s)/text
+  
+  -s          - suppress error messages
+  -v          - invert matching, (return all non-matching lines)
+  -n          - print line numbers of occurences
+  -i          - ignore case
+  -c          - display only count per file
+  -l          - display files that contain pattern
+  -#          - print # preceeding and trailing lines
+  -A/B #      - print # preceeding/trailing lines
+  -w          - match whole words only
 ```
