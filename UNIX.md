@@ -1,13 +1,3 @@
-#Octal dump
-###Raw
-```
-od -x [file]
-```
-###Character-by-character
-```
-od -cx [file]
-```
-
 #Netcat
 Log full request to localhost:port
 ```
