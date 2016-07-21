@@ -76,3 +76,18 @@ B_CYAN = '\033[106m'
 BOLD = '\033[1m'
 UNDERLINE = '\033[4m'
 ```
+#External IP
+```
+curl 'https://api.ipify.org'
+```
+#Cron
+###List
+crontab -l
+###Edit
+```
+crontab -e
+```
+or
+```
+crontab ~/.crontab
+```
