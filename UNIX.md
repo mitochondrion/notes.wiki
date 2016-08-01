@@ -177,9 +177,7 @@ tree -shCL [depth level]          - display directory tree to a certain depth
                                     (human readable size, colors)
 tree -dshCL [depth level]         - display directory tree with directories only to a certain depth
                                     (human readable size, colors)
-sort
-uniq
-cut
+cut -f # -d ' '                   - print column # delineated by space
 
 -------------
    NETWORK
@@ -199,7 +197,7 @@ wget
 curl
 
 ----------------
-      SORT
+    SORT/UNIQ
 ----------------
 +[col#]                sort by col# (start /at 0)
 -k [col#]              sort by col# (start at 1)
@@ -217,6 +215,9 @@ sort [file] | uniq -c | sort -n
 Count unique lines in file:
 sort -u [file] | wc
 
+Print repeated lines, matching starting 3 characters after the first space delineated field:
+uniq -d -f 1 -s 3
+
 ----------------
       GREP
 ----------------
@@ -231,7 +232,6 @@ grep [pattern] [file/text] - find text in file(s)/text
   -#          - print # preceeding and trailing lines
   -A/B #      - print # preceeding/trailing lines
   -w          - match whole words only
-  -f          - 
   -o          - output only matching substring
   -h          - suppress filename
   -f [file]   - patterns from file
