@@ -86,6 +86,23 @@ curl 'https://api.ipify.org'
 
 ```
 
+#Sum a file
+```
+awk '{s+=$1} END {printf "%.0f", s}' mydatafile
+```
+
+#Find potential dupes in filesystem
+###Fast and fuzzy
+Uses block size; works best when filtering for larger files (in this example > 1MB):
+```
+find . -type f -size +1000000c -exec ls -s {} \; sort -g | tee /tmp/files_sorted_by_size.out | cut -f 1 -d ' ' | uniq -d > /tmp/dupe_sizes.out; grep -ihf /tmp/dupe_sizes.out /tmp/files_sorted_by_size.out > /tmp/dupes.out
+```
+###Slow and exact
+Uses checksums:
+```
+find . -type f -exec cksum {} \; | sort -g | tee /tmp/files_sorted_by_checksum.out | cut -f 1,2 -d ' ' | uniq -d > /tmp/dupe_checksums.out; grep -ihf /tmp/dupe_checksums.out /tmp/files_sorted_by_checksum.out > /tmp/dupes.out
+```
+
 #Random Useful Stuff
 ```
 man [command]                     - manual page
@@ -214,4 +231,9 @@ grep [pattern] [file/text] - find text in file(s)/text
   -#          - print # preceeding and trailing lines
   -A/B #      - print # preceeding/trailing lines
   -w          - match whole words only
+  -f          - 
+  -o          - output only matching substring
+  -h          - suppress filename
+  -f [file]   - patterns from file
+  -e pattern  - match multiple patterns
 ```
