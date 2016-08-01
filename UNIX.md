@@ -95,12 +95,12 @@ awk '{s+=$1} END {printf "%.0f", s}' mydatafile
 ###Fast and fuzzy
 Uses block size; works best when filtering for larger files (in this example > 1MB):
 ```
-find . -type f -size +1000000c -exec ls -s {} \; sort -g | tee /tmp/files_sorted_by_size.out | cut -f 1 -d ' ' | uniq -d | uniq > /tmp/dupe_sizes.out; grep -ihf /tmp/dupe_sizes.out /tmp/files_sorted_by_size.out > /tmp/dupes.out
+find . -type f -size +1000000c -exec ls -s {} \; sort -g | tee /tmp/files_sorted_by_size.out | cut -f 1 -d ' ' | uniq -d > /tmp/dupe_sizes.out; grep -ihf /tmp/dupe_sizes.out /tmp/files_sorted_by_size.out > /tmp/dupes.out
 ```
 ###Slow and exact
 Uses checksums:
 ```
-find . -type f -exec cksum {} \; | sort -g | tee /tmp/files_sorted_by_checksum.out | cut -f 1,2 -d ' ' | uniq -d | uniq > /tmp/dupe_checksums.out; grep -ihf /tmp/dupe_checksums.out /tmp/files_sorted_by_checksum.out > /tmp/dupes.out
+find . -type f -exec cksum {} \; | sort -g | tee /tmp/files_sorted_by_checksum.out | cut -f 1,2 -d ' ' | uniq -d > /tmp/dupe_checksums.out; grep -ihf /tmp/dupe_checksums.out /tmp/files_sorted_by_checksum.out > /tmp/dupes.out
 ```
 
 #Random Useful Stuff
