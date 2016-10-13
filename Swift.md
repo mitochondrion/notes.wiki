@@ -35,6 +35,15 @@ private func alert(message: String, completion: () -> Void = {}) {
 }
 ```
 
+#Safe Array Subscript Operator
+```
+extension Array {
+    subscript (safe index: Int) -> Element? {
+        return indices ~= index ? self[index] : nil
+    }
+}
+```
+
 #UITest examples
 ###Async assertions using NSPredicate
 ```
