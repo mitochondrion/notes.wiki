@@ -1,1 +1,1 @@
-Welcome to the notes wiki!
+My brain dump of how to computer.
