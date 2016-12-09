@@ -1,8 +1,9 @@
-# Homebrew and package maintenance
+# Homebrew maintenance
 ```
 brew update
 brew cleanup
 brew cask cleanup
+brew doctor
 brew upgrade [package]
 ```
 
