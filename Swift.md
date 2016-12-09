@@ -1,5 +1,5 @@
 #Activity Indicator
-```
+```swift
 var activityIndicator = UIActivityIndicatorView()
 
 ...
@@ -15,7 +15,7 @@ func initializeActivityIndicator() {
 ```
 
 #Alert
-```
+```swift
 self.alert("Oops, we need to go back!") {
     self.navigationController?.popViewControllerAnimated(true)
     return
@@ -36,7 +36,7 @@ private func alert(message: String, completion: () -> Void = {}) {
 ```
 
 #Safe Array Subscript Operator
-```
+```swift
 extension Array {
     subscript (safe index: Int) -> Element? {
         return indices ~= index ? self[index] : nil
@@ -46,7 +46,7 @@ extension Array {
 
 #UITest examples
 ###Async assertions using NSPredicate
-```
+```swift
 let firstCell = app.cells.elementBoundByIndex(0)
 
 let predicateExists = NSPredicate(format: "exists == 1")
