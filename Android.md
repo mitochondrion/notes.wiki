@@ -1,11 +1,11 @@
-#Manually install apk
+##Manually install apk
 * `~/Library/Android/sdk/platform-tools/adb`
 * `adb install [path to .apk]`
 
-#Manually launch emulator
+##Manually launch emulator
 * `~/Library/Android/sdk/tools/emulator -avd Nexus_6_API_23 -netspeed full -netdelay none -http-proxy http://127.0.0.1:8888 -port 5554`
 
-#Push to JCenter
+##Push to JCenter
 ###Setup
 Create `local.properties` at top level:
 ```
@@ -50,12 +50,12 @@ dependencies {
 }
 ```
 
-#Clean gradle cache
+##Clean gradle cache
 * `rm -rf ~/.gradle/caches`
 * `rm -rf [ProjectRoot]/.gradle`
 * `[ProjectRoot]/gradlew assemble`
 
-#Fixing Logcat in Android Studio
+##Fixing Logcat in Android Studio
 * Restart logcat (button on sidebar of Android Studio debugger panel)
 * Change the log level to Debug (or anything else) and back to Verbose.
 * Unplugging and plugging back in the device
