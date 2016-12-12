@@ -46,3 +46,12 @@ for branch in `git branch -r --no-merged | grep -v HEAD`; do echo -e `git show -
 git filter-branch --index-filter 'git rm --cached --ignore-unmatch Pods/*' --tag-name-filter cat -- --all
 git push --force
 ```
+
+# Tags
+### Move tag
+```
+git fetch -p --tags
+git tag -d [tag]
+git tag [tag]
+git push --tags -f
+```
