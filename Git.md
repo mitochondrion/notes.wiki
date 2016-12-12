@@ -1,8 +1,8 @@
-#Configuration
+##Configuration
 https://github.com/mitochondrion/dotfiles/blob/master/.gitconfig
 https://github.com/mitochondrion/dotfiles/blob/master/.gitignore
 
-#Bisect
+##Bisect
 ```
 git bisect start
 git bisect good [working commit]
@@ -11,8 +11,8 @@ git bisect [good|bad] # repeat until git finds the first bad commit
 git bisect reset
 ```
 
-#Cleanup
-###Clean local branches
+##Cleanup
+Clean local branches
 ```
 git branch
 git co develop
@@ -23,7 +23,7 @@ git branch -D [UN-MERGED BRANCH TO DELETE]
 ```
 * http://railsware.com/blog/2014/08/11/git-housekeeping-tutorial-clean-up-outdated-branches-in-local-and-remote-repositories/
 
-###Clean remote branches
+Clean remote branches
 ```
 git fetch -p (OR git remote prune origin)
 git branch -r
@@ -31,7 +31,7 @@ git branch -r --merged
 git push origin --delete [REMOTE BRANCH TO DELETE]
 ```
 
-###List remote merged branches
+##List remote merged branches
 Merged:
 ```
 for branch in `git branch -r --merged | grep -v HEAD`; do echo -e `git show --format="%ci %cr %an" $branch | head -n 1` \\t$branch; done | sort -r
@@ -41,14 +41,14 @@ Un-merged:
 for branch in `git branch -r --no-merged | grep -v HEAD`; do echo -e `git show --format="%ci %cr %an" $branch | head -n 1` \\t$branch; done | sort -r
 ```
 
-#Remove a pushed /Pods folder
+##Remove a pushed /Pods folder
 ```
 git filter-branch --index-filter 'git rm --cached --ignore-unmatch Pods/*' --tag-name-filter cat -- --all
 git push --force
 ```
 
-# Tags
-### Move tag
+##Tags
+Move tag
 ```
 git fetch -p --tags
 git tag -d [tag]
