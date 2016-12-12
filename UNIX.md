@@ -1,10 +1,10 @@
-#Netcat
+##Netcat
 Log full request to localhost:port
 ```
 listener: nc -l [PORT] -v`
 ```
 
-#Kernel resources
+##Kernel resources
 Processes:
 ```
 sysctl -a | grep maxproc
@@ -24,12 +24,12 @@ sudo sysctl -w kern.ipc.somaxconn=2048
 ulimit -n 10240
 ```
 
-#Current File Handle Counts
+##Current File Handle Counts
 ```
 lsof | awk '{print $1}' | uniq -c | sort -rn | head`
 ```
 
-#Hammer Time
+##Hammer Time
 ```
 while true; do ps aux | grep curl | wc -l; sleep .2; done
 while true; do curl -NSso /dev/null -w "%{http_code}\n" [ENDPOINT] >> /tmp/node_hammer_status & done
@@ -37,10 +37,10 @@ time for i in {1..10000}; do curl -NSso /dev/null [ENDPOINT] & done
 psef curl | wc -l
 ```
 
-#Zombie Processes
+##Zombie Processes
 * `ps aux | awk '"[Zz]" ~ $8 { printf("%s, PID = %d\n", $8, $2); }'`
 
-# Terminal Control Characters
+## Terminal Control Characters
 ###Overwrite previous line
 * Append carriage return `"\r"` without a new line
 * wipe out entire line with `"\x1b[2K\r"`
@@ -76,22 +76,22 @@ B_CYAN = '\033[106m'
 BOLD = '\033[1m'
 UNDERLINE = '\033[4m'
 ```
-#External IP
+##External IP
 ```
 curl 'https://api.ipify.org'
 ```
-#Cron Examples
+##Cron Examples
 ###Examples
 ```
 
 ```
 
-#Sum a file
+##Sum a file
 ```
 awk '{s+=$1} END {printf "%.0f", s}' mydatafile
 ```
 
-#Find potential dupes in filesystem
+##Find potential dupes in filesystem
 ###Fast and fuzzy
 Uses block size; works best when filtering for larger files (in this example > 1MB):
 ```
@@ -103,7 +103,7 @@ Uses checksums:
 find . -type f -exec cksum {} \; | sort -g | tee /tmp/files_sorted_by_checksum.out | cut -f 1,2 -d ' ' | uniq -d > /tmp/dupe_checksums.out; grep -ihf /tmp/dupe_checksums.out /tmp/files_sorted_by_checksum.out > /tmp/dupes.out
 ```
 
-#Random Useful Stuff
+##Random Useful Stuff
 ```
 man [command]                     - manual page
 lsof                              - list open files and the owning process
