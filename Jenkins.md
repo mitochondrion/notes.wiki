@@ -1,4 +1,4 @@
-#Plugins
+##Plugins
 - AnsiColor
 - Build Blocker Plugin
 - Build Monitor View
