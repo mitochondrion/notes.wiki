@@ -1,4 +1,34 @@
-Stop urllib3 from spewing:
+##Stop urllib3 from spewing
 ```python
 requests.packages.urllib3.disable_warnings()
+```
+
+##Markdown from reddit post
+Convert comment permalink to json:
+```
+https://www.reddit.com/r/geopolitics/comments/5bgwfj/culminating_analysis_of/
+becomes
+https://www.reddit.com/r/geopolitics/comments/5bgwfj.json
+```
+Retrieve, extract, convert:
+```python
+# Get JSON from endpoint
+import requests
+response = requests.get("https://www.reddit.com/r/geopolitics/comments/5bgwfj.json")
+json = response.json()
+
+#Get selftext from JSON
+selftext = json[0]['data']['children'][0]['data']['selftext']
+
+# HTML decode selftext
+import HTMLParser
+selftext = HTMLParser.HTMLParser().unescape(selftext)
+
+# Unescape line breaks
+selftext = selftext.replace("\\n", "\n")
+
+# Unescape unicode (unnecessary if retrieved via python because it's already a unicode string)
+# selftext = unicode(selftext, 'unicode-escape')
+
+print selftext
 ```
