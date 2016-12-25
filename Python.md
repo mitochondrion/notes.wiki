@@ -4,12 +4,11 @@ requests.packages.urllib3.disable_warnings()
 ```
 
 ##Markdown from reddit post
-Convert comment permalink to json:
-```
-https://www.reddit.com/r/geopolitics/comments/5bgwfj/culminating_analysis_of/
-becomes
-https://www.reddit.com/r/geopolitics/comments/5bgwfj.json
-```
+Convert comment permalink to json:  
+`https://www.reddit.com/r/geopolitics/comments/5bgwfj/culminating_analysis_of/`  
+becomes  
+`https://www.reddit.com/r/geopolitics/comments/5bgwfj.json`
+
 Retrieve, extract, convert:
 ```python
 # Get JSON from endpoint
