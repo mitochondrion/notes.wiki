@@ -44,6 +44,17 @@ extension Array {
 }
 ```
 
+#Array remove first by value
+```swift
+extension Array where Element: Equatable {
+    mutating func remove(object: Element) {
+        if let index = index(of: object) {
+            remove(at: index)
+        }
+    }
+}
+```
+
 #UITest examples
 ###Async assertions using NSPredicate
 ```swift
