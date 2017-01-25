@@ -47,7 +47,7 @@ extension Array {
 #Array remove first by value
 ```swift
 extension Array where Element: Equatable {
-    mutating func remove(object: Element) {
+    mutating func remove(_ object: Element) {
         if let index = index(of: object) {
             remove(at: index)
         }
