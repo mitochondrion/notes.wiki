@@ -91,6 +91,38 @@ override func editingRect(forBounds bounds: CGRect) -> CGRect {
 }
 ```
 
+#NSDecimal values
+```swift
+let nums = ["", ".", "00", "01", ".10", ".1", "1.", "1..", "1...", "1..1", ".0", "0.", "0.1", "1.0", "1e5", "1x5", "1e", "e5", "NaN"]
+
+for num in nums {
+    let numericValue = NSDecimalNumber.init(string: num)
+    print("[\(num)] -> [\(numericValue)] \(numericValue == NSDecimalNumber.notANumber)")
+}
+```
+Output:
+```
+[] -> [NaN] true
+[.] -> [0] false
+[00] -> [0] false
+[01] -> [1] false
+[.10] -> [0.1] false
+[.1] -> [0.1] false
+[1.] -> [1] false
+[1..] -> [1] false
+[1...] -> [1] false
+[1..1] -> [1] false
+[.0] -> [0] false
+[0.] -> [0] false
+[0.1] -> [0.1] false
+[1.0] -> [1] false
+[1e5] -> [100000] false
+[1x5] -> [1] false
+[1e] -> [1] false
+[e5] -> [0] false
+[NaN] -> [NaN] true
+```
+
 #UITest examples
 ###Async assertions using NSPredicate
 ```swift
