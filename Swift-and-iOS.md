@@ -62,13 +62,31 @@ override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
 }
 ```
 
-#String isNumber extension
+#Add insets to borderless UITextField
 ```swift
-extension String {
-    var isNumber: Bool {
-        get {
-            return !self.isEmpty && self.rangeOfCharacter(from: CharacterSet.decimalDigits.inverted) == nil
-        }
+var padding: UIEdgeInsets?
+
+override func textRect(forBounds bounds: CGRect) -> CGRect {
+    if let padding = self.padding {
+        return UIEdgeInsetsInsetRect(bounds, padding)
+    } else {
+        return super.textRect(forBounds: bounds)
+    }
+}
+
+override func placeholderRect(forBounds bounds: CGRect) -> CGRect {
+    if let padding = self.padding {
+        return UIEdgeInsetsInsetRect(bounds, padding)
+    } else {
+        return super.placeholderRect(forBounds: bounds)
+    }
+}
+
+override func editingRect(forBounds bounds: CGRect) -> CGRect {
+    if let padding = self.padding {
+        return UIEdgeInsetsInsetRect(bounds, padding)
+    } else {
+        return super.editingRect(forBounds: bounds)
     }
 }
 ```
