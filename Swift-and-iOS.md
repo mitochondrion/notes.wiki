@@ -62,6 +62,17 @@ override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
 }
 ```
 
+#String isNumber extension
+```swift
+extension String {
+    var isNumber: Bool {
+        get {
+            return !self.isEmpty && self.rangeOfCharacter(from: CharacterSet.decimalDigits.inverted) == nil
+        }
+    }
+}
+```
+
 #UITest examples
 ###Async assertions using NSPredicate
 ```swift
