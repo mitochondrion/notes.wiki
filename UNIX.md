@@ -29,9 +29,10 @@ ulimit -n 10240
 lsof | awk '{print $1}' | uniq -c | sort -rn | head`
 ```
 
-##Bound TCP sockets (aka "who usin' muh port?")
+##Bound TCP sockets
+aka "Who usin' muh port(s)?"
 ```bash
-lsof -i tcp:1234
+lsof -i tcp[:port]
 ```
 ##Hammer Time
 ```
