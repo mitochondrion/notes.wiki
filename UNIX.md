@@ -29,6 +29,10 @@ ulimit -n 10240
 lsof | awk '{print $1}' | uniq -c | sort -rn | head`
 ```
 
+##Bound TCP sockets (aka "who usin' muh port?")
+```bash
+lsof -i tcp:1234
+```
 ##Hammer Time
 ```
 while true; do ps aux | grep curl | wc -l; sleep .2; done
