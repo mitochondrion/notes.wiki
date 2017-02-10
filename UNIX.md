@@ -31,7 +31,7 @@ lsof | awk '{print $1}' | uniq -c | sort -rn | head`
 
 ##Bound TCP sockets
 aka "Who usin' muh port(s)?"
-```bash
+```
 lsof -i tcp[:PORT]
 ```
 ##Hammer Time
