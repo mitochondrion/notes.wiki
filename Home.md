@@ -1,1 +1,1 @@
-My brain dump of how to computer.
+A brain dump of how to computer.
