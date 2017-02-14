@@ -43,6 +43,18 @@ extension Array {
     }
 }
 ```
+# Object names
+```swift
+extension NSObject {
+    var className: String {
+        return String(describing: type(of: self))
+    }
+
+    class var className: String {
+        return String(describing: self)
+    }
+}
+```
 
 #Array remove first by value
 ```swift
