@@ -111,6 +111,7 @@ find . -type f -exec cksum {} \; | sort -g | tee /tmp/files_sorted_by_checksum.o
 ##Random Useful Stuff
 ```
 man [command]                     - manual page
+date +%Y%m%d                      - output YYYYMMDD
 lsof                              - list open files and the owning process
 finger [username]                 - get user info
 crontab -l                        - list cron jobs
