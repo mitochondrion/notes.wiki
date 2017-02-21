@@ -11,6 +11,12 @@ git bisect [good|bad] # repeat until git finds the first bad commit
 git bisect reset
 ```
 
+##Resolve One sided merge conflict
+```
+git checkout --ours [FILE]
+git checkout --theirs [FILE]
+```
+
 ##Cleanup
 Clean local branches
 ```
