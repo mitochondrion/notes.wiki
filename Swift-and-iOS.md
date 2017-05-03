@@ -1,4 +1,4 @@
-#Activity Indicator
+# Activity Indicator
 ```swift
 var activityIndicator = UIActivityIndicatorView()
 
@@ -14,7 +14,7 @@ func initializeActivityIndicator() {
 }
 ```
 
-#Alert
+# Alert
 ```swift
 self.alert("Oops, we need to go back!") {
     self.navigationController?.popViewControllerAnimated(true)
@@ -35,7 +35,7 @@ private func alert(message: String, completion: () -> Void = {}) {
 }
 ```
 
-#Safe Array Subscript Operator
+# Safe Array Subscript Operator
 ```swift
 extension Array {
     subscript (safe index: Int) -> Element? {
@@ -56,7 +56,7 @@ extension NSObject {
 }
 ```
 
-#Array remove first by value
+# Array remove first by value
 ```swift
 extension Array where Element: Equatable {
     mutating func remove(_ object: Element) {
@@ -67,14 +67,14 @@ extension Array where Element: Equatable {
 }
 ```
 
-#Make entire view resign when tapped
+# Make entire view resign when tapped
 ```swift
 override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
     self.endEditing(true)
 }
 ```
 
-#Add insets to borderless UITextField
+# Add insets to borderless UITextField
 ```swift
 var padding: UIEdgeInsets?
 
@@ -103,7 +103,7 @@ override func editingRect(forBounds bounds: CGRect) -> CGRect {
 }
 ```
 
-#Run in background
+# Run in background
 ```swift
 DispatchQueue.global(qos: .background).async {
     print("=====> zzzzzz...")
@@ -112,7 +112,7 @@ DispatchQueue.global(qos: .background).async {
 }
 ```
 
-#NSDecimal values
+# NSDecimal values
 ```swift
 let nums = ["", ".", "00", "01", ".10", ".1", "1.", "1..", "1...", "1..1", ".0", "0.", "0.1", "1.0", "1e5", "1x5", "1e", "e5", "NaN"]
 
@@ -144,8 +144,8 @@ Output:
 [NaN] -> [NaN] true
 ```
 
-#UITest examples
-###Async assertions using NSPredicate
+# UITest examples
+### Async assertions using NSPredicate
 ```swift
 let firstCell = app.cells.elementBoundByIndex(0)
 
