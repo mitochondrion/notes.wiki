@@ -103,6 +103,15 @@ override func editingRect(forBounds bounds: CGRect) -> CGRect {
 }
 ```
 
+#Run in background
+```swift
+DispatchQueue.global(qos: .background).async {
+    print("=====> zzzzzz...")
+    sleep(5)
+    // Do stuff
+}
+```
+
 #NSDecimal values
 ```swift
 let nums = ["", ".", "00", "01", ".10", ".1", "1.", "1..", "1...", "1..1", ".0", "0.", "0.1", "1.0", "1e5", "1x5", "1e", "e5", "NaN"]
