@@ -143,6 +143,25 @@ Output:
 [e5] -> [0] false
 [NaN] -> [NaN] true
 ```
+# Use dynamic cell row heights from storyboard
+```swift
+func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        struct StaticVars {
+            static var rowHeights = [String:CGFloat]()
+        }
+
+        let cellReuseId = // get using indexPath
+
+        guard let height = StaticVars.rowHeights[cellReuseId] else {
+            let cell = tableView.dequeueReusableCell(withIdentifier: cellReuseId)
+            let height = cell?.bounds.size.height ?? tableView.rowHeight
+            StaticVars.rowHeights[cellReuseId] = height
+            return height
+        }
+
+        return height
+    }
+```
 
 # UITest examples
 ### Async assertions using NSPredicate
