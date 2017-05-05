@@ -7,12 +7,12 @@ brew doctor
 brew upgrade [package]
 ```
 
-#Remote Login (SSH) Address
+# Remote Login (SSH) Address
 ```
 dns-sd -B _ssh._tcp
 ```
 
-#Restart Spotlight Indexer
+# Restart Spotlight Indexer
 ```
 sudo mdutil -E /
 ```
