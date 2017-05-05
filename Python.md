@@ -1,9 +1,9 @@
-##Stop urllib3 from spewing
+## Stop urllib3 from spewing
 ```python
 requests.packages.urllib3.disable_warnings()
 ```
 
-##Markdown from reddit post
+## Markdown from reddit post
 Convert comment permalink to json:  
 `https://www.reddit.com/r/geopolitics/comments/5bgwfj/culminating_analysis_of/`  
 becomes  
