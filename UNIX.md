@@ -1,7 +1,7 @@
 ## Netcat
-Log full request to localhost:port
+Listen on localhost:port and incoming requests to `stdout`
 ```
-listener: nc -l [PORT] -v`
+nc -l [PORT] -v`
 ```
 
 ## Kernel resources
