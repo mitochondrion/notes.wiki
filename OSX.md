@@ -16,3 +16,8 @@ dns-sd -B _ssh._tcp
 ```
 sudo mdutil -E /
 ```
+
+# Sleep display only
+```
+pmset displaysleepnow
+```
