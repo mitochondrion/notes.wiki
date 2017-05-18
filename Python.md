@@ -16,7 +16,7 @@ import requests
 response = requests.get("https://www.reddit.com/r/geopolitics/comments/5bgwfj.json")
 json = response.json()
 
-#Get selftext from JSON
+# Get selftext from JSON
 selftext = json[0]['data']['children'][0]['data']['selftext']
 
 # HTML decode selftext
@@ -30,4 +30,12 @@ selftext = selftext.replace("\\n", "\n")
 # selftext = unicode(selftext, 'unicode-escape')
 
 print selftext
+```
+
+## Print a list of UNIX timestamp dates
+```python
+import datetime
+
+for date in timestampList:
+    print datetime.datetime.utcfromtimestamp(date).strftime('%Y%m%d') + ', ' + str(date)
 ```
