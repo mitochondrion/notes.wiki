@@ -1,3 +1,11 @@
+# Conditional assignment operator
+```swift
+infix operator ??=
+func ??= <T>(left: inout T?, right: T) {
+    left = left ?? right
+}
+```
+
 # Activity Indicator
 ```swift
 var activityIndicator = UIActivityIndicatorView()
@@ -213,13 +221,5 @@ extension URLComponents {
             self.queryItems = queryItems
         }
     }
-}
-```
-
-# Conditional assignment operator
-```swift
-infix operator ??=
-func ??= <T>(left: inout T?, right: T) {
-    left = left ?? right
 }
 ```
