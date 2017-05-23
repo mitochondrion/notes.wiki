@@ -1,48 +1,3 @@
-# Conditional assignment operator
-```swift
-infix operator ??=
-func ??= <T>(left: inout T?, right: T) {
-    left = left ?? right
-}
-```
-
-# Activity Indicator
-```swift
-var activityIndicator = UIActivityIndicatorView()
-
-...
-
-func initializeActivityIndicator() {
-    activityIndicator.activityIndicatorViewStyle = UIActivityIndicatorViewStyle.WhiteLarge
-    activityIndicator.color = UIColor.darkGrayColor()
-    activityIndicator.center = self.view.center
-    // activityIndicator.center = CGPointMake(view.center.x, recentSearchesTableView.center.y)
-    activityIndicator.hidesWhenStopped = true
-    view.addSubview(activityIndicator)
-}
-```
-
-# Alert
-```swift
-self.alert("Oops, we need to go back!") {
-    self.navigationController?.popViewControllerAnimated(true)
-    return
-}
-
-...
-
-private func alert(message: String, completion: () -> Void = {}) {
-    let alertController = UIAlertController(title: "Error", message: message, preferredStyle: UIAlertControllerStyle.Alert)
-
-    let okAction = UIAlertAction(title: "OK", style: UIAlertActionStyle.Default) { (result : UIAlertAction) -> Void in
-        completion()
-    }
-
-    alertController.addAction(okAction)
-    self.presentViewController(alertController, animated: true, completion: nil)
-}
-```
-
 # Safe Array Subscript Operator
 ```swift
 extension Array {
@@ -111,6 +66,71 @@ override func editingRect(forBounds bounds: CGRect) -> CGRect {
 }
 ```
 
+# Conditional assignment operator
+```swift
+infix operator ??=
+func ??= <T>(left: inout T?, right: T) {
+    left = left ?? right
+}
+```
+
+# Activity Indicator
+```swift
+var activityIndicator = UIActivityIndicatorView()
+
+...
+
+func initializeActivityIndicator() {
+    activityIndicator.activityIndicatorViewStyle = UIActivityIndicatorViewStyle.WhiteLarge
+    activityIndicator.color = UIColor.darkGrayColor()
+    activityIndicator.center = self.view.center
+    // activityIndicator.center = CGPointMake(view.center.x, recentSearchesTableView.center.y)
+    activityIndicator.hidesWhenStopped = true
+    view.addSubview(activityIndicator)
+}
+```
+
+# Alert
+```swift
+self.alert("Oops, we need to go back!") {
+    self.navigationController?.popViewControllerAnimated(true)
+    return
+}
+
+...
+
+private func alert(message: String, completion: () -> Void = {}) {
+    let alertController = UIAlertController(title: "Error", message: message, preferredStyle: UIAlertControllerStyle.Alert)
+
+    let okAction = UIAlertAction(title: "OK", style: UIAlertActionStyle.Default) { (result : UIAlertAction) -> Void in
+        completion()
+    }
+
+    alertController.addAction(okAction)
+    self.presentViewController(alertController, animated: true, completion: nil)
+}
+```
+
+# Use dynamic cell row heights from storyboard
+```swift
+func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        struct StaticVars {
+            static var rowHeights = [String:CGFloat]()
+        }
+
+        let cellReuseId = // get using indexPath
+
+        guard let height = StaticVars.rowHeights[cellReuseId] else {
+            let cell = tableView.dequeueReusableCell(withIdentifier: cellReuseId)
+            let height = cell?.bounds.size.height ?? tableView.rowHeight
+            StaticVars.rowHeights[cellReuseId] = height
+            return height
+        }
+
+        return height
+    }
+```
+
 # Run in background
 ```swift
 DispatchQueue.global(qos: .background).async {
@@ -150,25 +170,6 @@ Output:
 [1e] -> [1] false
 [e5] -> [0] false
 [NaN] -> [NaN] true
-```
-# Use dynamic cell row heights from storyboard
-```swift
-func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        struct StaticVars {
-            static var rowHeights = [String:CGFloat]()
-        }
-
-        let cellReuseId = // get using indexPath
-
-        guard let height = StaticVars.rowHeights[cellReuseId] else {
-            let cell = tableView.dequeueReusableCell(withIdentifier: cellReuseId)
-            let height = cell?.bounds.size.height ?? tableView.rowHeight
-            StaticVars.rowHeights[cellReuseId] = height
-            return height
-        }
-
-        return height
-    }
 ```
 
 # UITest examples
