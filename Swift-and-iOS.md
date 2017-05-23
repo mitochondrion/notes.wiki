@@ -1,3 +1,11 @@
+# Conditional assignment operator
+```swift
+infix operator ??=
+func ??= <T>(left: inout T?, right: T) {
+    left = left ?? right
+}
+```
+
 # Safe Array Subscript Operator
 ```swift
 extension Array {
@@ -63,14 +71,6 @@ override func editingRect(forBounds bounds: CGRect) -> CGRect {
     } else {
         return super.editingRect(forBounds: bounds)
     }
-}
-```
-
-# Conditional assignment operator
-```swift
-infix operator ??=
-func ??= <T>(left: inout T?, right: T) {
-    left = left ?? right
 }
 ```
 
