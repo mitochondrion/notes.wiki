@@ -179,7 +179,7 @@ waitForExpectationsWithTimeout(5, handler: nil)
 ```
 
 # URLComponents query string helpers
-```
+```swift
 extension URLComponents {
     public func queryStringValue(forKey key: String) -> String? {
         if let queryItems = self.queryItems,
@@ -213,5 +213,13 @@ extension URLComponents {
             self.queryItems = queryItems
         }
     }
+}
+```
+
+# Conditional assignment operator
+```swift
+infix operator ??=
+func ??= <T>(left: inout T?, right: T) {
+    left = left ?? right
 }
 ```
