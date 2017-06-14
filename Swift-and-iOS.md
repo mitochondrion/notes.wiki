@@ -114,21 +114,21 @@ private func alert(message: String, completion: () -> Void = {}) {
 # Use dynamic cell row heights from storyboard
 ```swift
 func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        struct StaticVars {
-            static var rowHeights = [String:CGFloat]()
-        }
+    struct StaticVars {
+        static var rowHeights = [String:CGFloat]()
+    }
 
-        let cellReuseId = // get using indexPath
+    let cellReuseId = // get using indexPath
 
-        guard let height = StaticVars.rowHeights[cellReuseId] else {
-            let cell = tableView.dequeueReusableCell(withIdentifier: cellReuseId)
-            let height = cell?.bounds.size.height ?? tableView.rowHeight
-            StaticVars.rowHeights[cellReuseId] = height
-            return height
-        }
-
+    guard let height = StaticVars.rowHeights[cellReuseId] else {
+        let cell = tableView.dequeueReusableCell(withIdentifier: cellReuseId)
+        let height = cell?.bounds.size.height ?? tableView.rowHeight
+        StaticVars.rowHeights[cellReuseId] = height
         return height
     }
+
+    return height
+}
 ```
 
 # Run in background
