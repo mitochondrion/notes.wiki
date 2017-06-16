@@ -1,54 +1,66 @@
 ## Netcat
+
 Listen on localhost:port and incoming requests to `stdout`
-```
+```bash
 nc -l [PORT] -v`
 ```
+
 ## Kernel resources
+
 Processes:
-```
+```bash
 sysctl -a | grep maxproc
 sudo sysctl -w kern.maxproc=2500
 sudo sysctl -w kern.maxprocperuid=2048
 ```
+
 Files Handles:
-```
+```bash
 sysctl -a | grep files
 sudo sysctl -w kern.maxfiles=12288
 sudo sysctl -w kern.maxfilesperproc=10240
 ```
+
 Sockets:
-```
+```bash
 sysctl -a | grep somax
 sudo sysctl -w kern.ipc.somaxconn=2048
 ulimit -n 10240
 ```
 
 ## Current File Handle Counts
-```
+
+```bash
 lsof | awk '{print $1}' | uniq -c | sort -rn | head`
 ```
 
 ## Bound TCP sockets
+
 aka _"Who usin' muh port(s)?"_
-```
+```bash
 lsof -i tcp[:PORT]
 ```
+
 ## date
+
 YYYY/MM/DD hh:mm:ss
-```
+```bash
 date "+%Y/%m/%d %H:%M:%S"
 ```
+
 UNIX -> HUMAN:
-```
+```bash
 date -u -r 1498780800
 ```
+
 HUMAN -> UNIX:
-```
+```bash
 date -u -j -f "%Y%m%d%H%M%S" "20170630000000" "+%s"
 ```
 
 ## Hammer Time
-```
+
+```bash
 while true; do ps aux | grep curl | wc -l; sleep .2; done
 while true; do curl -NSso /dev/null -w "%{http_code}\n" [ENDPOINT] >> /tmp/node_hammer_status & done
 time for i in {1..10000}; do curl -NSso /dev/null [ENDPOINT] & done
@@ -56,15 +68,20 @@ psef curl | wc -l
 ```
 
 ## Zombie Processes
-* `ps aux | awk '"[Zz]" ~ $8 { printf("%s, PID = %d\n", $8, $2); }'`
+
+```bash
+ps aux | awk '"[Zz]" ~ $8 { printf("%s, PID = %d\n", $8, $2); }'
+```
 
 ## Terminal Control Characters
+
 ### Overwrite previous line
+
 * Append carriage return `"\r"` without a new line
 * wipe out entire line with `"\x1b[2K\r"`
 
 ### Colors
-```
+```bash
 END = '\033[0m'
 
 GREY = '\033[90m'
@@ -94,13 +111,18 @@ B_CYAN = '\033[106m'
 BOLD = '\033[1m'
 UNDERLINE = '\033[4m'
 ```
+
 ## External IP
-```
+
+```bash
 curl 'https://api.ipify.org'
 ```
+
 ## Cron Examples
+
 ### Examples
-```
+
+```bash
 * * * * *  command to execute
 │ │ │ │ │
 │ │ │ │ └─── day of week (0 - 6) (0 to 6 are Sunday to Saturday, or use names; 7 is Sunday, the same as 0)
@@ -111,19 +133,24 @@ curl 'https://api.ipify.org'
 ```
 
 ## Sum a file
-```
+
+```bash
 awk '{s+=$1} END {printf "%.0f", s}' mydatafile
 ```
 
 ## Find potential dupes in filesystem
+
 ### Fast and fuzzy
+
 Uses block size; works best when filtering for larger files (in this example > 1MB):
-```
+```bash
 find . -type f -size +1000000c -exec ls -s {} \; sort -g | tee /tmp/files_sorted_by_size.out | cut -f 1 -d ' ' | uniq -d > /tmp/dupe_sizes.out; grep -ihf /tmp/dupe_sizes.out /tmp/files_sorted_by_size.out > /tmp/dupes.out
 ```
+
 ### Slow and exact
+
 Uses checksums:
-```
+```bash
 find . -type f -exec cksum {} \; | sort -g | tee /tmp/files_sorted_by_checksum.out | cut -f 1,2 -d ' ' | uniq -d > /tmp/dupe_checksums.out; grep -ihf /tmp/dupe_checksums.out /tmp/files_sorted_by_checksum.out > /tmp/dupes.out
 ```
 
@@ -264,7 +291,7 @@ grep [pattern] [file/text] - find text in file(s)/text
 ```
 
 # Scratch Pad
-```
+```bash
 for date in 20170721 20170818 20170915 20171215 20180119 20180316 20180615 20180720 20180921 20181221 20190118; do
   echo $date "->" `date -u -j -f "%Y%m%d%H%M%S" "${date}000000" "+%s"`;
 done
