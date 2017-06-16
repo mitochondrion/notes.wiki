@@ -297,9 +297,9 @@ for date in 20170721 20170818 20170915 20171215 20180119 20180316 20180615 20180
 done
 
 dates=( 20170721 20170818 20170915 20171215 20180119 20180316 20180615 20180720 20180921 20181221 20190118 )
-for date in "${dates[@]}";
+for date in ${dates[@]}
 do
-  echo $date "->" `date -u -j -f "%Y%m%d%H%M%S" "${date}000000" "+%s"`;
+  echo $date "->" `date -u -j -f "%Y%m%d%H%M%S" "${date}000000" "+%s"`
 done
 
 =========
@@ -315,7 +315,7 @@ EXPIRY_DATES=(20170721 20170818 20170915 20171215 20180119 20180316 20180615 201
 NOW=`date +\%Y\%m\%d.%H%M`
 echo -e "\n=====> Scraping options at ${NOW}\n"
 
-for EXPIRY_DATE in "${EXPIRY_DATES[@]}"
+for EXPIRY_DATE in ${EXPIRY_DATES[@]}
 do
     URL=https://query2.finance.yahoo.com/v7/finance/options/SPY?date=`date -u -j -f "%Y%m%d%H%M%S" "${EXPIRY_DATE}000000" "+%s"`
     echo $URL
