@@ -275,4 +275,20 @@ do
   echo $date "->" `date -u -j -f "%Y%m%d%H%M%S" "${date}000000" "+%s"`;
 done
 
+=========
+
+declare -a EXPIRY_DATES=(20170721 20170818 20170915 20171215 20180119 20180316 20180615 20180720 20180921 20181221 20190118)
+NOW=`date +\%Y\%m\%d.%H%M`
+
+for EXPIRY_DATE in "${EXPIRY_DATES[@]}"
+do
+    URL=https://query2.finance.yahoo.com/v7/finance/options/SPY?date=`date -u -j -f "%Y%m%d%H%M%S" "${EXPIRY_DATE}000000" "+%s"`
+    curl $URL > ~/Documents/options/SPY${EXPIRY_DATE}.${NOW}
+    sleep .5
+done
+
+==============
+
+NOW=`date +\%Y\%m\%d.%H%M`; for EXPIRY_DATE in 20170721 20170818 20170915 20171215 20180119 20180316 20180615 20180720 20180921 20181221 20190118; do echo "curl https://query2.finance.yahoo.com/v7/finance/options/SPY?date="`date -u -j -f "%Y%m%d%H%M%S" "${EXPIRY_DATE}000000" "+%s"`" > ~/Documents/options/SPY${EXPIRY_DATE}.${NOW}; sleep .5"; done
+
 ```
