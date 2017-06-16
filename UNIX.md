@@ -304,15 +304,26 @@ done
 
 =========
 
-declare -a EXPIRY_DATES=(20170721 20170818 20170915 20171215 20180119 20180316 20180615 20180720 20180921 20181221 20190118)
+#!/bin/bash
+
+# crontab: every five minutes from five minutes before market open to five minute after market close on weekdays
+# 25/5 9 * * 1-5 /usr/local/bin/options >> /tmp/cron.out 2>&1
+# */5 10-15 * * 1-5 /usr/local/bin/options >> /tmp/cron.out 2>&1
+# 0-5/5 16 * * 1-5 /usr/local/bin/options >> /tmp/cron.out 2>&1
+
+EXPIRY_DATES=(20170721 20170818 20170915 20171215 20180119 20180316 20180615 20180720 20180921 20181221 20190118)
 NOW=`date +\%Y\%m\%d.%H%M`
+echo -e "\n=====> Scraping options at ${NOW}\n"
 
 for EXPIRY_DATE in "${EXPIRY_DATES[@]}"
 do
     URL=https://query2.finance.yahoo.com/v7/finance/options/SPY?date=`date -u -j -f "%Y%m%d%H%M%S" "${EXPIRY_DATE}000000" "+%s"`
+    echo $URL
     curl $URL > ~/Documents/options/SPY${EXPIRY_DATE}.${NOW}
-    sleep .5
+    sleep 1
 done
+
+# NOW=`date +\%Y\%m\%d.%H%M`; for EXPIRY_DATE in 20170721 20170818 20170915 20171215 20180119 20180316 20180615 20180720 20180921 20181221 20190118; do echo "curl https://query2.finance.yahoo.com/v7/finance/options/SPY?date="`date -u -j -f "%Y%m%d%H%M%S" "${EXPIRY_DATE}000000" "+%s"`" > ~/Documents/options/SPY${EXPIRY_DATE}.${NOW}; sleep .5"; done
 
 ==============
 
