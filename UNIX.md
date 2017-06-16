@@ -3,7 +3,6 @@ Listen on localhost:port and incoming requests to `stdout`
 ```
 nc -l [PORT] -v`
 ```
-
 ## Kernel resources
 Processes:
 ```
@@ -30,10 +29,26 @@ lsof | awk '{print $1}' | uniq -c | sort -rn | head`
 ```
 
 ## Bound TCP sockets
-aka "Who usin' muh port(s)?"
+aka _"Who usin' muh port(s)?"_
 ```
 lsof -i tcp[:PORT]
 ```
+## date
+YYYY/MM/DD hh:mm:ss
+```
+date "+%Y/%m/%d %H:%M:%S"
+```
+### UNIX -> HUMAN
+(Probably OSX specific)
+```
+date -u -r 1498780800
+```
+### HUMAN -> UNIX
+(Probably OSX specific)
+```
+date -u -j -f "%Y%m%d%H%M%S" "20170630000000" "+%s"
+```
+
 ## Hammer Time
 ```
 while true; do ps aux | grep curl | wc -l; sleep .2; done
@@ -117,7 +132,6 @@ find . -type f -exec cksum {} \; | sort -g | tee /tmp/files_sorted_by_checksum.o
 ## Random Useful Stuff
 ```
 man [command]                     - manual page
-date +%Y%m%d                      - output YYYYMMDD
 lsof                              - list open files and the owning process
 finger [username]                 - get user info
 crontab -l                        - list cron jobs
