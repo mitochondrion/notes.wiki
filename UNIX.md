@@ -265,7 +265,9 @@ grep [pattern] [file/text] - find text in file(s)/text
 
 # Scratch Pad
 ```
-for date in 20170721 20170818 20170915 20171215 20180119 20180316 20180615 20180720 20180921 20181221 20190118; do echo $date "->" `date -u -j -f "%Y%m%d%H%M%S" "${date}000000" "+%s"`; done
+for date in 20170721 20170818 20170915 20171215 20180119 20180316 20180615 20180720 20180921 20181221 20190118; do
+  echo $date "->" `date -u -j -f "%Y%m%d%H%M%S" "${date}000000" "+%s"`;
+done
 
 
 ```
