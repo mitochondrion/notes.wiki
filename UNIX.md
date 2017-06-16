@@ -38,12 +38,12 @@ YYYY/MM/DD hh:mm:ss
 ```
 date "+%Y/%m/%d %H:%M:%S"
 ```
-### UNIX -> HUMAN
+UNIX -> HUMAN
 (Probably OSX specific)
 ```
 date -u -r 1498780800
 ```
-### HUMAN -> UNIX
+HUMAN -> UNIX
 (Probably OSX specific)
 ```
 date -u -j -f "%Y%m%d%H%M%S" "20170630000000" "+%s"
