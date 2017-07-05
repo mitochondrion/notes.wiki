@@ -1,3 +1,6 @@
+## Manually build
+`./gradlew clean assembleDebug`
+
 ## Manually install apk
 * `~/Library/Android/sdk/platform-tools/adb`
 * `adb install [path to .apk]`
