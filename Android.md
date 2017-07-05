@@ -1,4 +1,4 @@
-## Proguard for library
+## Declare Proguard rules for library
 ```java
 android {
     ...
