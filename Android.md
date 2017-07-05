@@ -1,5 +1,18 @@
+## Proguard for library
+```java
+android {
+    ...
+    defaultConfig {
+        ...
+        consumerProguardFiles 'proguard-rules.pro'
+    }
+}
+```
+
 ## Manually build
-`./gradlew clean assembleDebug`
+```bash
+./gradlew clean assembleDebug
+```
 
 ## Manually install apk
 * `~/Library/Android/sdk/platform-tools/adb`
