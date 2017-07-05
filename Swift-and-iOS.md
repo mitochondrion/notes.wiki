@@ -225,7 +225,7 @@ extension URLComponents {
 }
 ```
 
-Update CocoaPods and Carthage
+# Update CocoaPods and Carthage
 After updating the version in the `podspec`:
 ```bash
 git fetch -p --tags
