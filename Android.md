@@ -19,6 +19,9 @@ Via emulator:
 1. Change `Proxy` to local IP where Charles is running
 1. Change `Port` to Charles default (should be `8888`)
 
+### Install SSL cert
+1. Visit `http://charlesproxy.com/getssl` in the emulator browser
+
 ## Declare Proguard rules for library
 ```java
 android {
