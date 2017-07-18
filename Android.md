@@ -1,8 +1,8 @@
 ## Proxy through Charles
 ### Configure Charles
-- Open `Proxy` > `Proxy Settings`
+- Open **Proxy > Proxy Settings**
 - Leave the port as default (`8888`) and select _“Enable transparent HTTP Proxying”_
-- Open `Proxy` > `SSL Proxy Settings`
+- Open **Proxy > SSL Proxy Settings**
 - Select _“Enable SSL Proxying”_
 - Add a new entry `*` in _"Locations"_
 ### Configure emulator
@@ -11,7 +11,7 @@ Via command line:
 - Run: `emulator -netdelay none -netspeed full -avd [EMULATOR NAME] -http-proxy [LOCAL IP WHERE CHARLES IS RUNNING]:[DEFAULT CHARLES PORT (should be 8888)]`
   
 Via emulator:
-- Open `Settings` > `Wireless & networks` > `... More` > `Cellular networks` > `Access Point Names` > `T-Mobile US`
+- Open **Settings > Wireless & networks > ... More > Cellular networks > Access Point Names > T-Mobile US**
 - Change `Proxy` to local IP where Charles is running
 - Change `Port` to Charles default (should be `8888`)
 
