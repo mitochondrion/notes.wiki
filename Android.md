@@ -1,19 +1,21 @@
 ## Proxy through Charles
 ### Configure Charles
-- Open **Proxy > Proxy Settings**
-- Leave the port as default (`8888`) and select _“Enable transparent HTTP Proxying”_
-- Open **Proxy > SSL Proxy Settings**
-- Select _“Enable SSL Proxying”_
-- Add a new entry `*` in _"Locations"_
+* Open **Proxy > Proxy Settings**
+* Leave the port as default (`8888`) and select _“Enable transparent HTTP Proxying”_
+* Open **Proxy > SSL Proxy Settings**
+* Select _“Enable SSL Proxying”_
+* Add a new entry `*` in _"Locations"_
 ### Configure emulator
 Via command line:
-- Check `~/.android/avd/` for emulator name, e.g. `Nexus_5X_API_25`
-- Run: `emulator -netdelay none -netspeed full -avd [EMULATOR NAME] -http-proxy [LOCAL IP WHERE CHARLES IS RUNNING]:[DEFAULT CHARLES PORT (should be 8888)]`
+* Run: `emulator -netdelay none -netspeed full -avd [EMULATOR NAME] -http-proxy [LOCAL IP]]:[PORT]`
+  * `EMULATOR NAME`: List of emulators in `~/.android/avd/` e.g. `Nexus_5X_API_25`
+  * `LOCAL IP`: IP of machine where Charles is running
+  * `PORT`: Default Charles port (should be `8888`)
   
 Via emulator:
-- Open **Settings > Wireless & networks > ... More > Cellular networks > Access Point Names > T-Mobile US**
-- Change `Proxy` to local IP where Charles is running
-- Change `Port` to Charles default (should be `8888`)
+* Open **Settings > Wireless & networks > ... More > Cellular networks > Access Point Names > T-Mobile US**
+* Change `Proxy` to local IP where Charles is running
+* Change `Port` to Charles default (should be `8888`)
 
 ## Declare Proguard rules for library
 ```java
