@@ -7,7 +7,10 @@
 * Add a new entry `*` in _"Locations"_
 ### Configure emulator
 Via command line:
-* Run: `emulator -netdelay none -netspeed full -avd [EMULATOR NAME] -http-proxy [LOCAL IP]]:[PORT]`
+* Run:
+```bash
+emulator -netdelay none -netspeed full -avd [EMULATOR NAME] -http-proxy [LOCAL IP]]:[PORT]
+```
   * `EMULATOR NAME`: List of emulators in `~/.android/avd/` e.g. `Nexus_5X_API_25`
   * `LOCAL IP`: IP of machine where Charles is running
   * `PORT`: Default Charles port (should be `8888`)
