@@ -3,7 +3,7 @@
 - Open `Proxy` > `Proxy Settings`
 - Leave the port as default (`8888`) and select _“Enable transparent HTTP Proxying”_
 - Open `Proxy` > `SSL Proxy Settings`
-- Select “Enable SSL Proxying”
+- Select _“Enable SSL Proxying”_
 - Add a new entry `*` in _"Locations"_
 ### Configure emulator
 Via command line:
