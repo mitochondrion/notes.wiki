@@ -142,7 +142,7 @@ DispatchQueue.global(qos: .background).async {
 
 # NSDecimal values
 ```swift
-let nums = ["", ".", "00", "01", ".10", ".1", "1.", "1..", "1...", "1..1", ".0", "0.", "0.1", "1.0", "1e5", "1x5", "1e", "e5", "NaN"]
+let nums = ["", ".", "00", "01", ".10", ".1", "1.", "1..", "1...", "1..1", ".0", "0.", "0.1", "1.0", "1.2.3", "1e5", "1x5", "1e", "e5", "0e5", "1.2e3.4e5x", " 1 2 ", "x1", "NaN"]
 
 for num in nums {
     let numericValue = NSDecimalNumber.init(string: num)
@@ -165,10 +165,15 @@ Output:
 [0.] -> [0] false
 [0.1] -> [0.1] false
 [1.0] -> [1] false
+[1.2.3] -> [1.2] false
 [1e5] -> [100000] false
 [1x5] -> [1] false
 [1e] -> [1] false
 [e5] -> [0] false
+[0e5] -> [0] false
+[1.2e3.4e5x] -> [1200] false
+[ 1 2 ] -> [1] false
+[x1] -> [NaN] true
 [NaN] -> [NaN] true
 ```
 
