@@ -54,18 +54,18 @@ git push --force
 ```
 
 ## Tags
-Move tag
+Move tag:
 ```
 git fetch -p --tags
 git tag -d [tag]
 git tag [tag]
 git push --tags -f
 ```
-Latest tag
+Latest tag:
 ```
 git describe --abbrev=0 --tags
 ```
-Tag of current commit
+Tag of current commit:
 ```
 git tag -l --points-at HEAD
 ```
