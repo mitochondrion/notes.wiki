@@ -61,3 +61,11 @@ git tag -d [tag]
 git tag [tag]
 git push --tags -f
 ```
+Latest tag
+```
+git describe --abbrev=0 --tags
+```
+Tag of current commit
+```
+git tag -l --points-at HEAD
+```
