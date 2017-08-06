@@ -2,7 +2,7 @@
 ```bash
 pip3 install [module]
 python3 -m [module]
-# ex:
+# e.g.:
 pip3 install pylint
 python3 -m pylint somefile.py
 ```
