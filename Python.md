@@ -1,3 +1,12 @@
+## Invoke python3 pip module
+```bash
+pip3 install [module]
+python3 -m [module]
+# ex:
+pip3 install pylint
+python3 -m pylint somefile.py
+```
+
 ## Stop urllib3 from spewing
 ```python
 requests.packages.urllib3.disable_warnings()
