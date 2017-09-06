@@ -1,9 +1,9 @@
 # Read CSV
 ```r
-data <- read.csv("/Some/file.csv", header = TRUE)
+data = read.csv("/Some/file.csv", header = TRUE)
 ```
 
 Pick file:
 ```r
-data <- read.csv(file.choose(), header = TRUE)
+data = read.csv(file.choose(), header = TRUE)
 ```
