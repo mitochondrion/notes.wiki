@@ -49,6 +49,18 @@ HUMAN -> UNIX:
 date -u -j -f "%Y%m%d%H%M%S" "20170630000000" "+%s"
 ```
 
+## Commify integer
+```bash
+printf "%'d" 123456
+```
+
+## Sum a column of sizes/counts/times/etc.
+```bash
+cut -f[column index] -d[delimiter] [file path] | awk '{s+=$1} END {printf "%.0f\n", s}'
+# Or if column already separated
+awk '{s+=$1} END {printf "%.0f", s}' [file path]
+```
+
 ## Hammer Time
 ```bash
 while true; do ps aux | grep curl | wc -l; sleep .2; done
@@ -114,13 +126,6 @@ curl 'https://api.ipify.org'
 │ │ └───────────── day of month (1 - 31)
 │ └────────────────── hour (0 - 23)
 └─────────────────────── min (0 - 59)
-```
-
-## Sum a column of sizes/counts/times/etc.
-```bash
-cut -f[column index] -d[delimiter] [file path] | awk '{s+=$1} END {printf "%.0f\n", s}'
-# Or if column already separated
-awk '{s+=$1} END {printf "%.0f", s}' [file path]
 ```
 
 ## Find potential dupes in filesystem
