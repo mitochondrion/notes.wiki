@@ -1,26 +1,22 @@
 ## Netcat
-
 Listen on localhost:port and incoming requests to `stdout`
 ```bash
 nc -l [PORT] -v`
 ```
 
 ## Kernel resources
-
 Processes:
 ```bash
 sysctl -a | grep maxproc
 sudo sysctl -w kern.maxproc=2500
 sudo sysctl -w kern.maxprocperuid=2048
 ```
-
 Files Handles:
 ```bash
 sysctl -a | grep files
 sudo sysctl -w kern.maxfiles=12288
 sudo sysctl -w kern.maxfilesperproc=10240
 ```
-
 Sockets:
 ```bash
 sysctl -a | grep somax
@@ -29,37 +25,31 @@ ulimit -n 10240
 ```
 
 ## Current File Handle Counts
-
 ```bash
 lsof | awk '{print $1}' | uniq -c | sort -rn | head`
 ```
 
 ## Bound TCP sockets
-
 aka _"Who usin' muh port(s)?"_
 ```bash
 lsof -i tcp[:PORT]
 ```
 
 ## date
-
 YYYY/MM/DD hh:mm:ss
 ```bash
 date "+%Y/%m/%d %H:%M:%S"
 ```
-
 UNIX -> HUMAN:
 ```bash
 date -u -r 1498780800
 ```
-
 HUMAN -> UNIX:
 ```bash
 date -u -j -f "%Y%m%d%H%M%S" "20170630000000" "+%s"
 ```
 
 ## Hammer Time
-
 ```bash
 while true; do ps aux | grep curl | wc -l; sleep .2; done
 while true; do curl -NSso /dev/null -w "%{http_code}\n" [ENDPOINT] >> /tmp/node_hammer_status & done
@@ -68,15 +58,12 @@ psef curl | wc -l
 ```
 
 ## Zombie Processes
-
 ```bash
 ps aux | awk '"[Zz]" ~ $8 { printf("%s, PID = %d\n", $8, $2); }'
 ```
 
 ## Terminal Control Characters
-
 ### Overwrite previous line
-
 * Append carriage return `"\r"` without a new line
 * wipe out entire line with `"\x1b[2K\r"`
 
@@ -113,15 +100,12 @@ UNDERLINE = '\033[4m'
 ```
 
 ## External IP
-
 ```bash
 curl 'https://api.ipify.org'
 ```
 
 ## Cron Examples
-
 ### Examples
-
 ```bash
 * * * * *  command to execute
 │ │ │ │ │
@@ -132,16 +116,15 @@ curl 'https://api.ipify.org'
 └─────────────────────── min (0 - 59)
 ```
 
-## Sum a file
-
+## Sum a size column
 ```bash
-awk '{s+=$1} END {printf "%.0f", s}' mydatafile
+cut -f[column index] -d[delimiter] [file path] | awk '{s+=$1} END {printf "%.0f\n", s}'
+# Or if column already separated
+awk '{s+=$1} END {printf "%.0f", s}' [file path]
 ```
 
 ## Find potential dupes in filesystem
-
 ### Fast and fuzzy
-
 Uses block size; works best when filtering for larger files (in this example > 1MB):
 ```bash
 find . -type f -size +1000000c -exec ls -s {} \; sort -g | tee /tmp/files_sorted_by_size.out | cut -f 1 -d ' ' | uniq -d > /tmp/dupe_sizes.out; grep -ihf /tmp/dupe_sizes.out /tmp/files_sorted_by_size.out > /tmp/dupes.out
