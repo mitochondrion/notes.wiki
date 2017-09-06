@@ -116,7 +116,7 @@ curl 'https://api.ipify.org'
 └─────────────────────── min (0 - 59)
 ```
 
-## Sum a size column
+## Sum a column of sizes/counts/times/etc.
 ```bash
 cut -f[column index] -d[delimiter] [file path] | awk '{s+=$1} END {printf "%.0f\n", s}'
 # Or if column already separated
