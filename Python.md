@@ -49,3 +49,22 @@ import datetime
 for date in timestampList:
     print datetime.datetime.utcfromtimestamp(date).strftime('%Y%m%d') + ', ' + str(date)
 ```
+
+## Filter csv file example
+Single pass:
+```python
+filteredLines = [line for line in open('/tmp/mp3.txt') if int(line.split(',')[0]) > 100000]
+output = ''.join(filteredLines) # Already has a line break because it was never stripped
+outFile = open('bigMp3.txt', 'w')
+outFile.write(output)
+outFile.close()
+```
+More complex:
+```python
+rows = [line.rstrip('\n').split(',') for line in open('/tmp/mp3.txt')]
+filteredLines = [','.join(row) for row in rows if int(row[0]) > 100000 and 'foo' in row[2]]
+output = '\n'.join(filteredLines)
+outFile = open('bigFooMp3.txt', 'w')
+outFile.write(output)
+outFile.close()
+```
