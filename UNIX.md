@@ -35,6 +35,11 @@ aka _"Who usin' muh port(s)?"_
 lsof -i tcp[:PORT]
 ```
 
+## Cut by spaces
+```bash
+tr -s ' ' | cut -d ' ' -f [column #s]
+```
+
 ## date
 YYYY/MM/DD hh:mm:ss
 ```bash
