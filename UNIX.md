@@ -24,7 +24,7 @@ sudo sysctl -w kern.ipc.somaxconn=2048
 ulimit -n 10240
 ```
 
-## Current File Handle Counts
+## Current file handle counts
 ```bash
 lsof | awk '{print $1}' | uniq -c | sort -rn | head`
 ```
