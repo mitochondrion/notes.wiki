@@ -64,6 +64,9 @@ printf "%'d" 123456
 cut -f[column index] -d[delimiter] [file path] | awk '{s+=$1} END {printf "%.0f\n", s}'
 # Or if column already separated
 awk '{s+=$1} END {printf "%.0f", s}' [file path]
+
+# Ex:
+cut -f3 -d, stuff.csv | awk '{s+=$1} END {printf "%.0f\n", s}'
 ```
 
 ## Hammer Time
@@ -82,7 +85,7 @@ ps aux | awk '"[Zz]" ~ $8 { printf("%s, PID = %d\n", $8, $2); }'
 ## Parallelize repeated command
 ```bash
 seq [# runs] | xargs -P[max threads] -I"asdf" [command]
-Ex:
+# Ex:
 seq 100 | xargs -P20 -I"asdf" echo curl www.google.com
 ```
 
