@@ -38,6 +38,9 @@ lsof -i tcp[:PORT]
 ## Cut by spaces
 ```bash
 tr -s ' ' | cut -d ' ' -f [column #s]
+
+# Ex: Extract size and name of files in current directory
+ls -l | tr -s ' ' | cut -d ' ' -f "5 9" 
 ```
 
 ## date
@@ -61,11 +64,10 @@ printf "%'d" 123456
 
 ## Sum a column of sizes/counts/times/etc.
 ```bash
-cut -f[column index] -d[delimiter] [file path] | awk '{s+=$1} END {printf "%.0f\n", s}'
-# Or if column already separated
+# Ex: Single list of values in a file
 awk '{s+=$1} END {printf "%.0f", s}' [file path]
 
-# Ex:
+# Ex: Sum csv file column
 cut -f3 -d, stuff.csv | awk '{s+=$1} END {printf "%.0f\n", s}'
 ```
 
@@ -74,7 +76,7 @@ cut -f3 -d, stuff.csv | awk '{s+=$1} END {printf "%.0f\n", s}'
 while true; do ps aux | grep curl | wc -l; sleep .2; done
 while true; do curl -NSso /dev/null -w "%{http_code}\n" [ENDPOINT] >> /tmp/node_hammer_status & done
 time for i in {1..10000}; do curl -NSso /dev/null [ENDPOINT] & done
-psef curl | wc -l
+ps -ef | grep curl | wc -l
 ```
 
 ## Zombie Processes
@@ -85,6 +87,7 @@ ps aux | awk '"[Zz]" ~ $8 { printf("%s, PID = %d\n", $8, $2); }'
 ## Parallelize repeated command
 ```bash
 seq [# runs] | xargs -P[max threads] -I"asdf" [command]
+
 # Ex:
 seq 100 | xargs -P20 -I"asdf" echo curl www.google.com
 ```
