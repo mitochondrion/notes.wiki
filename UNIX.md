@@ -79,6 +79,11 @@ psef curl | wc -l
 ps aux | awk '"[Zz]" ~ $8 { printf("%s, PID = %d\n", $8, $2); }'
 ```
 
+## Parallelize repeated command
+```bash
+seq [# runs] | xargs -P[max threads] -Iasdf [command]
+```
+
 ## Terminal Control Characters
 ### Overwrite previous line
 * Append carriage return `"\r"` without a new line
