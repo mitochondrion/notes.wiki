@@ -82,6 +82,8 @@ ps aux | awk '"[Zz]" ~ $8 { printf("%s, PID = %d\n", $8, $2); }'
 ## Parallelize repeated command
 ```bash
 seq [# runs] | xargs -P[max threads] -I"asdf" [command]
+Ex:
+seq 100 | xargs -P20 -I"asdf" echo curl www.google.com
 ```
 
 ## Terminal Control Characters
