@@ -23,6 +23,25 @@ sysctl -a | grep somax
 sudo sysctl -w kern.ipc.somaxconn=2048
 ulimit -n 10240
 ```
+## Checksums (OSX)
+|Rank|Speed (~200MB input)|Collision Avoidance|
+|---|---|---|
+|1.|`crc32` 1x|`shasum -a 512` 512 bit|
+|2.|`sum` 2.5x|`shasum -a 256` 256 bit|
+|3.|`md5` 3.5x|`shasum` 160 bit|
+|4.|`cksum` 4x|`md5` 128 bit|
+|5.|`shasum` 4.5x|`cksum` 64 bit|
+|5.|`shasum -a 512` 6.5x|`crc32` 32 bit|
+|6.|`shasum -a 256` 9x|`sum` 16 bit|
+
+
+```bash
+sum
+crc32
+md5 
+cksum
+shasum
+```
 
 ## Current file handle counts
 ```bash
