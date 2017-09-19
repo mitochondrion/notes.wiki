@@ -92,6 +92,11 @@ seq [# runs] | xargs -P[max threads] -I"asdf" [command]
 seq 100 | xargs -P20 -I"asdf" echo curl www.google.com
 ```
 
+## Find all non-hidden files recursively
+```bash
+find $PWD -name ".*" -prune -o -print
+```
+
 ## Terminal Control Characters
 ### Overwrite previous line
 * Append carriage return `"\r"` without a new line
