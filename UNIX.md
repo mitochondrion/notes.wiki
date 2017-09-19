@@ -34,15 +34,6 @@ ulimit -n 10240
 |5.|`shasum -a 512` 6.5x|`crc32` 32 bit|
 |6.|`shasum -a 256` 9x|`sum` 16 bit|
 
-
-```bash
-sum
-crc32
-md5 
-cksum
-shasum
-```
-
 ## Current file handle counts
 ```bash
 lsof | awk '{print $1}' | uniq -c | sort -rn | head`
