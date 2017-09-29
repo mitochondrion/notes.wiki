@@ -1,3 +1,9 @@
+## Set up git hooks
+Allow git hooks to be checked in with the repo
+```bash
+git config core.hooksPath .githooks
+```
+
 ## Configuration
 https://github.com/mitochondrion/dotfiles/blob/master/.gitconfig
 https://github.com/mitochondrion/dotfiles/blob/master/.gitignore
