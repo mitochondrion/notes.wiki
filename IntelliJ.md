@@ -2,7 +2,7 @@
 - Go the the `registry`
 - Change the value for `terminal.buffer.max.lines.count`
 
-## Key mappings
+## Custom key mappings
 - `Command+8` -> `Terminal`
 - `Command+u` -> `Show usages`
 - `Command+i` -> `Go to implementation`
