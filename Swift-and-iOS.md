@@ -229,6 +229,10 @@ extension URLComponents {
     }
 }
 ```
+# Use local CocoaPods pod
+```ruby
+pod 'MyPod', :path => '/Path/To/Pod'
+```
 
 # Update CocoaPods and Carthage
 After updating the version in the `podspec`:
