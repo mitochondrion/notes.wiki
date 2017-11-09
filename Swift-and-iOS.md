@@ -15,6 +15,11 @@ extension Array {
 }
 ```
 # Object names
+For any:
+```swift
+String(describing: type(of: anyObject))
+```
+Extension for all:
 ```swift
 extension NSObject {
     var className: String {
