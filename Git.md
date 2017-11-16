@@ -17,6 +17,13 @@ git bisect [good|bad] # repeat until git finds the first bad commit
 git bisect reset
 ```
 
+## Rebase fork onto upstream
+```
+git remote add upstream git://github.com/[UPSTREAM_REPO].git
+git fetch upstream -p
+git rebase upstream [BRANCH]
+```
+
 ## Resolve One sided merge conflict
 ```
 git checkout --ours [FILE]
