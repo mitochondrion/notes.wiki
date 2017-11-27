@@ -15,3 +15,8 @@ brew services stop mysql
 mysql.service start
 mysql.service stop
 ```
+
+# Change password
+```
+SET PASSWORD FOR 'user'@'localhost' = PASSWORD('MyNewPass');
+```
