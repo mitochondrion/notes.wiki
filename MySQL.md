@@ -1,10 +1,10 @@
-# Install
+# Install (OSX)
 ```shell
 brew update
 brew install mysql
 ```
 
-# Start/stop as daemon
+# Start/stop as daemon (OSX)
 ```bash
 brew services start mysql
 brew services stop mysql
