@@ -52,6 +52,10 @@ tr -s ' ' | cut -d ' ' -f [column #s]
 # Ex: Extract size and name of files in current directory
 ls -l | tr -s ' ' | cut -d ' ' -f "5 9" 
 ```
+## Delete by file pattern
+```bash
+find . -name '*media*.mp3' -delete
+```
 
 ## date
 YYYY/MM/DD hh:mm:ss
