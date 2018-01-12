@@ -16,6 +16,11 @@ mysql.service start
 mysql.service stop
 ```
 
+# Check status
+```bash
+mysqladmin -u root -p status
+```
+
 # Change password
 ```
 SET PASSWORD FOR 'user'@'localhost' = PASSWORD('MyNewPass');
