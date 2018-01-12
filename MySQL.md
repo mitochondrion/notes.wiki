@@ -20,3 +20,17 @@ mysql.service stop
 ```
 SET PASSWORD FOR 'user'@'localhost' = PASSWORD('MyNewPass');
 ```
+
+# Change port (or other default config)
+Create file `/etc/my.cnf`:
+```
+[client]
+port = 3307
+[mysqld]
+port = 3307
+bind-address = 127.0.0.1
+[mysqld_safe]
+[mysqldump]
+[mysql]
+[isamchk]
+```
