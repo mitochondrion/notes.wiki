@@ -108,7 +108,7 @@ seq 100 | xargs -P20 -I"asdf" echo curl www.google.com
 
 ## Print all non-hidden files in current dir by full path
 ```bash
-find $PWD -name ".*" -o -prune -print
+find $PWD -name ".*" -prune -o -print
 ```
 
 ## Terminal Control Characters
