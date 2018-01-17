@@ -159,8 +159,7 @@ UNDERLINE = '\033[4m'
 curl 'https://api.ipify.org'
 ```
 
-## Cron Examples
-### Examples
+## Cron Format
 ```bash
 * * * * *  command to execute
 │ │ │ │ │
