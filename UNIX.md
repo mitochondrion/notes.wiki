@@ -153,10 +153,15 @@ B_CYAN = '\033[106m'
 BOLD = '\033[1m'
 UNDERLINE = '\033[4m'
 ```
+## Internal IP
+```bash
+ifconfig | grep "inet " | tail -1 | cut -d " " -f2'
+```
 
 ## External IP
 ```bash
 curl 'https://api.ipify.org'
+curl 'https://ifconfig.co'
 ```
 
 ## Cron Format
