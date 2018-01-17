@@ -111,6 +111,12 @@ seq 100 | xargs -P20 -I"asdf" echo curl www.google.com
 find $PWD -name ".*" -prune -o -print
 ```
 
+## Concat .ts files and transcode to .mp4
+```bash
+find . -name "*.ts" -prune -print | xargs cat > all.ts
+ffmpeg -i all.ts -acodec copy -vcodec copy all.mp4
+```
+
 ## Terminal Control Characters
 ### Overwrite previous line
 * Append carriage return `"\r"` without a new line
