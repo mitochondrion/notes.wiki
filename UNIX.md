@@ -106,9 +106,9 @@ seq [# runs] | xargs -P[max threads] -I"asdf" [command]
 seq 100 | xargs -P20 -I"asdf" echo curl www.google.com
 ```
 
-## Find all non-hidden files recursively
+## Print all non-hidden files in current dir by full path
 ```bash
-find $PWD -name ".*" -prune -o -print
+find $PWD -name ".*" -o -prune -print
 ```
 
 ## Terminal Control Characters
