@@ -2,7 +2,7 @@
 * `npm install -g node-inspector`
 * `node-debug bin/www`
 
-## Simple server
+## Simple repeat server
 * `npm install express`
 * `node ./app.js`
 ```javascript
