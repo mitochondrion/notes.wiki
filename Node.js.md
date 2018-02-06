@@ -23,7 +23,7 @@ app.use(bodyParser.raw(options));
 // app.use(bodyParser.urlencoded({ extended: false }))
 
 app.get(
-    '/',
+    '/*',
     function(req, res) {
         var output = '== GET == ' + new Date() + '\n' +
             'URL: ' + req.originalUrl + '\n' +
@@ -37,7 +37,7 @@ app.get(
 )
 
 app.post(
-    '/',
+    '/*',
     function(req, res) {
         var output = '== POST == ' + new Date() + '\n' +
             'URL: ' + req.originalUrl + '\n' +
