@@ -25,26 +25,28 @@ app.use(bodyParser.raw(options));
 app.get(
     '/',
     function(req, res) {
-        console.log('== GET == ' + new Date())
-        console.log('URL: ' + req.originalUrl)
-        console.log('QUERY: ' + JSON.stringify(req.query))
-        // console.log('BODY: ' + JSON.stringify(req.body))
-        console.log('BODY:\n' + req.body.toString())
-        console.log('')
-        res.send('Hello World!')
+        var output = '== GET == ' + new Date() + '\n' +
+            'URL: ' + req.originalUrl + '\n' +
+            'QUERY: ' + JSON.stringify(req.query) + '\n' +
+            'BODY:\n' + req.body.toString()
+            // 'BODY: ' + JSON.stringify(req.body)
+
+        console.log(output + '\n')
+        res.send(output)
     }
 )
 
 app.post(
     '/',
     function(req, res) {
-        console.log('== POST == ' + new Date())
-        console.log('URL: ' + req.originalUrl)
-        console.log('QUERY: ' + JSON.stringify(req.query))
-        // console.log('BODY: ' + JSON.stringify(req.body))
-        console.log('BODY:\n' + req.body.toString())
-        console.log('')
-        res.send('Hello World!')
+        var output = '== POST == ' + new Date() + '\n' +
+            'URL: ' + req.originalUrl + '\n' +
+            'QUERY: ' + JSON.stringify(req.query) + '\n' +
+            'BODY:\n' + req.body.toString()
+            // 'BODY: ' + JSON.stringify(req.body)
+
+        console.log(output + '\n')
+        res.send(output)
     }
 )
 
