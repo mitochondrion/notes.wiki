@@ -179,7 +179,7 @@ curl 'https://ifconfig.co'
 ### Fast and fuzzy
 Uses block size; works best when filtering for larger files (in this example > 1MB):
 ```bash
-find . -type f -size +1000000c -exec ls -s {} \; sort -g | tee /tmp/files_sorted_by_size.out | cut -f 1 -d ' ' | uniq -d > /tmp/dupe_sizes.out; grep -ihf /tmp/dupe_sizes.out /tmp/files_sorted_by_size.out > /tmp/dupes.out
+find . -type f -size +1000000c -exec ls -s {} \; | sort -g | tee /tmp/files_sorted_by_size.out | cut -f 1 -d ' ' | uniq -d > /tmp/dupe_sizes.out; grep -ihf /tmp/dupe_sizes.out /tmp/files_sorted_by_size.out > /tmp/dupes.out
 ```
 
 ### Slow and exact
