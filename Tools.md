@@ -28,4 +28,5 @@
   * https://yellowpencil.com/blog/getting-started-with-grunt-bower-and-node-js/
 
 ### Style Guides
-* Bootstrap Style Guide Boilerplate: https://github.com/kemie/Style-Guide-Boilerplate-Bootstrap-Edition
+* Bootstrap Style Guide Boilerplate
+  * https://github.com/kemie/Style-Guide-Boilerplate-Bootstrap-Edition
