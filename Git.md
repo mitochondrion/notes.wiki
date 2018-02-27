@@ -1,3 +1,9 @@
+## Install fancy-pants aliases and other useful miscellanea
+```
+wget https://raw.githubusercontent.com/mitochondrion/dotfiles/master/.gitconfig -O ~/.gitconfig
+wget https://raw.githubusercontent.com/mitochondrion/dotfiles/master/.gitignore -O ~/.gitignore
+```
+
 ## Set up git hooks
 Allow git hooks to be checked in with the repo
 ```bash
@@ -24,7 +30,7 @@ git fetch upstream -p
 git rebase upstream [BRANCH]
 ```
 
-## Resolve One sided merge conflict
+## Resolve one-sided merge conflict
 ```
 git checkout --ours [FILE]
 git checkout --theirs [FILE]
