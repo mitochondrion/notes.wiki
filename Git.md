@@ -39,7 +39,7 @@ git checkout --theirs [FILE]
 
 ## Show all stashes
 ```bash
-git stash list | awk -F: '{ print "\n\n\n==========\n"; print $0; print "==========\n\n"; system("git stash show -p " $1); }'
+git stash list | awk -F: '{ print "\n\n\n=========="; print $0; print "==========\n\n"; system("git stash show -p " $1); }'
 ```
 
 ## Cleanup
