@@ -8,7 +8,7 @@ git config core.hooksPath .githooks
 Fancy-pants aliases and other useful miscellanea
 https://github.com/mitochondrion/dotfiles/blob/master/.gitconfig
 https://github.com/mitochondrion/dotfiles/blob/master/.gitignore
-For the brave (or trusting (or stupid)):
+For the brave (or stupid):
 ```bash
 wget https://raw.githubusercontent.com/mitochondrion/dotfiles/master/.gitconfig -O ~/.gitconfig
 wget https://raw.githubusercontent.com/mitochondrion/dotfiles/master/.gitignore -O ~/.gitignore
