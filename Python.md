@@ -13,7 +13,7 @@ python3 -m pylint somefile.py
 requests.packages.urllib3.disable_warnings()
 ```
 
-## Markdown from reddit post
+## Get original markdown from reddit post
 Convert comment permalink to json:  
 `https://www.reddit.com/r/geopolitics/comments/5bgwfj/culminating_analysis_of/`  
 becomes  
@@ -50,8 +50,39 @@ for date in timestampList:
     print datetime.datetime.utcfromtimestamp(date).strftime('%Y%m%d') + ', ' + str(date)
 ```
 
+## Scrape using Selenium WebDriver with a proxy
+```python
+import json
+from selenium import webdriver
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.common.proxy import Proxy, ProxyType
+
+options = webdriver.ChromeOptions()
+options.add_argument('headless')
+options.add_argument('window-size=1200x600')
+
+capabilities = webdriver.DesiredCapabilities.CHROME
+
+prox = Proxy()
+prox.proxy_type = ProxyType.MANUAL
+prox.http_proxy = "123.45.67.890:1234"
+prox.socks_proxy = "123.45.67.890:1234"
+prox.ssl_proxy = "123.45.67.890:1234"
+prox.add_to_capabilities(caps)
+
+driver = webdriver.Chrome(chrome_options=options)
+driver.set_window_size(1920, 1080)
+driver.maximize_window()
+driver.implicitly_wait(120)
+
+driver.get('https://api.ipify.org?format=json')
+ipJson = driver.find_element_by_css_selector('pre').text
+ip = json.loads(ipJson)['ip']
+print("WebDriver requests configured to originate from " + ip)
+```
+
 ## Filter csv file example
-Single pass:
+Filter on single column:
 ```python
 filteredLines = [line for line in open('/tmp/mp3.txt') if int(line.split(',')[0]) > 100000]
 output = ''.join(filteredLines) # Already has a line break because it was never stripped
@@ -59,7 +90,7 @@ outFile = open('bigMp3.txt', 'w')
 outFile.write(output)
 outFile.close()
 ```
-More complex:
+Filter on multiple columns:
 ```python
 rows = [line.rstrip('\n').split(',') for line in open('/tmp/mp3.txt')]
 filteredLines = [','.join(row) for row in rows if int(row[0]) > 100000 and 'foo' in row[2]]
