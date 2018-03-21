@@ -8,6 +8,17 @@ pip3 install pylint
 python3 -m pylint somefile.py
 ```
 
+## Disable pylint warnings
+Place a comment inside a block to disable a specific warning for that block
+```python
+# pylint: disable=C0321
+```
+Place at the top of the file to disable for entire file
+```python
+# pylint: disable=C
+# pylint: disable=W
+```
+
 ## Stop urllib3 from spewing
 ```python
 requests.packages.urllib3.disable_warnings()
