@@ -1,4 +1,5 @@
-## SUPER BEST ULTIMATE vim settings
+## Config
+⏣SUPERIOR ULTRABEST™⏣ vim settings:  
 https://github.com/mitochondrion/dotfiles/blob/master/.vimrc
 
 ## Vim startup diagnostics
