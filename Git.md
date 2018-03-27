@@ -1,18 +1,18 @@
+## Configuration
+⏣SUPERIOR ULTRABEST™⏣ git settings. Provides fancy-pants aliases, default configs, and other useful miscellanea:  
+https://github.com/mitochondrion/dotfiles/blob/master/.gitconfig  
+https://github.com/mitochondrion/dotfiles/blob/master/.gitignore  
+  
+For the brave (and/or stupid):
+```bash
+wget https://raw.githubusercontent.com/mitochondrion/dotfiles/master/.gitconfig -O ~/.gitconfig
+wget https://raw.githubusercontent.com/mitochondrion/dotfiles/master/.gitignore -O ~/.gitignore
+```
+
 ## Set up git hooks
 Allow git hooks to be checked in with the repo
 ```bash
 git config core.hooksPath .githooks
-```
-
-## Configuration
-Fancy-pants aliases, default configs, and other useful miscellanea:  
-https://github.com/mitochondrion/dotfiles/blob/master/.gitconfig  
-https://github.com/mitochondrion/dotfiles/blob/master/.gitignore  
-  
-For the brave (or stupid):
-```bash
-wget https://raw.githubusercontent.com/mitochondrion/dotfiles/master/.gitconfig -O ~/.gitconfig
-wget https://raw.githubusercontent.com/mitochondrion/dotfiles/master/.gitignore -O ~/.gitignore
 ```
 
 ## Bisect
