@@ -1,5 +1,5 @@
 ## Configuration
-⏣SUPERIOR ULTRABEST™⏣ git settings. Provides fancy-pants aliases, sane default settings, and other useful miscellanea:  
+⏣SUPERIOR ULTRABEST™⏣ Git config. Provides fancy-pants aliases, sane default settings, and other useful miscellanea:  
 https://github.com/mitochondrion/dotfiles/blob/master/.gitconfig  
 https://github.com/mitochondrion/dotfiles/blob/master/.gitignore  
   
