@@ -1,5 +1,5 @@
 ## Configuration
-⏣SUPERIOR ULTRABEST™⏣ vim settings. Provides fancy-pants aliases, sane defaults, and other useful miscellanea:
+⏣SUPERIOR ULTRABEST™⏣ vim settings. Provides fancy-pants aliases, sane default settings, and other useful miscellanea:
 https://github.com/mitochondrion/dotfiles/blob/master/.vimrc
   
 For the brave (and/or stupid):
