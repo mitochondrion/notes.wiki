@@ -86,10 +86,20 @@ driver.set_window_size(1920, 1080)
 driver.maximize_window()
 driver.implicitly_wait(120)
 
-driver.get('https://api.ipify.org?format=json')
-ipJson = driver.find_element_by_css_selector('pre').text
-ip = json.loads(ipJson)['ip']
-print("WebDriver requests configured to originate from " + ip)
+try:
+    driver.get('https://api.ipify.org?format=json')
+    ipJson = driver.find_element_by_css_selector('pre').text
+    ip = json.loads(ipJson)['ip']
+    print("WebDriver requests configured to originate from " + ip)
+except Exception as e:
+    print(type(e).__name__ + " Exception: " + str(e))
+    traceback.print_exc()
+    print("=====> Current URL:\n" + driver.current_url)
+    print("=====> Page source:\n" + driver.page_source)
+    print("=====> HAR log:\n" + driver.get_log("har")) # Useful! Will print out console log messages and failed requests, etc.
+    driver.save_screenshot('/tmp/webdriver.png')
+    driver.close()
+    driver.quit()
 ```
 
 ## Filter csv file example
