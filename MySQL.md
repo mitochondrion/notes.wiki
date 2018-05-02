@@ -21,6 +21,10 @@ mysql.service stop
 ```bash
 mysqladmin -u root -p status
 ```
+Or if you are managing services with Homebrew:
+```bash
+brew services list
+```
 
 # Change password
 ```
