@@ -1,4 +1,30 @@
 # Docker
+## Images
+Build image from Dockerfile, skip cache, with name and tag:
+```bash
+docker build --no-cache -t [NAME]:[TAG] [PATH TO DOCKERFILE]
+```
+
+Pull image from Docker Hub:
+```bash
+docker pull [REMOTE IMAGE NAME]
+```
+
+List all local images:
+```bash
+docker images
+```
+
+Inspect:
+```bash
+docker inspect [IMAGE NAME|ID]
+```
+
+History:
+```bash
+docker history [IMAGE NAME|ID]
+```
+
 ## Containers
 Create container from image and start it backgrounded with mapped port (necessary for OSX):
 ```bash
@@ -32,30 +58,4 @@ docker ps -q # id
 Delete:
 ```bash
 docker rm [CONTAINER NAME|ID]
-```
-
-## Images
-Build image from Dockerfile, skip cache, with name and tag:
-```bash
-docker build --no-cache -t [NAME]:[TAG] [PATH TO DOCKERFILE]
-```
-
-Pull image from Docker Hub:
-```bash
-docker pull [REMOTE IMAGE NAME]
-```
-
-List all local images:
-```bash
-docker images
-```
-
-Inspect:
-```bash
-docker inspect [IMAGE NAME|ID]
-```
-
-History:
-```bash
-docker history [IMAGE NAME|ID]
 ```
