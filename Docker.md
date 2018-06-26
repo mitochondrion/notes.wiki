@@ -24,6 +24,11 @@ History:
 docker history [IMAGE NAME|ID]
 ```
 
+Delete:
+```bash
+docker rmi [IMAGE NAME|ID]
+```
+
 ## Containers
 Create container from image and start it backgrounded with mapped port (necessary for OSX) and mounted directory:
 ```bash
