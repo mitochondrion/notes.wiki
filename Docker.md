@@ -52,10 +52,10 @@ docker images
 
 Inspect:
 ```bash
-docker inspect [IMAGE NAME]
+docker inspect [IMAGE NAME|ID]
 ```
 
 History:
 ```bash
-docker history
+docker history [IMAGE NAME|ID]
 ```
