@@ -14,7 +14,7 @@ docker ps -q # running containers by id
 
 Bash shell for a running container:
 ```bash
-docker exec -it [CONTAINER NAME/ID] bash
+docker exec -it [CONTAINER NAME|ID] bash
 ```
 
 Start/stop container:
