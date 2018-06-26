@@ -1,4 +1,3 @@
-# Docker
 ## Images
 Build image from Dockerfile, skip cache, with name and tag:
 ```bash
