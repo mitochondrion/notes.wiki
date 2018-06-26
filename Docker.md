@@ -1,8 +1,26 @@
 # Docker
 ## Containers
-List all containers:
+Create container from image and start it backgrounded with mapped port (necessary for OSX):
 ```bash
-docker ps -a
+docker run -d -p [HOST PORT]:[CONTAINER PORT] [IMAGE NAME|ID]
+```
+
+List containers:
+```bash
+docker ps -a # all containers
+docker ps --format "{{.Names}}" # running containers by name
+docker ps -q # running containers by id
+```
+
+Bash shell for a running container:
+```bash
+docker exec -it [CONTAINER NAME/ID] bash
+```
+
+Start/stop container:
+```bash
+docker start [CONTAINER NAME|ID]
+docker stop [CONTAINER NAME|ID]
 ```
 
 List running containers by name or id:
@@ -13,11 +31,21 @@ docker ps -q # id
 
 Delete:
 ```bash
-docker rm [CONTAINER NAME/ID]
+docker rm [CONTAINER NAME|ID]
 ```
 
 ## Images
-List:
+Build image from Dockerfile, skip cache, with name and tag:
+```bash
+docker build --no-cache -t [NAME]:[TAG] [PATH TO DOCKERFILE]
+```
+
+Pull image from Docker Hub:
+```bash
+docker pull [REMOTE IMAGE NAME]
+```
+
+List all local images:
 ```bash
 docker images
 ```
@@ -28,15 +56,6 @@ docker inspect [IMAGE NAME]
 ```
 
 History:
-```
-
-Build, skip cache, with name and tag:
 ```bash
-docker build --no-cache -t [NAME]:[TAG] [PATH TO DOCKERFILE]
-```
-
-## Run image
-Backgrounded with mapped port (necessary for OSX)
-```bash
-docker run -d -p [HOST PORT]:[CONTAINER PORT] [IMAGE NAME]
+docker history
 ```
