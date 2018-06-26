@@ -26,9 +26,9 @@ docker history [IMAGE NAME|ID]
 ```
 
 ## Containers
-Create container from image and start it backgrounded with mapped port (necessary for OSX):
+Create container from image and start it backgrounded with mapped port (necessary for OSX) and mounted directory:
 ```bash
-docker run -d -p [HOST PORT]:[CONTAINER PORT] [IMAGE NAME|ID]
+docker run -d -p [HOST PORT]:[CONTAINER PORT] --mount type=bind,source=[HOST DIR PATH],target=[CONTAINER DIR PATH] [IMAGE NAME|ID]
 ```
 
 List containers:
