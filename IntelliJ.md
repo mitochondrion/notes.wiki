@@ -6,3 +6,4 @@
 - `Command+8` -> `Terminal`
 - `Command+u` -> `Show usages`
 - `Command+i` -> `Go to implementation`
+- `Ctrl+j` -> `Down arrow` (for selecting autocomplete result in VIM mode)
