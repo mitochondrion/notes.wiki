@@ -53,12 +53,6 @@ docker start [CONTAINER NAME|ID]
 docker stop [CONTAINER NAME|ID]
 ```
 
-List running containers by name or id:
-```bash
-docker ps --format "{{.Names}}" # name
-docker ps -q # id
-```
-
 Delete:
 ```bash
 docker rm [CONTAINER NAME|ID]
