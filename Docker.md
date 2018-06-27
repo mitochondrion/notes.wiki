@@ -49,9 +49,9 @@ docker exec -it [CONTAINER NAME|ID] bash
 
 Start/stop/tail container:
 ```bash
-docker start [CONTAINER NAME|ID]
+docker start -a [CONTAINER NAME|ID] # attach to stdout
 docker stop [CONTAINER NAME|ID]
-docker attach [CONTAINER NAME|ID]
+docker attach [CONTAINER NAME|ID] # attach to stdout of already running container
 ```
 
 Delete:
