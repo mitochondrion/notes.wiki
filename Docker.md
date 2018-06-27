@@ -47,10 +47,11 @@ Bash shell for a running container:
 docker exec -it [CONTAINER NAME|ID] bash
 ```
 
-Start/stop container:
+Start/stop/tail container:
 ```bash
 docker start [CONTAINER NAME|ID]
 docker stop [CONTAINER NAME|ID]
+docker attach [CONTAINER NAME|ID]
 ```
 
 Delete:
