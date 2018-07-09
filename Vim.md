@@ -38,7 +38,7 @@ Executable
 ```
 :w|!./%
 ```
-Interpretable
+Interpretable (e.g. python)
 ```
-:w|![INTERPRETER (e.g. python)] ./%
+:w|!python ./%
 ```
