@@ -2,12 +2,43 @@
 ⏣SUPERIOR ULTRABEST™⏣ Vim config. Provides fancy-pants aliases, sane default settings, and other useful miscellanea:  
 https://github.com/mitochondrion/dotfiles/blob/master/.vimrc
   
-For the brave (and/or stupid):
+Install:
 ```bash
+# Install vim config
 wget https://raw.githubusercontent.com/mitochondrion/dotfiles/master/.vimrc -O ~/.vimrc
+
+# Install Pathogen vim plugin loader
+mkdir -p ~/.vim/autoload ~/.vim/bundle && \
+curl -LSso ~/.vim/autoload/pathogen.vim https://tpo.pe/pathogen.vim
+
+# Install vim plugins
+git clone https://github.com/scrooloose/nerdcommenter.git ~/.vim/bundle/nerdcommenter
+git clone https://github.com/scrooloose/nerdtree.git ~/.vim/bundle/nerdtree
+git clone https://github.com/airblade/vim-gitgutter ~/.vim/bundle/vim-gitgutter
+git clone https://github.com/mileszs/ack.vim.git ~/.vim/bundle/ack.vim
+git clone https://github.com/bronson/vim-trailing-whitespace ~/.vim/bundle/vim-trailing-whitespace
+git clone https://github.com/ctrlpvim/ctrlp.vim.git ~/.vim/bundle/ctrlp.vim
+git clone https://github.com/ervandew/supertab ~/.vim/bundle/supertab
+git clone https://github.com/ntpeters/vim-better-whitespace.git ~/.vim/bundle/vim-better-whitespace
+# git clone https://github.com/scrooloose/syntastic ~/.vim/bundle/syntastic # 🐌Removed because Syntastic can make vim unuseably slow
+
+# Install best vim colors
+mkdir ~/.vim/colors
+git clone https://github.com/chriskempson/tomorrow-theme.git ~/.vim/colors/tomorrow-theme
+cp ~/.vim/colors/tomorrow-theme/vim/colors/*.vim ~/.vim/colors/
 ```
 
 ## Vim startup diagnostics
 ```bash
 vim [file] --startuptime ~/vim.log
+```
+
+## Save and run current file
+Executable
+```
+:w|!./%
+```
+Interpretable
+```
+:w|![INTERPRETER (e.g. python)] ./%
 ```
