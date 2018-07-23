@@ -33,12 +33,33 @@ cp ~/.vim/colors/tomorrow-theme/vim/colors/*.vim ~/.vim/colors/
 vim [file] --startuptime ~/vim.log
 ```
 
-## Save and run current file
+## Shell commands
+Run from vim command-line mode
+```
+:![COMMAND] # e.g.: :!mv ./thing1 ./thing2
+```
+Run from shell
+```
+Ctrl-z # Stop (pause) currently exec'd process (vim)
+[RUN COMMANDS]
+fg # Resume (un-pause) vim
+```
+
+## Chaining commands
+```
+:[COMMAND1] | [COMMAND2] | ...
+```
+### Save and run current file
 Executable
 ```
-:w|!./%
+:w | !./%
 ```
 Interpretable (e.g. python)
 ```
-:w|!python ./%
+:w | !python ./%
+```
+
+## Goto specific byte of file
+```
+[BYTE INDEX]go # e.g.: 1234go
 ```
