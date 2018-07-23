@@ -35,31 +35,31 @@ vim [file] --startuptime ~/vim.log
 
 ## Shell commands
 Run from vim command-line mode
-```
+```bash
 :![COMMAND] # e.g.: :!mv ./thing1 ./thing2
 ```
 Run from shell
-```
+```bash
 Ctrl-z # Stop (pause) currently exec'd process (vim)
 [RUN COMMANDS]
 fg # Resume (un-pause) vim
 ```
 
 ## Chaining commands
-```
+```bash
 :[COMMAND1] | [COMMAND2] | ...
 ```
 ### Save and run current file
 Executable
-```
+```bash
 :w | !./%
 ```
 Interpretable (e.g. python)
-```
+```bash
 :w | !python ./%
 ```
 
 ## Goto specific byte of file
-```
+```bash
 [BYTE INDEX]go # e.g.: 1234go
 ```
