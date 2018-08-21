@@ -4,7 +4,6 @@
 * Java Flight Recorder
 * Spring Actuator
 * jstack
-* https://visualvm.github.io/
 
 ### Metrics
 * graphite/grafana/collectD/statsD
