@@ -1,6 +1,10 @@
-### Diagnostics
-* jvisualvm 
+### JVM Diagnostics
+* jvisualvm
+  * https://visualvm.github.io/
 * Java Flight Recorder
+* Spring Actuator
+* jstack
+* https://visualvm.github.io/
 
 ### Metrics
 * graphite/grafana/collectD/statsD
