@@ -4,6 +4,7 @@
 * Java Flight Recorder
 * Spring Actuator
 * jstack
+* `jconsole <process-id>`
 
 ### Metrics
 * graphite/grafana/collectD/statsD
