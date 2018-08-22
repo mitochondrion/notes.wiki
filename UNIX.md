@@ -94,6 +94,34 @@ awk '{s+=$1} END {printf "%.0f", s}' [file path]
 cut -f3 -d, stuff.csv | awk '{s+=$1} END {printf "%.0f\n", s}'
 ```
 
+## Check email address validity
+Get the SMTP server:
+```bash
+nslookup -q=mx [EMAIL DOMAIN]
+```
+Connect via telnet and initialize SMTP connection:
+```bash
+telnet [SMTP SERVER] 25
+helo hi
+MAIL FROM:<santa@northpole.com>
+```
+Check for target email: 
+```bash
+RCPT TO:<[TARGET ACCOUNT]@[EMAIL DOMAIN]>
+```
+Invalid email response:
+```bash
+550-5.1.1 The email account that you tried to reach does not exist.
+```
+Valid email response:
+```bash
+250 2.1.5 OK b15-v6si115561qvd.78 - gsmtp
+```
+Quit:
+```bash
+quit
+```
+
 ## Hammer Time
 ```bash
 while true; do ps aux | grep curl | wc -l; sleep .2; done
