@@ -144,6 +144,14 @@ DispatchQueue.global(qos: .background).async {
     // Do stuff
 }
 ```
+# Run on UI thread
+E.g. when doing UI stuff from an async callback
+```swift
+DispatchQueue.main.async {
+    // Hide spinner or whatever
+}
+
+```
 
 # NSDecimal values
 ```swift
