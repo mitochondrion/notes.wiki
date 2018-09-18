@@ -120,3 +120,61 @@ outFile = open('bigFooMp3.txt', 'w')
 outFile.write(output)
 outFile.close()
 ```
+
+## Filter dictionary
+```python
+def filterDict(dictionary, keys):
+    keyValuePairs = [(key, dictionary.get(key, None)) for key in keys]
+    return dict(keyValuePairs)
+```
+
+## Scrape Spotify API
+Artists:
+```python
+#!/usr/bin/env python3
+
+import time
+import requests
+import json
+
+def pruneDict(dictionary, keys):
+    keyValuePairs = [(key, dictionary.get(key, None)) for key in keys]
+    return dict(keyValuePairs)
+
+##########################################
+
+url = "https://api.spotify.com/v1/me/following?type=artist&limit=50"
+
+# Get auth token from website https://developer.spotify.com/console/get-following/
+headers = {
+    'Authorization': "Bearer AUTH_TOKEN_GOES_HERE",
+    'Cache-Control': "no-cache"
+}
+
+artists = []
+artistKeys = ["name", "genres", "followers", "popularity", "uri"]
+count = 0
+
+while True:
+    count += 1
+    response = requests.request("GET", url, headers=headers)
+    responseJson = response.json()
+    items = responseJson["artists"]["items"]
+    artists.extend(items)
+
+    try:
+        url = responseJson["artists"]["next"]
+        print(str(count) + ": " + url, flush=True)
+    except Exception as err:
+        print("BREAKING ON COUNT: #" + str(count) + ", " + str(err), flush=True)
+        print("==========\n\n", flush=True)
+        break
+
+    time.sleep(1)
+
+out = [pruneDict(artist, artistKeys) for artist in artists]
+for artist in out:
+    artist["followers"] = artist["followers"]["total"]
+
+print(json.dumps(out))
+```
