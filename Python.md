@@ -129,7 +129,7 @@ def filterDict(dictionary, keys):
 ```
 
 ## Scrape Spotify API
-Artists:
+### Artists
 ```python
 #!/usr/bin/env python3
 
