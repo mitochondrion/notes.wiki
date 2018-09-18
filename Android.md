@@ -1,4 +1,9 @@
 ## Proxy through Charles
+### UI Automator Viewer
+```bash
+~/Library/Android/sdk/tools/bin/uiautomatorviewer
+```
+
 ### Configure Charles
 1. Open **Proxy > Proxy Settings**
 1. Leave the port as default (`8888`) and select _“Enable transparent HTTP Proxying”_
