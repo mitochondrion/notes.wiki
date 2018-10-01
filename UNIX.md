@@ -225,6 +225,12 @@ Uses checksums:
 ```bash
 find . -type f -exec cksum {} \; | sort -g | tee /tmp/files_sorted_by_checksum.out | cut -f 1,2 -d ' ' | uniq -d > /tmp/dupe_checksums.out; grep -ihf /tmp/dupe_checksums.out /tmp/files_sorted_by_checksum.out > /tmp/dupes.out
 ```
+### Watch
+```bash
+#!/bin/bash
+set -euo pipefail
+watch -n 1 -d "SOME_COMMAND"
+```
 
 ## Random Useful Stuff
 ```
