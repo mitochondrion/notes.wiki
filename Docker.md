@@ -37,7 +37,8 @@ docker run -d -p [HOST PORT]:[CONTAINER PORT] --mount type=bind,source=[HOST DIR
 
 List containers:
 ```bash
-docker ps -a # all containers
+docker ps # running containers
+docker ps -a # all containers including stopped
 docker ps --format "{{.Names}}" # running containers by name
 docker ps -q # running containers by id
 ```
@@ -49,9 +50,9 @@ docker exec -it [CONTAINER NAME|ID] bash
 
 Start/stop/tail container:
 ```bash
-docker start -a [CONTAINER NAME|ID] # attach to stdout
+docker start [CONTAINER NAME|ID]
 docker stop [CONTAINER NAME|ID]
-docker attach [CONTAINER NAME|ID] # attach to stdout of already running container
+docker logs -f --tail 100 [CONTAINER NAME|ID] # stream logs of container starting 100 from the end
 ```
 
 Delete:
