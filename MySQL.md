@@ -26,6 +26,16 @@ Or if you are managing services with Homebrew:
 brew services list
 ```
 
+# Process metrics
+```sql
+SHOW FULL PROCESSLIST;
+SHOW ENGINE INNODB STATUS[\G];
+```
+To enable full status logging to file (`innodb_status.<PID>` in MySQL data dir), update `/etc/my.cnf` with this line:
+```
+innodb-status-file=1
+```
+
 # Change password
 ```
 SET PASSWORD FOR 'user'@'localhost' = PASSWORD('MyNewPass');
