@@ -1,4 +1,4 @@
-# Cryptography for serialized objects (ECB)
+# Cryptography for serialized objects (AES ECB)
 Use `ECB` for short payloads. Use `CBC` with an IV (initialization vector) for longer payloads.
 ```kotlin
 import com.google.gson.Gson
@@ -54,10 +54,20 @@ class EncryptionTest {
     @Test
     fun `encrypt all the things`() {
         val key = generateAesKey()
+
+        // Thingy to serialize and encrypt
         val thingy = Thingy("eleventeen", 3.14159, 42)
+
+        // Serialize thingy
         val thingyJson = Gson().toJson(thingy)
+
+        // Encrypt serialized thingy
         val thingyJsonCiphertextBase64 = encryptToBase64Ciphertext(key, thingyJson)
+
+        // Encode key (in case )
         val encodedKeyBase64 = byteDataToBase64(key.getEncoded())
+
+        
         val decodedKey = decodeAesKeyBase64(encodedKeyBase64)
         val decryptedThingyJson = decrypt(decodedKey, userDataJsonCiphertextBase64)
         val deserializedThingy = Gson().fromJson(decryptedThingyJson, Thingy::class.java)
