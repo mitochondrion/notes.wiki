@@ -64,14 +64,19 @@ class EncryptionTest {
         // Encrypt serialized thingy
         val thingyJsonCiphertextBase64 = encryptToBase64Ciphertext(key, thingyJson)
 
-        // Encode key (in case )
+        // Encode key (for distribution/storage)
         val encodedKeyBase64 = byteDataToBase64(key.getEncoded())
 
-        
+        // Decode key
         val decodedKey = decodeAesKeyBase64(encodedKeyBase64)
+
+        // Decrypt thingy
         val decryptedThingyJson = decrypt(decodedKey, userDataJsonCiphertextBase64)
+
+        // Deserialize thingy
         val deserializedThingy = Gson().fromJson(decryptedThingyJson, Thingy::class.java)
 
+        // Sanity checks
         assertEquals(key, decodedKey)
         assertEquals(decryptedThingyJson, thingyJson)
         assertEquals(thingy, deserializedThingy)
