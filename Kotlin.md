@@ -10,11 +10,13 @@ import javax.crypto.spec.SecretKeySpec
 
 class EncryptionService {
     companion object {
+        private val KEY_ALGORITHM = "AES"
+        private val CIPHER_ALGORITHM = "AES/ECB/PKCS5PADDING"
         private val base64Encoder = Base64.getEncoder()
         private val base64Decoder = Base64.getDecoder()
 
         fun generateAesKey(): SecretKey {
-            val keyGen = KeyGenerator.getInstance("AES")
+            val keyGen = KeyGenerator.getInstance(KEY_ALGORITHM)
             keyGen.init(256)
             val secretKey = keyGen.generateKey()
             return secretKey
@@ -26,11 +28,11 @@ class EncryptionService {
 
         fun decodeAesKeyBase64(keyEncodedAsBase64: String): SecretKey {
             val keyData = base64Decoder.decode(keyEncodedAsBase64)
-            return SecretKeySpec(keyData, 0, keyData.size, "AES")
+            return SecretKeySpec(keyData, 0, keyData.size, KEY_ALGORITHM)
         }
 
         fun encryptToBase64Ciphertext(key: SecretKey, stringToEncrypt: String): String {
-            val aesCipher = Cipher.getInstance("AES/ECB/PKCS5PADDING")
+            val aesCipher = Cipher.getInstance(CIPHER_ALGORITHM)
             aesCipher.init(Cipher.ENCRYPT_MODE, key)
             val stringToEncryptBytes = stringToEncrypt.toByteArray()
             val ciphertextBytes = aesCipher.doFinal(stringToEncryptBytes)
@@ -38,7 +40,7 @@ class EncryptionService {
         }
 
         fun decrypt(key: SecretKey, base64Ciphertext: String): String {
-            val cipher = Cipher.getInstance("AES/ECB/PKCS5PADDING")
+            val cipher = Cipher.getInstance(CIPHER_ALGORITHM)
             cipher.init(Cipher.DECRYPT_MODE, key)
             val ciphertext = base64Decoder.decode(base64Ciphertext)
             val decryptedBytes = cipher.doFinal(ciphertext)
