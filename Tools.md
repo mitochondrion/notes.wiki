@@ -6,7 +6,9 @@
 * jstack
 * `jconsole <process-id>`
 
-### Metrics
+### Monitoring
+* DataDog
+* New Relic 
 * graphite/grafana/collectD/statsD
   * Docker compose: https://github.com/tvillaluz/synthesize
 
@@ -19,6 +21,7 @@
 
 ### DB Stuff
 * SequelPro
+* RDM
 * Percona
 
 ### Debuggers
