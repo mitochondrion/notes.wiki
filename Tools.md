@@ -18,6 +18,7 @@
 ### Logging
 * ELK (Elastic Search, Logstash, Kibana)
 * Google BigQuery
+* Splunk
 
 ### DB Stuff
 * SequelPro
