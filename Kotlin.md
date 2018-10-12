@@ -22,6 +22,10 @@ class EncryptionTest {
         return secretKey
     }
 
+    private fun encodeAesKeyBase64(key: SecretKey): String {
+        return byteDataToBase64(key.encoded)
+    }
+
     private fun decodeAesKeyBase64(keyEncodedAsBase64: String): SecretKey {
         val keyData = byteDataFromBase64(keyEncodedAsBase64)
         return SecretKeySpec(keyData, 0, keyData.size, "AES")
@@ -65,7 +69,7 @@ class EncryptionTest {
         val thingyJsonCiphertextBase64 = encryptToBase64Ciphertext(key, thingyJson)
 
         // Encode key (for distribution/storage)
-        val encodedKeyBase64 = byteDataToBase64(key.getEncoded())
+        val encodedKeyBase64 = encodeAesKeyBase64(key)
 
         // Decode key
         val decodedKey = decodeAesKeyBase64(encodedKeyBase64)
