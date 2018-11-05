@@ -2,7 +2,6 @@
 ```
 brew update
 brew cleanup
-brew cask cleanup
 brew doctor
 brew upgrade [package]
 ```
