@@ -3,6 +3,7 @@
 brew update
 brew cleanup
 brew doctor
+brew prune
 brew upgrade [package]
 ```
 
