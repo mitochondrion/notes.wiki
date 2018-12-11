@@ -1,3 +1,7 @@
+### Online Tools
+- https://www.howsmyssl.com/a/check
+- https://www.sslshopper.com/ssl-checker.html
+
 ### JVM Diagnostics
 * jvisualvm
   * https://visualvm.github.io/
