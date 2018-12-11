@@ -1,6 +1,9 @@
 ### Online Tools
 - https://www.howsmyssl.com/a/check
 - https://www.sslshopper.com/ssl-checker.html
+- https://jsonlint.com/
+- https://www.webpagefx.com/web-design/hex-to-rgb/
+- https://crontab.guru/
 
 ### JVM Diagnostics
 * jvisualvm
