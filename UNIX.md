@@ -213,6 +213,15 @@ https://crontab.guru/
 └─────────────────────── min (0 - 59)
 ```
 
+## Directory differences
+```bash
+diff -qr dir1/ dir2/
+```
+Using git
+```bash
+git diff --no-index dir1/ dir2/
+```
+
 ## Find potential dupes in filesystem
 ### Fast and fuzzy
 Uses block size; works best when filtering for larger files (in this example > 1MB):
