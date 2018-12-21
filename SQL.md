@@ -3,7 +3,7 @@
 ```sql
 SELECT X, count(X)
 FROM some_table
-WHERE some_condition AND date_column BETWEEN '2016-04-01 00:00:00' AND '2016-04-01 23:59:00'
+WHERE some_condition AND date_column BETWEEN '2016-04-01 00:00:00' AND '2016-04-02 00:00:00'
 GROUP BY X
 ORDER BY COUNT(X) DESC
 ```
@@ -19,12 +19,19 @@ FROM (SELECT DATE(date_column) as date, X, COUNT(X) as count
 GROUP BY date
 ORDER BY date DESC, count DESC
 ```
-### Find containing
-```sql
-SELECT * FROM some_table WHERE some_column LIKE "%string to look for%"
-```
 ### Rows per date
 ```sql
 SELECT DISTINCT(DATE(date_column)), count(date_column)
-FROM some_table GROUP BY DATE(date_column)
+FROM some_table
+GROUP BY DATE(date_column)
 ```
+### Distinct values per group per day + multiple filters per column + since date
+```sql
+SELECT DATE(date_column), grouped_column, COUNT(distinct distinct_column), count(*)
+FROM table
+WHERE some_column = "value"
+AND (other_column LIKE "%asdf%" OR other_column LIKE "%qwer%")
+AND date_column > "1984-01-01 00:00:00"
+GROUP BY DATE(date_column), grouped_column
+ORDER BY DATE(date_column) DESC
+``` 
