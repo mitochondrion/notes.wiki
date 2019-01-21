@@ -4,6 +4,9 @@
 - https://jsonlint.com/
 - https://www.webpagefx.com/web-design/hex-to-rgb/
 - https://crontab.guru/
+- https://www.planttext.com/
+- https://www.draw.io/
+- https://docs.google.com/draw
 
 ### JVM Diagnostics
 * jvisualvm
