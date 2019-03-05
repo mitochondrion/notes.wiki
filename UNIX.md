@@ -422,4 +422,8 @@ NOW=`date +\%Y\%m\%d.%H%M`; for EXPIRY_DATE in 20170721 20170818 20170915 201712
 
 find . | grep -i "\(jpg\|mov\|gif\|png\)" | gxargs -d '\n' shasum > /tmp/old_icloud.txt
 
+==============
+
+for f in *.kepub; do mv "$f" "$f.epub"; done;
+
 ```
