@@ -155,8 +155,15 @@ ffmpeg -i all.ts -acodec copy -vcodec copy all.mp4
 ```
 
 ## View SSL cert for a remote server
+Raw:
 ```bash
 openssl s_client -showcerts -servername ems.tradingticket.com -connect ems.tradingticket.com:443
+```
+Decoded:
+```bash
+echo | \
+    openssl s_client -servername ems.tradingticket.com -connect ems.tradingticket.com:443 2>/dev/null | \
+    openssl x509 -text
 ```
 
 ## Terminal Control Characters
