@@ -154,6 +154,11 @@ find . -name "*.ts" -prune -print | xargs cat > all.ts
 ffmpeg -i all.ts -acodec copy -vcodec copy all.mp4
 ```
 
+## View SSL cert for a remote server
+```bash
+openssl s_client -showcerts -servername ems.tradingticket.com -connect ems.tradingticket.com:443
+```
+
 ## Terminal Control Characters
 ### Overwrite previous line
 * Append carriage return `"\r"` without a new line
