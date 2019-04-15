@@ -255,6 +255,6 @@ git tag [new tag]
 git push --tags
 carthage update
 carthage build --no-skip-current --platform iOS
-pod repo add tradingticket https://github.com/[GIT ACCOUNT]/SpecRepo # Only run this if you've never done so before
-pod repo push tradingticket *.podspec --verbose --allow-warnings
+pod repo add [GIT ACCOUNT] https://github.com/[GIT ACCOUNT]/SpecRepo # Only run this if you've never done so before
+pod repo push [GIT ACCOUNT] *.podspec --verbose --allow-warnings
 ```
