@@ -54,6 +54,11 @@ aka _"Who usin' muh port(s)?"_
 lsof -i tcp[:PORT]
 ```
 
+## Network and port scan
+```
+nmap -v -A --fuzzy [IP OR HOST] # IP can be a range e.g. 192.168.0.0-255
+```
+
 ## Find bash function definition
 ```bash
 type -a function_name
