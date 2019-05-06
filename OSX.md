@@ -1,9 +1,8 @@
 # Homebrew maintenance
 ```bash
 brew update
-brew cleanup
+brew cleanup -s
 brew doctor
-brew prune
 brew upgrade [package]
 ```
 
