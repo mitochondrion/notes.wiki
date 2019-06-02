@@ -34,6 +34,6 @@ sqlite3 ~/Library/Preferences/com.apple.LaunchServices.QuarantineEventsV* 'delet
 # NotificationCenter DB
 Find:
 ```bash
-find /private/var/folders/ -name "com.apple.notificationcenter"
+find /private/var/folders/ -name "com.apple.notificationcenter" 2>/dev/null
 # Ex: /private/var/folders/6g/qhhc6s2d5rq673rm5hlk9mqw0000gn/0/com.apple.notificationcenter
 ```
