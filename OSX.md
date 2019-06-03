@@ -37,3 +37,10 @@ Find:
 find /private/var/folders/ -name "com.apple.notificationcenter" 2>/dev/null
 # Ex: /private/var/folders/6g/qhhc6s2d5rq673rm5hlk9mqw0000gn/0/com.apple.notificationcenter
 ```
+Clear:
+```bash
+tables="delivered displayed record requests snoozed"
+for table in $tables; do
+  sqlite3 /private/var/folders/.../com.apple.notificationcenter/db2/db "delete from $table"
+done
+```
