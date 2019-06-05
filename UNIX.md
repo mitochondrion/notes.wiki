@@ -264,6 +264,11 @@ set -euo pipefail
 watch -n 1 -d "SOME_COMMAND"
 ```
 
+## SSH key RSA MD5 fingerprint
+```bash
+ssh-keygen -l -E md5 -f ~/.ssh/[PUBLIC KEY FILE]
+```
+
 ## Random Useful Stuff
 ```
 man [command]                     - manual page
