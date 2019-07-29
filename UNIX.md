@@ -13,7 +13,7 @@ Listen on localhost:port and incoming requests to `stdout`
 nc -l [PORT] -v`
 ```
 
-# Look up domain name without triggering squatters
+## Look up domain name without triggering squatters
 ```bash
 host domain.com 8.8.8.8 # Use Google's DNS server because default DNS could be abetting domain frontrunning
 ```
