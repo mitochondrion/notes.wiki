@@ -12,6 +12,10 @@ Listen on localhost:port and incoming requests to `stdout`
 ```bash
 nc -l [PORT] -v`
 ```
+Look up domain name without triggering squatters
+```bash
+host domain.com 8.8.8.8 # Use Google's DNS server because default DNS could be abetting domain frontrunning
+```
 
 ## Kernel resources
 Processes:
@@ -352,6 +356,7 @@ cut -f # -d ' '                   - print column # delineated by space
 -------------
 ifconfig                          - network interface settings
 whois [domain]                    - whois info for a domain
+dig                               - DNS lookup utility
 ping [domain|host]                - latency to a host
 traceroute [domain|host]          - network hops to host
 netstat                           – network status (initiated connections)
