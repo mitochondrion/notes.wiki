@@ -53,12 +53,11 @@ selftext = selftext.replace("\\n", "\n")
 print selftext
 ```
 
-## Print a list of UNIX timestamp dates
+## Format UNIX timestamp
 ```python
 import datetime
-
-for date in timestampList:
-    print datetime.datetime.utcfromtimestamp(date).strftime('%Y%m%d') + ', ' + str(date)
+date = "1500000000"
+print(datetime.datetime.utcfromtimestamp(date).strftime("%Y%m%d") + ", " + str(date))
 ```
 
 ## Scrape using Selenium WebDriver with a proxy
