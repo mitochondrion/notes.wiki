@@ -53,11 +53,18 @@ selftext = selftext.replace("\\n", "\n")
 print selftext
 ```
 
-## Format UNIX timestamp
+## Format UNIX epoch timestamp
 ```python
 import datetime
-date = "1500000000"
-print(datetime.datetime.utcfromtimestamp(date).strftime("%Y%m%d") + ", " + str(date))
+
+epoch_time = 1500000000
+date = datetime.datetime.utcfromtimestamp(epoch_time)
+
+date.strftime("%b %d %Y %H:%M")
+# Jul 14 2017 02:40
+
+date.strftime("%Y%m%d%H%M%S")
+# 20170714024000
 ```
 
 ## Scrape using Selenium WebDriver with a proxy
