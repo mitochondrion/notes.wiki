@@ -8,7 +8,7 @@ Pick file:
 data = read.csv(file.choose(), header = TRUE)
 ```
 
-## Install
+## Install phyloseq
 ```r
 install.packages("BiocManager")
 BiocManager::install("phyloseq", version = "3.8")
