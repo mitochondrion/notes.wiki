@@ -16,3 +16,13 @@ for (index = 0; index < 25; index++) {
 }
 location.reload();
 ```
+
+Download entire NHIS dataset:
+```javascript
+$(".variablesList .checkbox-column .add_variable:visible").each(
+    function(index, element) {
+        element.trigger("click");
+        await new Promise(resolve => setTimeout(resolve, 500));
+    }
+);
+```
