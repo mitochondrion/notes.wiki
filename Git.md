@@ -2,12 +2,6 @@
 ⏣SUPERIOR ULTRABEST™⏣ Git config. Provides fancy-pants aliases, sane default settings, and other useful miscellanea:  
 https://github.com/mitochondrion/dotfiles/blob/master/.gitconfig  
 https://github.com/mitochondrion/dotfiles/blob/master/.gitignore  
-  
-For the brave (and/or stupid):
-```bash
-wget https://raw.githubusercontent.com/mitochondrion/dotfiles/master/.gitconfig -O ~/.gitconfig
-wget https://raw.githubusercontent.com/mitochondrion/dotfiles/master/.gitignore -O ~/.gitignore
-```
 
 ## Set up git hooks
 Allow git hooks to be checked in with the repo
