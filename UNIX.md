@@ -1,11 +1,6 @@
 ## Configuration
 ⏣SUPERIOR ULTRABEST™⏣ Bash config. Provides fancy-pants aliases/prompt, sane default settings, and other useful miscellanea:  
 https://github.com/mitochondrion/dotfiles/blob/master/.bash_profile
-  
-For the brave (and/or stupid):
-```bash
-wget https://raw.githubusercontent.com/mitochondrion/dotfiles/master/.bash_profile -O ~/.bash_profile
-```
 
 ## Netcat
 Listen on localhost:port and incoming requests to `stdout`
