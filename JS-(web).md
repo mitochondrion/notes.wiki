@@ -24,7 +24,7 @@ Download entire NHIS dataset:
 
 buttons = $(".variablesList .checkbox-column .add_variable:visible");
 buttonsSize = buttons.size();
-log.console("=====> ADD-BUTTONS ON PAGE: " + buttonsSize);
+console.log("=====> ADD-BUTTONS ON PAGE: " + buttonsSize);
 
 for (index = 0; index < buttonsSize; index++) {
     $(buttons[index]).trigger("click");
@@ -33,5 +33,5 @@ for (index = 0; index < buttonsSize; index++) {
 await new Promise(resolve => setTimeout(resolve, 1000));
 $("a.next_page")[0].click();
 
-// buttons = $(".variablesList .checkbox-column .add_variable:visible"); buttonsSize = buttons.size(); log.console("=====> ADD-BUTTONS PAGE: " + buttonsSize); for (index = 0; index < buttonsSize; index++) { $(buttons[index]).trigger("click"); await new Promise(resolve => setTimeout(resolve, 175)); }; await new Promise(resolve => setTimeout(resolve, 1000)); $("a.next_page")[0].click();
+// buttons = $(".variablesList .checkbox-column .add_variable:visible"); buttonsSize = buttons.size(); console.log("=====> ADD-BUTTONS PAGE: " + buttonsSize); for (index = 0; index < buttonsSize; index++) { $(buttons[index]).trigger("click"); await new Promise(resolve => setTimeout(resolve, 175)); }; await new Promise(resolve => setTimeout(resolve, 1000)); $("a.next_page")[0].click();
 ```
