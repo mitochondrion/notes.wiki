@@ -27,10 +27,10 @@ buttonsSize = buttons.size();
 
 for (index = 0; index < buttonsSize; index++) {
     $(buttons[index]).trigger("click");
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise(resolve => setTimeout(resolve, 150));
 }
-
+await new Promise(resolve => setTimeout(resolve, 2000));
 $("a.next_page")[0].click();
 
-// buttons = $(".variablesList .checkbox-column .add_variable:visible"); buttonsSize = buttons.size(); for (index = 0; index < buttonsSize; index++) { $(buttons[index]).trigger("click"); await new Promise(resolve => setTimeout(resolve, 100)); } $("a.next_page")[0].click();
+// buttons = $(".variablesList .checkbox-column .add_variable:visible"); buttonsSize = buttons.size(); for (index = 0; index < buttonsSize; index++) { $(buttons[index]).trigger("click"); await new Promise(resolve => setTimeout(resolve, 150)); }; await new Promise(resolve => setTimeout(resolve, 2000)); $("a.next_page")[0].click();
 ```
