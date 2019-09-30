@@ -1,4 +1,5 @@
-# Delete entire page of reddit comments
+## Console recipes
+Delete entire page of reddit comments:
 ```javascript
 for (index = 0; index < 25; index++) {
     console.log("Erasing " + index);
