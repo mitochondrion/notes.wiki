@@ -1,6 +1,7 @@
 ## Console recipes
 Delete entire page of reddit comments:
 ```javascript
+// Uses a basic for loop instead of $.each() in order to delay clicks by awaiting promises 
 for (index = 0; index < 25; index++) {
     console.log("Erasing " + index);
     $($("a.edit-usertext")[index]).trigger("click");
@@ -19,10 +20,17 @@ location.reload();
 
 Download entire NHIS dataset:
 ```javascript
-$(".variablesList .checkbox-column .add_variable:visible").each(
-    function(index, element) {
-        element.trigger("click");
-        await new Promise(resolve => setTimeout(resolve, 500));
-    }
-);
+// Uses a basic for loop instead of $.each() in order to delay clicks by awaiting promises 
+
+buttons = $(".variablesList .checkbox-column .add_variable:visible");
+buttonsSize = buttons.size();
+
+for (index = 0; index < buttonsSize; index++) {
+    $(buttons[index]).trigger("click");
+    await new Promise(resolve => setTimeout(resolve, 100));
+}
+
+$("a.next_page")[0].click();
+
+// buttons = $(".variablesList .checkbox-column .add_variable:visible"); buttonsSize = buttons.size(); for (index = 0; index < buttonsSize; index++) { $(buttons[index]).trigger("click"); await new Promise(resolve => setTimeout(resolve, 100)); } $("a.next_page")[0].click();
 ```
