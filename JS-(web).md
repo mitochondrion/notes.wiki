@@ -44,9 +44,9 @@ noUpdateWaitCount = 0
 
 while (noUpdateWaitCount < 5) {
     newVariableCountString = $($("#dcs .number")[0]).text().trim() || "0";
-    newVariableCount = parseInt(currentVariableCountString);
+    newVariableCount = parseInt(newVariableCountString);
 
-    console.log("====> CURRENT: " + currentVariableCount + ", NEW: " + newVariableCount)
+    // console.log("====> CURRENT: " + currentVariableCount + ", NEW: " + newVariableCount)
 
     if (newVariableCount == targetVariableCount) {
         $("a.next_page")[0].click();
