@@ -20,18 +20,48 @@ location.reload();
 
 Download entire NHIS dataset:
 ```javascript
-// Uses a basic for loop instead of $.each() in order to delay clicks by awaiting promises 
+// Uses a basic for loop instead of $.each() in order to delay clicks by awaiting timeouts 
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+currentVariableCountString = $($("#dcs .number")[0]).text().trim() || "0";
+currentVariableCount = parseInt(currentVariableCountString);
 
 buttons = $(".variablesList .checkbox-column .add_variable:visible");
-buttonsSize = buttons.size();
-console.log("=====> ADD-BUTTONS ON PAGE: " + buttonsSize);
+buttonCount = buttons.size();
 
-for (index = 0; index < buttonsSize; index++) {
+targetVariableCount = buttonCount + currentVariableCount
+console.log("=====> CURRENT: " + currentVariableCount + ", NEW: " + buttonCount + ", SUM: " + targetVariableCount);
+
+for (index = 0; index < buttonCount; index++) {
     $(buttons[index]).trigger("click");
-    await new Promise(resolve => setTimeout(resolve, 175));
+    await sleep(200);
 }
-await new Promise(resolve => setTimeout(resolve, 1000));
-$("a.next_page")[0].click();
 
-// buttons = $(".variablesList .checkbox-column .add_variable:visible"); buttonsSize = buttons.size(); console.log("=====> ADD-BUTTONS PAGE: " + buttonsSize); for (index = 0; index < buttonsSize; index++) { $(buttons[index]).trigger("click"); await new Promise(resolve => setTimeout(resolve, 175)); }; await new Promise(resolve => setTimeout(resolve, 1000)); $("a.next_page")[0].click();
+noUpdateWaitCount = 0
+
+while (noUpdateWaitCount < 5) {
+    await sleep(1000);
+
+    newVariableCountString = $($("#dcs .number")[0]).text().trim() || "0";
+    newVariableCount = parseInt(currentVariableCountString);
+
+    if (newVariableCount == targetVariableCount) {
+        $("a.next_page")[0].click();
+        break;
+    }
+
+    if (newVariableCount == currentVariableCount) {
+        noUpdateWaitCount++;
+    } else {
+        currentVariableCount = newVariableCount;
+        noUpdateWaitCount = 0;
+    }
+}
+
+if (noUpdateWaitCount >= 5) {
+    console.log("=====> 🔥🔥🔥: DIDN'T ADD ALL VARIABLES! TRY AGAIN!")
+}
 ```
