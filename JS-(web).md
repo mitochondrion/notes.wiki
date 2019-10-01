@@ -65,5 +65,7 @@ while (noUpdateWaitCount < 5) {
 
 if (noUpdateWaitCount >= 5) {
     console.log("=====> 🔥🔥🔥: DIDN'T ADD ALL VARIABLES! TRY AGAIN!")
+} else {
+    console.log("=====> 🔥🔥🔥: GREAT SUCCESS! ON TO THE NEXT PAGE...")
 }
 ```
