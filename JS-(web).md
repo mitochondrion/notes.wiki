@@ -43,10 +43,10 @@ for (index = 0; index < buttonCount; index++) {
 noUpdateWaitCount = 0
 
 while (noUpdateWaitCount < 5) {
-    await sleep(1000);
-
     newVariableCountString = $($("#dcs .number")[0]).text().trim() || "0";
     newVariableCount = parseInt(currentVariableCountString);
+
+    console.log("====> CURRENT: " + currentVariableCount + ", NEW: " + newVariableCount)
 
     if (newVariableCount == targetVariableCount) {
         $("a.next_page")[0].click();
@@ -59,6 +59,8 @@ while (noUpdateWaitCount < 5) {
         currentVariableCount = newVariableCount;
         noUpdateWaitCount = 0;
     }
+
+    await sleep(1000);
 }
 
 if (noUpdateWaitCount >= 5) {
