@@ -42,7 +42,7 @@ for (index = 0; index < buttonCount; index++) {
 
 noUpdateWaitCount = 0
 
-while (noUpdateWaitCount < 7) {
+while (noUpdateWaitCount < 8) {
     newVariableCountString = $($("#dcs .number")[0]).text().trim() || "0";
     newVariableCount = parseInt(newVariableCountString);
 
@@ -63,8 +63,9 @@ while (noUpdateWaitCount < 7) {
     await sleep(1000);
 }
 
-if (noUpdateWaitCount >= 7) {
+if (noUpdateWaitCount >= 8) {
     console.log("=====> 🔥🔥🔥: DIDN'T ADD ALL VARIABLES! TRY AGAIN!");
+    location.reload()
 } else {
     console.log("=====> 🔥🔥🔥: GREAT SUCCESS! ON TO THE NEXT PAGE...");
 }
