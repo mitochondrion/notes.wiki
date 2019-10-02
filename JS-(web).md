@@ -49,6 +49,7 @@ while (noUpdateWaitCount < 8) {
     // console.log("====> CURRENT: " + currentVariableCount + ", NEW: " + newVariableCount)
 
     if (newVariableCount == targetVariableCount) {
+        console.log("=====> 👍👍👍: GREAT SUCCESS! ON TO THE NEXT PAGE...");
         $("a.next_page")[0].click();
         break;
     }
@@ -67,6 +68,6 @@ if (noUpdateWaitCount >= 8) {
     console.log("=====> 🔥🔥🔥: DIDN'T ADD ALL VARIABLES! TRY AGAIN!");
     location.reload()
 } else {
-    console.log("=====> 👍👍👍: GREAT SUCCESS! ON TO THE NEXT PAGE...");
+    console.log("=====> 🔥🔥🔥: ZOMG HOW DID I GET HERE");
 }
 ```
