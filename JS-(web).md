@@ -67,7 +67,5 @@ while (noUpdateWaitCount < 8) {
 if (noUpdateWaitCount >= 8) {
     console.log("=====> 🔥🔥🔥: DIDN'T ADD ALL VARIABLES! TRY AGAIN!");
     location.reload()
-} else {
-    console.log("=====> 🔥🔥🔥: ZOMG HOW DID I GET HERE");
 }
 ```
