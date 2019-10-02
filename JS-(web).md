@@ -67,6 +67,6 @@ if (noUpdateWaitCount >= 8) {
     console.log("=====> 🔥🔥🔥: DIDN'T ADD ALL VARIABLES! TRY AGAIN!");
     location.reload()
 } else {
-    console.log("=====> 🔥🔥🔥: GREAT SUCCESS! ON TO THE NEXT PAGE...");
+    console.log("=====> 👍👍👍: GREAT SUCCESS! ON TO THE NEXT PAGE...");
 }
 ```
