@@ -1,4 +1,9 @@
-# Homebrew maintenance
+## Clear out old XCode simulator data
+```bash
+xcrun simctl delete unavailable
+```
+
+## Homebrew maintenance
 ```bash
 brew update
 brew cleanup -s
@@ -6,22 +11,22 @@ brew doctor
 brew upgrade [package]
 ```
 
-# Remote Login (SSH) Address
+## Remote Login (SSH) Address
 ```bash
 dns-sd -B _ssh._tcp
 ```
 
-# Restart Spotlight Indexer
+## Restart Spotlight Indexer
 ```bash
 sudo mdutil -E /
 ```
 
-# Sleep display only
+## Sleep display only
 ```bash
 pmset displaysleepnow
 ```
 
-# QuarantineEvents DB
+## QuarantineEvents DB
 Dump:
 ```bash
 sqlite3 ~/Library/Preferences/com.apple.LaunchServices.QuarantineEventsV* 'select LSQuarantineDataURLString from LSQuarantineEvent'
@@ -31,7 +36,7 @@ Clear:
 sqlite3 ~/Library/Preferences/com.apple.LaunchServices.QuarantineEventsV* 'delete from LSQuarantineEvent'
 ```
 
-# NotificationCenter DB
+## NotificationCenter DB
 Find:
 ```bash
 find /private/var/folders/ -name "com.apple.notificationcenter" 2>/dev/null
