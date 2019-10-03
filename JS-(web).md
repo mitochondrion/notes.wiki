@@ -69,3 +69,8 @@ if (noUpdateWaitCount >= 8) {
     location.reload()
 }
 ```
+
+## Cookie Clicker lolhax
+```javascript
+for (idx = 0; idx < 10000; idx++) { document.getElementById("bigCookie").click(); await sleep(.001); }
+```
