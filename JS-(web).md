@@ -33,7 +33,7 @@ buttons = $(".variablesList .checkbox-column .add_variable:visible");
 buttonCount = buttons.size();
 
 targetVariableCount = buttonCount + currentVariableCount
-console.log("=====> CURRENT: " + currentVariableCount + ", NEW: " + buttonCount + ", SUM: " + targetVariableCount);
+console.log("\n\n\n=====> CURRENT: " + currentVariableCount + ", NEW: " + buttonCount + ", SUM: " + targetVariableCount);
 
 for (index = 0; index < buttonCount; index++) {
     $(buttons[index]).trigger("click");
