@@ -72,5 +72,14 @@ if (noUpdateWaitCount >= 8) {
 
 ## Cookie Clicker lolhax
 ```javascript
-for (idx = 0; idx < 10000; idx++) { document.getElementById("bigCookie").click(); await sleep(.001); }
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+stop = false;
+
+while (stop != true) {
+    document.getElementById("bigCookie").click();
+    await sleep(.0001);
+}
 ```
