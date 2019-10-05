@@ -32,7 +32,7 @@ currentVariableCount = parseInt(currentVariableCountString);
 buttons = $(".variablesList .checkbox-column .add_variable:visible");
 buttonCount = buttons.size();
 
-targetVariableCount = buttonCount + currentVariableCount
+targetVariableCount = buttonCount + currentVariableCount;
 console.log("\n\n\n=====> CURRENT: " + currentVariableCount + ", NEW: " + buttonCount + ", SUM: " + targetVariableCount);
 
 for (index = 0; index < buttonCount; index++) {
@@ -40,7 +40,7 @@ for (index = 0; index < buttonCount; index++) {
     await sleep(200);
 }
 
-noUpdateWaitCount = 0
+noUpdateWaitCount = 0;
 
 while (noUpdateWaitCount < 8) {
     newVariableCountString = $($("#dcs .number")[0]).text().trim() || "0";
@@ -66,7 +66,7 @@ while (noUpdateWaitCount < 8) {
 
 if (noUpdateWaitCount >= 8) {
     console.log("\n\n=====> 🔥🔥🔥: DIDN'T ADD ALL VARIABLES! TRY AGAIN!\n\n");
-    location.reload()
+    location.reload();
 }
 ```
 
