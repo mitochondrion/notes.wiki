@@ -206,7 +206,7 @@ for time, price in enumerate(prices):
 
     if price < new_lo:
         new_lo, new_lo_time = price, time
-        new_hi = 0
+        new_hi, new_hi_time = 0, time + 1
         out += "L"
     else:
         out += "."
