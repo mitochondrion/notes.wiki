@@ -184,3 +184,41 @@ for artist in out:
 
 print(json.dumps(out))
 ```
+
+## Find most profitable trade in stock price tick stream (with visual)
+```python
+# Stock tick stream
+prices = [random.randint(0,100) for x in range(100)]
+
+best_lo, best_hi = prices[0], prices[1]
+best_lo_time, best_hi_time = 0, 1
+new_lo, new_hi = best_lo, best_hi
+new_lo_time, new_hi_time = best_lo_time, best_hi_time
+best_profit = best_hi - best_lo
+
+for time, price in enumerate(prices):
+    out = "{:3d}".format(time) + " | "
+    if price > new_hi:
+        new_hi, new_hi_time = price, time
+        out += "H"
+    else:
+        out += "."
+    if price < best_lo:
+        new_lo, new_lo_time = price, time
+        new_hi = 0
+        out += "L"
+    else:
+        out += "."
+    new_profit = new_hi - new_lo
+    if new_profit > best_profit:
+        best_profit = new_profit
+        best_lo, best_lo_time = new_lo, new_lo_time
+        best_hi, best_hi_time = new_hi, new_hi_time
+        out += "P"
+    else:
+        out += "."
+    print(out +" " + "*"*price)
+	
+print("==========")
+print("buy@${}(t{}), sell@${}(t{}), profit: ${}".format(best_lo, best_lo_time, best_hi, best_hi_time, best_profit))
+```
