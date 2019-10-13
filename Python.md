@@ -221,7 +221,7 @@ for time, price in enumerate(prices):
     else:
         out += "."
 
-    print(out +" " + "*"*price)
+    print(out +" " + "*" * price)
 
 print("==========")
 print("buy@${}(t{}), sell@${}(t{}), profit: ${}".format(best_lo, best_lo_time, best_hi, best_hi_time, best_profit))
