@@ -185,7 +185,7 @@ for artist in out:
 print(json.dumps(out))
 ```
 
-## Find most profitable trade in stock price tick stream (with visual)
+## Find most profitable trade in stock price tick stream (with visualization)
 ```python
 # Stock tick stream
 prices = [random.randint(0,100) for x in range(100)]
