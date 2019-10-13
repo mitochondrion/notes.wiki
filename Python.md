@@ -109,6 +109,7 @@ except Exception as e:
 ```
 
 ## Filter csv file example
+_NOTE: SHOULD PROBABLY USE PANDAS FOR THIS_
 Filter on single column:
 ```python
 filteredLines = [line for line in open('/tmp/mp3.txt') if int(line.split(',')[0]) > 100000]
