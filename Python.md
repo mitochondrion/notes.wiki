@@ -204,7 +204,7 @@ for time, price in enumerate(prices):
     else:
         out += "."
 
-    if price < best_lo:
+    if price < new_lo:
         new_lo, new_lo_time = price, time
         new_hi = 0
         out += "L"
