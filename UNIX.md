@@ -158,6 +158,11 @@ seq 100 | xargs -P20 -I"asdf" echo curl www.google.com
 find $PWD -name ".*" -prune -o -print
 ```
 
+## Get count of files in path expansion
+```bash
+ls -1q some_path* | wc -l
+```
+
 ## Concat .ts files and transcode to .mp4
 ```bash
 find . -name "*.ts" -prune -print | xargs cat > all.ts
