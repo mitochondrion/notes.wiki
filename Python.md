@@ -33,9 +33,10 @@ def main(
     int_positional_arg,
     no_arg_flag,
     flag_with_default,
-    flag_without_default
+    flag_without_default,
+    list_positional_arg
 ):
-    print('string_positional_arg={}\nint_positional_arg={}\nno_arg_flag={}\nflag_with_default={}\nflag_without_default={}'.format(string_positional_arg, int_positional_arg, no_arg_flag, flag_with_default, flag_without_default))
+    print('string_positional_arg={}\nint_positional_arg={}\nno_arg_flag={}\nflag_with_default={}\nflag_without_default={}\nlist_positional_arg={}'.format(string_positional_arg, int_positional_arg, no_arg_flag, flag_with_default, flag_without_default, list_positional_arg))
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Command description help text.')
@@ -44,6 +45,7 @@ if __name__ == "__main__":
     parser.add_argument('-no_arg_flag', action='store_true', help='This flag doesn\'t take an argument')
     parser.add_argument('--flag_with_default', help='This flag has a default value', default='Flag #1 default value')
     parser.add_argument('--flag_without_default', help='This flag has no default value')
+    parser.add_argument('list_positional_arg', nargs='*', help='List positional arg help text')
     args = parser.parse_args()
 
     exit(
@@ -52,7 +54,8 @@ if __name__ == "__main__":
             args.int_positional_arg,
             args.no_arg_flag,
             args.flag_with_default,
-            args.flag_without_default
+            args.flag_without_default,
+            args.list_positional_arg
         )
     )
 ```
