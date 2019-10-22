@@ -24,6 +24,36 @@ Place at the top of the file to disable for entire file
 requests.packages.urllib3.disable_warnings()
 ```
 
+## Command line app skeleton
+```python
+import argparse
+
+def main(
+    string_positional_arg,
+    int_positional_arg,
+    flag_with_default,
+    flag_without_default
+):
+    print('string_positional_arg={}\nint_positional_arg={}\nflag_with_default={}\nflag_without_default={}'.format(string_positional_arg, int_positional_arg, flag_with_default, flag_without_default))
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description='Command description help text.')
+    parser.add_argument('string_positional_arg', help='Positional arg #1 help text')
+    parser.add_argument('int_positional_arg', type=int, help='Positional arg #2 help text')
+    parser.add_argument('--flag_with_default', help='This flag has a default value', default='Flag #1 default value')
+    parser.add_argument('--flag_without_default', help='This flag has no default value')
+    args = parser.parse_args()
+
+    exit(
+        main(
+            args.string_positional_arg,
+            args.int_positional_arg,
+            args.flag_with_default,
+            args.flag_without_default
+        )
+    )
+```
+
 ## Get original markdown from reddit post
 Convert comment permalink to json:  
 `https://www.reddit.com/r/geopolitics/comments/5bgwfj/culminating_analysis_of/`  
