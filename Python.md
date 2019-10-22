@@ -41,7 +41,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Command description help text.')
     parser.add_argument('string_positional_arg', help='String positional arg help text')
     parser.add_argument('int_positional_arg', type=int, help='Int positional arg help text')
-    parser.add_argument('-no_arg_flag', action='store_true', help='This flag doesn't take an argument')
+    parser.add_argument('-no_arg_flag', action='store_true', help='This flag doesn\'t take an argument')
     parser.add_argument('--flag_with_default', help='This flag has a default value', default='Flag #1 default value')
     parser.add_argument('--flag_without_default', help='This flag has no default value')
     args = parser.parse_args()
