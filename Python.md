@@ -263,3 +263,86 @@ for time, price in enumerate(prices):
 print("==========")
 print("buy@${}(t{}), sell@${}(t{}), profit: ${}".format(best_lo, best_lo_time, best_hi, best_hi_time, best_profit))
 ```
+
+## LRU Cache Implementation
+Implements interface from https://leetcode.com/problems/lru-cache/
+```python
+class LRUCache:
+    class __CacheItem:
+        def __init__(self, value):
+            self.value = value
+            self.next_newest_item: LRUCache.__CacheItem = None
+            self.next_oldest_item: LRUCache.__CacheItem = None
+
+        def is_oldest(self) -> bool:
+            return self.next_oldest_item == None
+
+        def is_newest(self) -> bool:
+            return self.next_newest_item == None
+
+    def __init__(self, capacity: int):
+        self.__capacity = capacity
+        self.__item_count = 0
+        self.__cache = {}
+        self.__oldest_item: LRUCache.__CacheItem = None
+        self.__newest_item: LRUCache.__CacheItem = None
+
+    def get(self, key: int) -> int:
+        if self.__capacity is 0: return -1
+
+        if key in self.__cache:
+            item = self.__cache[key]
+            self.__renew_item(item)
+            return item.value
+        else:
+            return -1
+
+    def put(self, key: int, value: int) -> None:
+        if self.__capacity is 0: return
+
+        if key in self.__cache:
+            # Handle existing key
+            item = self.__cache[key]
+            item.value = value
+            self.__renew_item(item)
+        else:
+            # Handle new key
+            item = LRUCache.__CacheItem(value)
+            self.__cache[key] = item
+
+            if self.__item_count is 0:
+                self.__oldest_item = item
+                self.__newest_item = item
+                self.__capacity += 1
+            else:
+                # Put new item at front of queue
+                self.__newest_item.next_newest_item = item
+                item.next_oldest_item = self.__newest_item
+                self.__newest_item = item
+
+                if not self.__capacity_reached():
+                    self.__item_count += 1
+                else:
+                    # Eject oldest item from queue
+                    self.__cache.pop(key, None)
+                    self.__oldest_item = self.__oldest_item.next_newest_item
+                    self.__oldest_item.next_oldest_item = None
+
+    def __capacity_reached(self) -> bool:
+        return self.__item_count >= self.__capacity
+
+    def __renew_item(self, item: __CacheItem) -> None:
+        if item.is_newest():
+            return
+
+        # Remove item from queue
+        if item.is_oldest():
+            self.__oldest_item = item.next_newest_item
+            self.__oldest_item.next_oldest_item = None
+
+        # Put item at front of queue
+        item.next_newest_item = None
+        item.next_oldest_item = self.__newest_item
+        self.__newest_item.next_newest_item = item
+        self.__newest_item = item
+```
