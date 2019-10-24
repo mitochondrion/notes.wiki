@@ -280,6 +280,11 @@ class LRUCache:
         def is_newest(self) -> bool:
             return self.next_newest_item == None
 
+        def __repr__(self):
+            older = self.next_oldest_item.value if self.next_oldest_item else 'NULL'
+            newer = self.next_newest_item.value if self.next_newest_item else 'NULL'
+            return '{} < {} > {}'.format(older, self.value, newer)
+
     def __init__(self, capacity: int):
         self.__capacity = capacity
         self.__item_count = 0
@@ -287,7 +292,24 @@ class LRUCache:
         self.__oldest_item: LRUCache.__CacheItem = None
         self.__newest_item: LRUCache.__CacheItem = None
 
+    def __dump(self):
+        print('==========')
+        print('OLDEST: {}'.format(self.__oldest_item))
+        print('NEWEST: {}'.format(self.__newest_item))
+        print('CACHE:')
+        print(self.__cache)
+        print('QUEUE:')
+        item = self.__oldest_item
+        if item is not None:
+            while (not item.is_newest()):
+                print(item)
+                item = item.next_newest_item
+        print('==========')
+
     def get(self, key: int) -> int:
+        print('🔥🔥🔥 GET', key)
+        self.__dump()
+
         if self.__capacity is 0: return -1
 
         if key in self.__cache:
@@ -298,6 +320,9 @@ class LRUCache:
             return -1
 
     def put(self, key: int, value: int) -> None:
+        print('🔥🔥🔥 PUT', key, value)
+        self.__dump()
+
         if self.__capacity is 0: return
 
         if key in self.__cache:
@@ -345,4 +370,5 @@ class LRUCache:
         item.next_oldest_item = self.__newest_item
         self.__newest_item.next_newest_item = item
         self.__newest_item = item
+
 ```
