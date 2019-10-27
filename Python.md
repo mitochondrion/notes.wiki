@@ -371,4 +371,5 @@ class LRUCache:
         self.__newest_item.next_newest_item = item
         self.__newest_item = item
 
+
 ```
