@@ -269,7 +269,8 @@ Implements interface from https://leetcode.com/problems/lru-cache/
 ```python
 class LRUCache:
     class __CacheItem:
-        def __init__(self, value):
+        def __init__(self, key, value):
+            self.key = key
             self.value = value
             self.next_newest_item: LRUCache.__CacheItem = None
             self.next_oldest_item: LRUCache.__CacheItem = None
@@ -281,9 +282,12 @@ class LRUCache:
             return self.next_newest_item == None
 
         def __repr__(self):
-            older = self.next_oldest_item.value if self.next_oldest_item else 'NULL'
-            newer = self.next_newest_item.value if self.next_newest_item else 'NULL'
-            return '{} < {} > {}'.format(older, self.value, newer)
+            older = self.next_oldest_item.dump if self.next_oldest_item else 'NULL'
+            newer = self.next_newest_item.dump if self.next_newest_item else 'NULL'
+            return '{} < {} > {}'.format(older, self.dump(), newer)
+
+        def dump(self):
+            return '({}, {})'.format(self.key, self.value)
 
     def __init__(self, capacity: int):
         self.__capacity = capacity
@@ -300,10 +304,11 @@ class LRUCache:
         print(self.__cache)
         print('QUEUE:')
         item = self.__oldest_item
-        if item is not None:
+        if item:
             while (not item.is_newest()):
                 print(item)
                 item = item.next_newest_item
+            print(item)
         print('==========')
 
     def get(self, key: int) -> int:
@@ -332,13 +337,13 @@ class LRUCache:
             self.__renew_item(item)
         else:
             # Handle new key
-            item = LRUCache.__CacheItem(value)
+            item = LRUCache.__CacheItem(key, value)
             self.__cache[key] = item
 
             if self.__item_count is 0:
                 self.__oldest_item = item
                 self.__newest_item = item
-                self.__capacity += 1
+                self.__item_count += 1
             else:
                 # Put new item at front of queue
                 self.__newest_item.next_newest_item = item
@@ -364,12 +369,63 @@ class LRUCache:
         if item.is_oldest():
             self.__oldest_item = item.next_newest_item
             self.__oldest_item.next_oldest_item = None
+        else:
+            item.next_oldest_item.next_newest_item = item.next_newest_item
+            item.next_newest_item.next_oldest_item = item.next_oldest_item
 
         # Put item at front of queue
         item.next_newest_item = None
         item.next_oldest_item = self.__newest_item
         self.__newest_item.next_newest_item = item
         self.__newest_item = item
+```
+Unit test:
+```python
+import unittest
+from LRU_cache import *
 
 
+class MyTestCase(unittest.TestCase):
+    def test_something(self):
+        cache = LRUCache(3)
+
+        self.assertEqual(cache.get(11), -1)
+        cache.put(11, 1)
+        self.assertEqual(cache.get(11), 1)
+
+        cache.put(22, 2)
+        cache.put(22, 2)
+        cache.put(22, 2)
+        self.assertEqual(cache.get(11), 1)
+        self.assertEqual(cache.get(22), 2)
+
+        cache.put(11, 1)
+        cache.put(11, 6)
+        cache.put(11, 1)
+        self.assertEqual(cache.get(11), 1)
+        self.assertEqual(cache.get(22), 2)
+
+        cache.put(11, 42)
+        self.assertEqual(cache.get(11), 42)
+        self.assertEqual(cache.get(22), 2)
+
+        cache.put(33, 3)
+        cache.put(33, 3)
+        cache.put(33, 3)
+        self.assertEqual(cache.get(11), 1)
+        self.assertEqual(cache.get(22), 2)
+        self.assertEqual(cache.get(33), 3)
+
+        cache.put(44, 4)
+        cache.put(44, 4)
+        cache.put(44, 4)
+        self.assertEqual(cache.get(11), -1)
+        self.assertEqual(cache.get(22), 2)
+        self.assertEqual(cache.get(33), 3)
+        self.assertEqual(cache.get(44), 4)
+
+        ##### TEST REFRESH #####
+
+if __name__ == '__main__':
+    unittest.main()
 ```
