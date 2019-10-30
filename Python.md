@@ -271,6 +271,7 @@ def validated(func):
     def wrapped(*args, **kwargs):
         self = args[0]
         self.validate()
+        print('🔥🔥🔥 {}{}'.format(func.__name__, args[1:]))
         result = func(*args, **kwargs)
         self.validate()
         return result
@@ -307,7 +308,6 @@ class LRUCache:
         self.__newest_item: LRUCache.__CacheItem = None
 
     def validate(self) -> bool:
-        print('=====> 🤡 VALIDATE!!!!!')
         self.__dump()
 
         if self.__item_count is 0: return True
@@ -327,7 +327,7 @@ class LRUCache:
             item.next_newest_item.next_oldest_item is item
             item = item.next_newest_item
             assert item not in item_set
-            set.add(item)
+            item_set.add(item)
 
         for item in item_set:
             assert item.key in self.__cache
@@ -357,8 +357,6 @@ class LRUCache:
 
     @validated
     def get(self, key: int) -> int:
-        print('🔥🔥🔥 GET', key)
-
         if self.__capacity is 0: return -1
 
         if key in self.__cache:
@@ -370,8 +368,6 @@ class LRUCache:
 
     @validated
     def put(self, key: int, value: int) -> None:
-        print('🔥🔥🔥 PUT', key, value)
-
         if self.__capacity is 0: return
 
         if key in self.__cache:
