@@ -267,6 +267,16 @@ print("buy@${}(t{}), sell@${}(t{}), profit: ${}".format(best_lo, best_lo_time, b
 ## LRU Cache Implementation
 Implements interface from https://leetcode.com/problems/lru-cache/
 ```python
+def validated(func):
+    def wrapped(*args, **kwargs):
+        self = args[0]
+        self.validate()
+        result = func(*args, **kwargs)
+        self.validate()
+        return result
+
+    return wrapped
+
 class LRUCache:
     class __CacheItem:
         def __init__(self, key, value):
@@ -282,8 +292,8 @@ class LRUCache:
             return self.next_newest_item == None
 
         def __repr__(self):
-            older = self.next_oldest_item.dump if self.next_oldest_item else 'NULL'
-            newer = self.next_newest_item.dump if self.next_newest_item else 'NULL'
+            older = self.next_oldest_item.dump() if self.next_oldest_item else 'NULL'
+            newer = self.next_newest_item.dump() if self.next_newest_item else 'NULL'
             return '{} < {} > {}'.format(older, self.dump(), newer)
 
         def dump(self):
@@ -295,6 +305,40 @@ class LRUCache:
         self.__cache = {}
         self.__oldest_item: LRUCache.__CacheItem = None
         self.__newest_item: LRUCache.__CacheItem = None
+
+    def validate(self) -> bool:
+        print('=====> 🤡 VALIDATE!!!!!')
+        self.__dump()
+
+        if self.__item_count is 0: return True
+
+        item_set = set()
+
+        item = self.__oldest_item
+        item_set.add(item)
+        assert item.next_oldest_item is None
+        assert item.is_oldest()
+
+        while True:
+            if item.is_newest():
+                assert item.next_newest_item is None
+                assert self.__newest_item is item
+                break
+            item.next_newest_item.next_oldest_item is item
+            item = item.next_newest_item
+            assert item not in item_set
+            set.add(item)
+
+        for item in item_set:
+            assert item.key in self.__cache
+
+        for value in self.__cache.values():
+            assert value in item_set
+
+        assert self.__item_count <= self.__capacity
+        assert self.__item_count is len(item_set) is len(self.__cache)
+
+        return True
 
     def __dump(self):
         print('==========')
@@ -311,9 +355,9 @@ class LRUCache:
             print(item)
         print('==========')
 
+    @validated
     def get(self, key: int) -> int:
         print('🔥🔥🔥 GET', key)
-        self.__dump()
 
         if self.__capacity is 0: return -1
 
@@ -324,9 +368,9 @@ class LRUCache:
         else:
             return -1
 
+    @validated
     def put(self, key: int, value: int) -> None:
         print('🔥🔥🔥 PUT', key, value)
-        self.__dump()
 
         if self.__capacity is 0: return
 
