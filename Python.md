@@ -452,7 +452,7 @@ class MyTestCase(unittest.TestCase):
         cache.put(33, 3)
         cache.put(33, 3)
         cache.put(33, 3)
-        self.assertEqual(cache.get(11), 1)
+        self.assertEqual(cache.get(11), 42)
         self.assertEqual(cache.get(22), 2)
         self.assertEqual(cache.get(33), 3)
 
@@ -466,6 +466,15 @@ class MyTestCase(unittest.TestCase):
 
         ##### TEST REFRESH #####
 
+        cache.put(22, 666)
+        cache.put(222, 777)
+        cache.put(2222, 888)
+        self.assertEqual(cache.get(44), -1)
+        self.assertEqual(cache.get(22), 666)
+        self.assertEqual(cache.get(222), 777)
+        self.assertEqual(cache.get(2222), 888)
+
 if __name__ == '__main__':
     unittest.main()
+
 ```
