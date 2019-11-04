@@ -1,5 +1,6 @@
 ## S3 Bucket Policies
-```Give complete access for all objects in a bucket to another account
+Give complete access for all objects in a bucket to another account
+```JSON
 {
     "Version": "2019-11-04",
     "Statement": [
