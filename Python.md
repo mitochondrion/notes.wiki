@@ -1,3 +1,9 @@
+## Run Jupyter server for remote access (LAN)
+```bash
+jupyter notebook --ip [LOCAL HOST IP GOES HERE] --port 8888
+jupyter notebook --ip `iip` --port 8888
+```
+
 ## Invoke python3 pip module
 ```bash
 pip3 install [module]
