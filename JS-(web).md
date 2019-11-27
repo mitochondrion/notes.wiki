@@ -17,6 +17,10 @@ for (index = 0; index < 25; index++) {
 }
 location.reload();
 ```
+Calculate PnL on TDAmeritrade transaction search page:
+```js
+alert("PnL: " + $(".posChange, .negChange").map( function() { return this.innerText; } ).toArray().reduce(function(tot, num) { return parseFloat(tot) + parseFloat(num); }))
+```
 
 Download entire NHIS dataset:
 ```javascript
