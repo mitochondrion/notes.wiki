@@ -169,6 +169,17 @@ find . -name "*.ts" -prune -print | xargs cat > all.ts
 ffmpeg -i all.ts -acodec copy -vcodec copy all.mp4
 ```
 
+## Concat any media files
+Make a file `whatever.txt`:
+```
+file '/path/to/file1.mp4'
+file '/path/to/file2.mp4'
+```
+Then run:
+```bash
+ffmpeg -f concat -safe 0 -i whatever.txt -c copy output.mp4
+```
+
 ## View SSL cert for a remote server
 Raw:
 ```bash
