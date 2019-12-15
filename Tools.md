@@ -3,7 +3,7 @@
 |-|-|-|-|-|-|-|
 | Easy to learn, hard to screw up |✅|⚠️|✅|❌|❌|✅|
 | Ecosystem/Libraries/Packages |✅|✅|❌|✅|❌|❌|
-| Flexibility |✅|❌|❌|✅|❌|❌|
+| Flexibility |✅|❌|⚠️|✅|❌|❌|
 | Community |✅|✅|❌|✅|❌|❌|
 | C interop |✅|✅|✅|✅|⚠️|⚠️|
 | Portable |✅|✅|✅|❌|⚠️|✅|
