@@ -1,3 +1,14 @@
+### SCIENCE!
+| | Python | R | Julia | C/C++ | FORTRAN | SAS/SPSS/Stata/Matlab |
+|-|-|-|-|-|-|-|
+| Easy to learn, hard to screw up |✅|⚠️|✅|❌|❌|✅|
+| Ecosystem/Libraries/Packages |✅|✅|❌|✅|❌|❌|
+| Flexibility |✅|❌|❌|✅|❌|❌|
+| Community |✅|✅|❌|✅|❌|❌|
+| C interop |✅|✅|✅|✅|⚠️|⚠️|
+| Portable |✅|✅|✅|❌|⚠️|✅|
+| FOSS |✅|✅|✅|✅|✅|❌|
+
 ### Online Tools
 - https://www.howsmyssl.com/a/check
 - https://www.sslshopper.com/ssl-checker.html
