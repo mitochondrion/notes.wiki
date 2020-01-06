@@ -273,11 +273,20 @@ Uses checksums:
 ```bash
 find . -type f -exec cksum {} \; | sort -g | tee /tmp/files_sorted_by_checksum.out | cut -f 1,2 -d ' ' | uniq -d > /tmp/dupe_checksums.out; grep -ihf /tmp/dupe_checksums.out /tmp/files_sorted_by_checksum.out > /tmp/dupes.out
 ```
-### Watch
+## Watch
 ```bash
 #!/bin/bash
 set -euo pipefail
 watch -n 1 -d "SOME_COMMAND"
+```
+## Abort script on failure
+Anywhere in entire script including unset env vars:
+```bash
+set -euo pipefail 
+```
+Specific command:
+```bash
+my_special_command arg1 arg2 || { echo "Some error message!"; exit 1; }
 ```
 
 ## SSH key RSA MD5 fingerprint
