@@ -34,4 +34,24 @@ AND (other_column LIKE "%asdf%" OR other_column LIKE "%qwer%")
 AND date_column > "1984-01-01 00:00:00"
 GROUP BY DATE(date_column), grouped_column
 ORDER BY DATE(date_column) DESC
-``` 
+```
+### Find broken foreign keys (no corresponding foreign record)
+```sql
+SELECT * FROM
+(
+  SELECT thing.id AS thing_id, thing.foreign_key AS thing_foreign_key, foreign_thing.key AS foreign_thing_key
+  FROM thing
+  LEFT JOIN foreign_thing ON thing.foreign_key = foreign_thing.key
+) AS TEMP_TABLE
+WHERE TEMP_TABLE.foreign_thing_key is NULL
+```
+Ex:
+```sql
+SELECT * FROM
+(
+  SELECT book.id AS book_id, book.author_id AS book_author_id, author.id AS author_id
+  FROM book
+  LEFT JOIN author ON book.author_id = author.id
+) AS TEMP_TABLE
+WHERE TEMP_TABLE.author_id is NULL
+```
