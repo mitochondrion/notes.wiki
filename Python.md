@@ -66,6 +66,25 @@ if __name__ == "__main__":
     )
 ```
 
+## Unittest skeleton
+```python
+import unittest
+
+class Test(unittest.TestCase):
+    def test_something(self):
+        self.assertEqual(2+2,5)
+
+if __name__ == '__main__':
+    unittest.main()
+```
+
+## Parse timestamp
+https://strftime.org/
+```python
+from datetime import datetime
+dt = datetime.strptime('28/Jul/1995:13:32:22.1234567 -0400', '%d/%b/%Y:%H:%M:%S.%f %z')
+```
+
 ## Get original markdown from reddit post
 Convert comment permalink to json:  
 `https://www.reddit.com/r/geopolitics/comments/5bgwfj/culminating_analysis_of/`  
