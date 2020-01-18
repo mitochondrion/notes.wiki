@@ -4,6 +4,7 @@ xcrun simctl delete unavailable
 ```
 
 ## Homebrew maintenance
+General maintenance:
 ```bash
 brew update
 brew cleanup -s
