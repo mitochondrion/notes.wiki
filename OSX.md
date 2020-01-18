@@ -16,13 +16,15 @@ If you get the following:
 Error: Cask 'jce-unlimited-strength-policy' is unreadable: undefined method `undent' for #<String:0x00007ff4c81c6988>
 ```
 Then edit the offending cask file. Ex:
-```bash
-vim /usr/local/Caskroom/jce-unlimited-strength-policy/.metadata/1.8/20170711201737.462/Casks/jce-unlimited-strength-policy.rb
-
+```
+/usr/local/Caskroom/jce-unlimited-strength-policy/.metadata/1.8/20170711201737.462/Casks/jce-unlimited-strength-policy.rb
+```
+Make the following change:
+```
 -  caveats <<-EOS.undent
 +  caveats <<~EOS
 ```
-Or uninstall it:
+Or uninstall the formula altogether:
 ```bash
 brew cask uninstall jce-unlimited-strength-policy
 ```
