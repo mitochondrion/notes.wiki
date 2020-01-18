@@ -11,6 +11,18 @@ brew doctor
 brew upgrade [package]
 ```
 
+If you get the following:
+```
+Error: Cask 'jce-unlimited-strength-policy' is unreadable: undefined method `undent' for #<String:0x00007ff4c81c6988>
+```
+Then edit the offending cask file. Ex:
+```
+vim /usr/local/Caskroom/jce-unlimited-strength-policy/.metadata/1.8/20170711201737.462/Casks/jce-unlimited-strength-policy.rb
+
+-  caveats <<-EOS.undent
++  caveats <<~EOS
+```
+
 ## Remote Login (SSH) Address
 ```bash
 dns-sd -B _ssh._tcp
