@@ -4,6 +4,20 @@ jupyter notebook --ip [LOCAL HOST IP GOES HERE] --port 8888
 jupyter notebook --ip `iip` --port 8888
 ```
 
+## Virtual environments
+Create virtual environment:
+```bash
+python3 -m venv /path/to/new/virtual/env # E.g. /git/repo/root/.venv
+```
+Freeze requirements:
+```bash
+pip3 freeze > requirements.txt
+```
+Install requirements:
+```bash
+pip3 install -r requirements.txt
+```
+
 ## Invoke python3 pip module
 ```bash
 pip3 install [module]
