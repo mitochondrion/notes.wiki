@@ -3,9 +3,9 @@
 https://github.com/mitochondrion/dotfiles/blob/master/.bash_profile
 
 ## Netcat
-Listen on localhost:port and incoming requests to `stdout`
+Listen on localhost:port and dump incoming requests to `stdout`
 ```bash
-nc -l [PORT] -v`
+nc -l [PORT] -v
 ```
 
 ## Look up domain name without triggering squatters
