@@ -3,7 +3,7 @@
 https://github.com/mitochondrion/dotfiles/blob/master/.bash_profile
 
 ## Netcat
-Listen on localhost:port and dump incoming requests to `stdout`
+Listen on localhost:port and dump incoming requests to `stdout`. Point anything making requests to localhost:port to see what it's trying to send.
 ```bash
 nc -l [PORT] -v
 ```
