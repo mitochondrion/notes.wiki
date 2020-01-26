@@ -142,11 +142,19 @@ quit
 ```
 
 ## Hammer Time
+This will hammer an endpoint and log the status and request duration to `/tmp/hammer_status`.
+
+To monitor the curl hammer count (start this in separate terminal before starting The Hammer):
 ```bash
-while true; do ps aux | grep curl | wc -l; sleep .2; done
-while true; do curl -NSso /dev/null -w "%{http_code}\n" [ENDPOINT] >> /tmp/node_hammer_status & done
-time for i in {1..10000}; do curl -NSso /dev/null [ENDPOINT] & done
-ps -ef | grep curl | wc -l
+watch -n .2 -d "ps aux | grep curl | grep -v 'watch\|grep' | wc -l"
+```
+The Hammer (x10,000):
+```bash
+time for i in {1..10000}; do curl -NSso /dev/null -w "%{http_code}, %{time_total}\n" [ENDPOINT] >> /tmp/hammer_status & done
+```
+Infinite Hammer:
+```bash
+while true; do curl -NSso /dev/null -w "%{http_code}, %{time_total}\n" [ENDPOINT] >> /tmp/hammer_status & done
 ```
 
 ## Zombie Processes
