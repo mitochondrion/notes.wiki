@@ -95,6 +95,15 @@ date -u -j -f "%Y%m%d%H%M%S" "20170630000000" "+%s"
 printf "%'d" 123456
 ```
 
+## Check if env var is set/non-blank
+```bash
+if [ -z "$SOME_VAR" ]; then echo "LOL EMPTY"; else echo "SOME_VAR is $SOME_VAR"; fi
+```
+
+## Get last token in path
+```bash
+basename $SOME_PATH
+```
 ## Sum a column of sizes/counts/times/etc.
 ```bash
 # Ex: Single list of values in a file
