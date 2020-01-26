@@ -274,6 +274,7 @@ Uses checksums:
 find . -type f -exec cksum {} \; | sort -g | tee /tmp/files_sorted_by_checksum.out | cut -f 1,2 -d ' ' | uniq -d > /tmp/dupe_checksums.out; grep -ihf /tmp/dupe_checksums.out /tmp/files_sorted_by_checksum.out > /tmp/dupes.out
 ```
 ## Watch
+Repeatedly run command and display output with specific interval (e.g. 1 second):
 ```bash
 #!/bin/bash
 set -euo pipefail
