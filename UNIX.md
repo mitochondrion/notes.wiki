@@ -144,7 +144,7 @@ quit
 ## Hammer Time
 This will hammer an endpoint and log the status and request duration to `/tmp/hammer_status`.
 
-To monitor the curl hammer count (start this in separate terminal before starting The Hammer):
+To monitor the current curl count (start this in separate terminal before starting The Hammer):
 ```bash
 watch -n .2 -d "ps aux | grep curl | grep -v 'watch\|grep' | wc -l"
 ```
