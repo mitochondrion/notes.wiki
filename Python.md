@@ -8,7 +8,7 @@ jupyter notebook --ip `iip` --port 8888
 Create and activate/deactivate virtual environment:
 ```bash
 python3 -m venv /path/to/new/virtual/env # E.g. /git/repo/root/.venv/venv_name
-source /git/repo/root/.venv/venv_name/activate
+source /git/repo/root/.venv/venv_name/bin/activate
 deactivate
 ```
 Freeze requirements:
