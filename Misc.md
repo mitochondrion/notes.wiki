@@ -56,7 +56,8 @@ https://developer.zendesk.com/rest_api/docs/
   - Field description: `Number of available call credits.`
 
 ## App flow
-![](docs/TD_flow.png)
+[[assets/TD_flow.png]]  
+Product deck:
 https://docs.google.com/presentation/d/1VljhTCKUpLL8vobb76pnJOXs1Gaa5Lj9deubQcWBMWc/edit?ts=5cf01ce9#slide=id.g556ac5b81e_0_166
 
 ## Testing
