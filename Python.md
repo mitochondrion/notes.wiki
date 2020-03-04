@@ -30,6 +30,11 @@ pip3 install pylint
 python3 -m pylint somefile.py
 ```
 
+## Run script in debugger
+```bash
+python -m pdb script.py
+```
+
 ## Disable pylint warnings
 Place a comment inside a block to disable a specific warning for that block
 ```python
