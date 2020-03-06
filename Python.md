@@ -20,21 +20,6 @@ Install requirements:
 pip3 install -r requirements.txt
 ```
 
-## Invoke python3 pip module
-```bash
-pip3 install [module]
-python3 -m [module]
-
-# e.g.:
-pip3 install pylint
-python3 -m pylint somefile.py
-```
-
-## Run script in debugger
-```bash
-python -m pdb script.py
-```
-
 ## Disable pylint warnings
 Place a comment inside a block to disable a specific warning for that block
 ```python
@@ -99,11 +84,39 @@ if __name__ == '__main__':
     unittest.main()
 ```
 
+## Flask skeleton
+```python
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/hello')
+def helloIndex():
+    return 'Hello World from Python Flask!'
+
+app.run(host='0.0.0.0', port= 81)
+```
+
 ## Parse timestamp
 https://strftime.org/
 ```python
 from datetime import datetime
 dt = datetime.strptime('28/Jul/1995:13:32:22.1234567 -0400', '%d/%b/%Y:%H:%M:%S.%f %z')
+```
+
+## Invoke python3 pip module
+```bash
+pip3 install [module]
+python3 -m [module]
+
+# e.g.:
+pip3 install pylint
+python3 -m pylint somefile.py
+```
+
+## Run script in debugger
+```bash
+python -m pdb script.py
 ```
 
 ## Get original markdown from reddit post
