@@ -51,7 +51,7 @@ lsof | awk '{print $1}' | uniq -c | sort -rn | head`
 ## Bound TCP sockets
 aka _"Who usin' muh port(s)?"_
 ```bash
-lsof -i tcp[:PORT]
+lsof -nPi tcp[:PORT]
 ```
 
 ## Network and port scan
