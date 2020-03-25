@@ -1,4 +1,9 @@
 # Query Examples
+Query for indices:
+```
+GET /_cat/indices/*index_name_query*/
+```
+
 Query by:
 - index name prefix
 - required field
