@@ -3,7 +3,18 @@ Query for indices:
 ```
 GET /_cat/indices/*index_name_query*/
 ```
+Query across fields:
+```json
+GET some_index_name/
+{
+  "query": {
+    "query_string": {
+      "query": "my special query"
 
+    }
+  }
+}
+```
 Query by:
 - index name prefix
 - required field
