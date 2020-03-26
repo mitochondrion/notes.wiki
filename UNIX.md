@@ -57,15 +57,15 @@ Filter nested keys
 ]
 
 # Filter:
-jq '[.[] | .data[] | .stuff | .bar[] | {a, c}]' json
+jq '[ .[] | .lol as $lol | .data[] | .stuff | .bar[] | {$lol, a, c} ]' json
 
 # Result:
 [
-  {"a": 2, "c": 4},
-  {"a": 5, "c": null},
-  {"a": 8, "c": 9},
-  {"a": null, "c": 9},
-  {"a": null, "c": null}
+  {"lol": "wut", "a": 2, "c": 4},
+  {"lol": "wut", "a": 5, "c": null},
+  {"lol": "wut", "a": 8, "c": 9},
+  {"lol": null, "a": null, "c": 9},
+  {"lol": null, "a": null, "c": null}
 ]
 ```
 ## Kernel resources
