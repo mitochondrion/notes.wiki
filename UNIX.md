@@ -32,7 +32,7 @@ Prettify json
 ```bash
 jq '.' /path/to/input/ugly.json > /path/to/output/pretty.json
 ```
-Filter nested keys
+Filter nested keys  
 Input:
 ```json
 [
