@@ -37,7 +37,8 @@ Filter nested keys
 # Input
 [
   {
-    "lol": "wut",
+    "parent": "p1",
+    "inner": "i1",
     "data": [
       {
         "stuff": {"foo": 1, "bar": [{"a": 2, "b": 3, "c": 4}, {"a": 5, "b": 6}]}
@@ -48,6 +49,8 @@ Filter nested keys
     ]
   },
   {
+    "parent": "p2",
+    "inner": "i2",
     "data": [
       {
         "stuff": {"foo": 7, "bar": [{"c": 9}, {"b": 10}]}
@@ -57,16 +60,27 @@ Filter nested keys
 ]
 
 # Filter:
-jq '[ .[] | .lol as $lol | .data[] | .stuff | .bar[] | {$lol, a, c} ]' json
+jq '[ .[] | .inner as $i | { parent, "bars": [ .data[].stuff.bar[] | {$i, a, c} ] } ]' json
 
 # Result:
 [
-  {"lol": "wut", "a": 2, "c": 4},
-  {"lol": "wut", "a": 5, "c": null},
-  {"lol": "wut", "a": 8, "c": 9},
-  {"lol": null, "a": null, "c": 9},
-  {"lol": null, "a": null, "c": null}
+  {
+    "parent": "p1",
+    "bars": [
+      {"i": "i1", "a": 2, "c": 4},
+      {"i": "i1", "a": 5, "c": null},
+      {"i": "i1", "a": 8, "c": 9}
+    ]
+  },
+  {
+    "parent": "p2",
+    "bars": [
+      {"i": "i2", "a": null, "c": 9},
+      {"i": "i2", "a": null, "c": null}
+    ]
+  }
 ]
+
 ```
 ## Kernel resources
 Processes:
