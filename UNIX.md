@@ -11,6 +11,10 @@ List only running services
 ```bash
 systemctl list-units --type=service --state=running
 ```
+See what port a service is listening on
+```bash
+netstat -ltup | grep service_name
+```
 
 ## Netcat
 Listen on localhost:port and dump incoming requests to `stdout`. Point anything making requests to localhost:port to see what it's trying to send.
