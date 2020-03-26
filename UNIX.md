@@ -27,6 +27,12 @@ nc -l [PORT] -v
 host domain.com 8.8.8.8 # Use Google's DNS server because default DNS could be abetting domain frontrunning
 ```
 
+## jq
+Prettify json
+```bash
+jq '.' /path/to/input/ugly.json > /path/to/output/pretty.json
+```
+
 ## Kernel resources
 Processes:
 ```bash
