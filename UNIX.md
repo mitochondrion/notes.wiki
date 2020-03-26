@@ -32,7 +32,44 @@ Prettify json
 ```bash
 jq '.' /path/to/input/ugly.json > /path/to/output/pretty.json
 ```
-
+Filter nested keys
+Input:
+```json
+[
+  {
+    "lol": "wut",
+    "data": [
+      {
+        "stuff": {"foo": 1, "bar": [{"a": 2, "b": 3, "c": 4}, {"a": 5, "b": 6}]}
+      },
+      {
+        "stuff": {"foo": 7, "bar": [{"a": 8, "c": 9}]}
+      }
+    ]
+  },
+  {
+    "data": [
+      {
+        "stuff": {"foo": 7, "bar": [{"c": 9}, {"b": 10}]}
+      }
+    ]
+  }
+]
+```
+Filter:
+```bash
+jq '[.[] | .data[] | .bar | {a, c}]' json
+```
+Result:
+```json
+[
+  {"a": 2, "c": 4},
+  {"a": 5, "c": null},
+  {"a": 8, "c": 9},
+  {"a": null, "c": 9},
+  {"a": null, "c": null}
+]
+```
 ## Kernel resources
 Processes:
 ```bash
