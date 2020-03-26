@@ -3,11 +3,13 @@
 https://github.com/mitochondrion/dotfiles/blob/master/.bash_profile
 
 ## systemd
-List all services
+List everything
 ```bash
-systemctl --type=service
-# OR
-systemctl list-units --type=service
+systemctl
+```
+List only running services
+```bash
+systemctl list-units --type=service --state=running
 ```
 
 ## Netcat
