@@ -32,7 +32,7 @@ Prettify json
 ```bash
 jq '.' /path/to/input/ugly.json > /path/to/output/pretty.json
 ```
-Filter nested keys  
+Reshape keys in nested arrays/objects and filter out nulls
 ```bash
 # Input
 [
@@ -60,7 +60,7 @@ Filter nested keys
 ]
 
 # Filter:
-jq '[ .[] | .inner as $i | { parent, "bars": [ .data[].stuff.bar[] | {$i, "a": select(.a != null), c} ] } ]' json
+jq '[ .[] | .inner as $i | { parent, "bars": [ .data[].stuff.bar[] | {$i, a, c} | with_entries(select(.value != null)) ] } ]' json
 
 # Result:
 [
@@ -68,7 +68,7 @@ jq '[ .[] | .inner as $i | { parent, "bars": [ .data[].stuff.bar[] | {$i, "a": s
     "parent": "p1",
     "bars": [
       {"i": "i1", "a": 2, "c": 4},
-      {"i": "i1", "a": 5, "c": null},
+      {"i": "i1", "a": 5},
       {"i": "i1", "a": 8, "c": 9}
     ]
   },
@@ -76,7 +76,7 @@ jq '[ .[] | .inner as $i | { parent, "bars": [ .data[].stuff.bar[] | {$i, "a": s
     "parent": "p2",
     "bars": [
       {"i": "i2", "c": 9},
-      {"i": "i2", "c": null}
+      {"i": "i2"}
     ]
   }
 ]
