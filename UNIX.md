@@ -2,6 +2,12 @@
 ⏣SUPERIOR ULTRABEST™⏣ Bash config. Provides fancy-pants aliases/prompt, sane default settings, and other useful miscellanea:  
 https://github.com/mitochondrion/dotfiles/blob/master/.bash_profile
 
+## systemd
+List all services
+```bash
+systemctl list-units --type=service
+```
+
 ## Netcat
 Listen on localhost:port and dump incoming requests to `stdout`. Point anything making requests to localhost:port to see what it's trying to send.
 ```bash
