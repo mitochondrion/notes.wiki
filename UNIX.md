@@ -60,7 +60,7 @@ Filter nested keys
 ]
 
 # Filter:
-jq '[ .[] | .inner as $i | { parent, "bars": [ .data[].stuff.bar[] | {$i, a, c} ] } ]' json
+jq '[ .[] | .inner as $i | { parent, "bars": [ .data[].stuff.bar[] | {$i, "a": select(.a != null), c} ] } ]' json
 
 # Result:
 [
@@ -75,8 +75,8 @@ jq '[ .[] | .inner as $i | { parent, "bars": [ .data[].stuff.bar[] | {$i, a, c} 
   {
     "parent": "p2",
     "bars": [
-      {"i": "i2", "a": null, "c": 9},
-      {"i": "i2", "a": null, "c": null}
+      {"i": "i2", "c": 9},
+      {"i": "i2", "c": null}
     ]
   }
 ]
