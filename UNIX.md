@@ -5,6 +5,8 @@ https://github.com/mitochondrion/dotfiles/blob/master/.bash_profile
 ## systemd
 List all services
 ```bash
+systemctl --type=service
+# OR
 systemctl list-units --type=service
 ```
 
