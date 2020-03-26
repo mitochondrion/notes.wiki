@@ -33,8 +33,8 @@ Prettify json
 jq '.' /path/to/input/ugly.json > /path/to/output/pretty.json
 ```
 Filter nested keys  
-Input:
-```json
+```bash
+# Input
 [
   {
     "lol": "wut",
@@ -55,13 +55,11 @@ Input:
     ]
   }
 ]
-```
-Filter:
-```bash
-jq '[.[] | .data[] | .bar | {a, c}]' json
-```
-Result:
-```json
+
+# Filter:
+jq '[.[] | .data[] | .stuff | .bar[] | {a, c}]' json
+
+# Result:
 [
   {"a": 2, "c": 4},
   {"a": 5, "c": null},
