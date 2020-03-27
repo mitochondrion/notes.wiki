@@ -16,6 +16,12 @@ See what port a service is listening on
 netstat -ltup | grep service_name
 ```
 
+## Tunnel a web connection over ssh (in case ports are not exposed)
+Tunnels `http://localhost:LOCAL_PORT` to `http://TARGET_HOST:HOST_PORT` via ssh to `USERNAME@SSH_HOST`
+```bash
+ssh -L LOCAL_PORT:TARGET_HOST:HOST_PORT USERNAME@SSH_HOST -N
+```
+
 ## Netcat
 Listen on localhost:port and dump incoming requests to `stdout`. Point anything making requests to localhost:port to see what it's trying to send.
 ```bash
