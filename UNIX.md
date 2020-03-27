@@ -15,6 +15,25 @@ See what port a service is listening on
 ```bash
 netstat -ltup | grep service_name
 ```
+Service configs live here:
+```bash
+/etc/systemd/system
+```
+Service status with wildcard
+```bash
+systemctl status prefix*
+```
+Start/stop/restart service
+```bash
+systemctl start service_name
+systemctl restart service_name
+systemctl stop service_name
+
+# OR for backwards compatibility with init.d
+service service_name start
+service service_name restart
+service service_name stop
+```
 
 ## SSH web tunnel
 Useful if, for example, ports are not exposed on the remote host.
