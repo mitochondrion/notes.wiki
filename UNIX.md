@@ -16,7 +16,9 @@ See what port a service is listening on
 netstat -ltup | grep service_name
 ```
 
-## Tunnel a web connection over ssh (in case ports are not exposed)
+## SSH web tunnel
+Useful if, for example, ports are not exposed on the remote host.
+
 Tunnels `http://localhost:LOCAL_PORT` to `http://TARGET_HOST:HOST_PORT` via ssh to `USERNAME@SSH_HOST`
 ```bash
 ssh -L LOCAL_PORT:TARGET_HOST:HOST_PORT USERNAME@SSH_HOST -N
