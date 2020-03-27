@@ -50,6 +50,7 @@ fg # Resume (un-pause) vim
 ```bash
 :[COMMAND1] | [COMMAND2] | ...
 ```
+
 ### Save and run current file
 Executable
 ```bash
@@ -58,6 +59,10 @@ Executable
 Interpretable (e.g. python)
 ```bash
 :w | !python ./%
+```
+Full path (in case not editing from same dir)
+```bash
+:w | !python %:p
 ```
 
 ## Goto specific byte of file
