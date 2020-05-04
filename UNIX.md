@@ -59,6 +59,31 @@ Prettify json
 ```bash
 jq '.' /path/to/input/ugly.json > /path/to/output/pretty.json
 ```
+Extract and concat specific fields from list of objects:
+```bash
+# Input
+[
+  {
+    "crap": 123,
+    "first_name": "Bobson,
+    "last_name": "Dugnutt
+  },
+  {
+    "crap": 456,
+    "first_name": "Onson,
+    "last_name": "Sweemey
+  }
+]
+
+# Filter
+jq '[ .[] |  "\(.first_name) \(.last_name)" ]' json
+
+
+# Output
+
+[ "Bobson Dugnutt", "Onson Sweemey" ]
+```
+
 Reshape keys in nested arrays/objects and filter out nulls
 ```bash
 # Input
