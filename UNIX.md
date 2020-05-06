@@ -65,13 +65,13 @@ Extract and concat specific fields from list of objects:
 [
   {
     "crap": 123,
-    "first_name": "Bobson,
-    "last_name": "Dugnutt
+    "first_name": "Bobson",
+    "last_name": "Dugnutt"
   },
   {
     "crap": 456,
-    "first_name": "Onson,
-    "last_name": "Sweemey
+    "first_name": "Onson",
+    "last_name": "Sweemey"
   }
 ]
 
