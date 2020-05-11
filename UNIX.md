@@ -197,6 +197,11 @@ ls -l | tr -s ' ' | cut -d ' ' -f "5 9"
 find . -name '*media*.mp3' -delete
 ```
 
+## Rename files in dir
+```bash
+find . -type f -exec mv '{}' '{}'.jpg \;
+```
+
 ## date
 YYYY/MM/DD hh:mm:ss
 ```bash
