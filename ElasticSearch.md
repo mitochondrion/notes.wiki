@@ -15,6 +15,32 @@ GET some_index_name/
   }
 }
 ```
+Query two fields:
+```json
+GET some_index_name/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match": {
+            "field_1": {
+              "query": "some query string",
+              "operator": "and"
+            }
+          }
+        },
+        {
+          "match": {
+              "field_2": "some other query string"
+            }
+        }
+      ]
+    }
+  }
+}
+```
+
 Query by:
 - index name prefix
 - required field
