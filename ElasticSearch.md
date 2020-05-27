@@ -32,8 +32,8 @@ GET some_index_name/_search
         },
         {
           "match": {
-              "field_2": "some other query string"
-            }
+            "field_2": "some other query string"
+          }
         }
       ]
     }
