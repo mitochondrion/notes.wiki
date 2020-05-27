@@ -53,7 +53,17 @@ nc -l [PORT] -v
 ```bash
 host domain.com 8.8.8.8 # Use Google's DNS server because default DNS could be abetting domain frontrunning
 ```
+## SSH config per host
+`~/.ssh/config`
+```bash
+Host hostnameprefix*
+        IdentityFile ~/.ssh/private_key_for_hosts
+        User username_for_hosts
 
+Host someotherhostnameprefix*
+        IdentityFile ~/.ssh/private_key_for_other_hosts
+        User username_for_other_hosts
+```
 ## jq
 Prettify json
 ```bash
@@ -453,7 +463,7 @@ chmod -Rv [permissions]           - changes permissions recursively
                                     777: anarchy
                                     700: lockdown
                                     755: read-only
-du -hs ./*                        - disk usage (human readable, silent)
+du -hcs ./*                        - disk usage (human readable, silent, include total)
 df -lk                            - number of free disk blocks (in kB, locally-mounted only)
 find [path] -name [pattern]       - find a file(s)
 alias [mnemonic]='command'        - assign alias shortcut to a command
@@ -467,12 +477,13 @@ cat [file]                        - print file (to stdout)
 echo                              - write shell args to stdout
 time [command]                    - time a command
 wc [file]                         - counts the number of lines, words, letters in the file
+command | wc -l                   - count lines of output
 ls -laFht [path]                  - list path contents (verbose format, list hidden files, 
                                     indicate file type, formatted file size, sort by timestamp)
 head -[#] [path]                  - display the first # lines of a file (default 10 lines)
 tail -[#] [path]                  - display the last # lines of a file (default 10 lines)
 tail -f [path]                    - monitor file to stdout
-pwd                               - print working directory (path)
+pwd                               - print working directory (current path)
 clear                             - clear screen
 cd -                              - go back to last working directory
 od -cx [file]                     - examine a file char by char as hex
