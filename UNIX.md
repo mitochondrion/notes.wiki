@@ -190,6 +190,21 @@ lsof -nPi tcp[:PORT]
 nmap -v -A --fuzzy [IP OR HOST] # IP can be a range e.g. 192.168.0.0-255
 ```
 
+## PGP (GPG)
+```bash
+# Receiver
+gpg --gen-key
+gpg --list-public-keys
+gpg --armor --export [KEY ID] > /tmp/some-public-key-name.asc
+
+# Sender
+gpg --import /tmp/some-public-key-name.asc
+gpg --output encrypted.gpg --encrypt MY_SECRET_FILE.txt
+
+# Receiver
+gpg --output decrypted.txt --decrypt encrypted.gpg
+```
+
 ## Find bash function definition
 ```bash
 type -a function_name
