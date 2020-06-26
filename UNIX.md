@@ -142,7 +142,14 @@ jq '[ .[] | .inner as $i | { parent, "bars": [ .data[].stuff.bar[] | {$i, a, c} 
     ]
   }
 ]
-
+```
+## Conditional assignment
+```bash
+SET_FLAG="true"
+FLAG="" && [[ "$SET_FLAG" == "true" ]] && FLAG="--flag"
+MY_COMMAND="my_special_command $FLAG"
+echo "My special command: $MY_COMMAND"
+$MY_COMMAND
 ```
 ## Kernel resources
 Processes:
