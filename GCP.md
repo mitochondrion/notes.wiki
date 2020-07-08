@@ -1,5 +1,3 @@
-# GCP
-
 ## List K8 clusters/pool info
 ```bash
 gcloud container clusters list
