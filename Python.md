@@ -36,6 +36,11 @@ Place at the top of the file to disable for entire file
 requests.packages.urllib3.disable_warnings()
 ```
 
+## Dump iPython history to file
+```python
+%history -g -f /tmp/ipyhist
+```
+
 ## Command line app skeleton
 ```python
 import argparse
