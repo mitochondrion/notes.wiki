@@ -475,6 +475,34 @@ Restart
 ```bash
 wg-quick down /etc/wireguard/wg0.conf && wg-quick up /etc/wireguard/wg0.conf
 ```
+Server Config:
+```bash
+[Interface]
+Address = 172.16.0.1/24  # This is the virtual IP address, with the subnet mask we will use for the VPN
+PostUp   = iptables -A FORWARD -i %i -j ACCEPT; iptables -A FORWARD -o %i -j ACCEPT; iptables -t nat -A POSTROUTING -o ens4 -j MASQUERADE
+PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -D FORWARD -o %i -j ACCEPT; iptables -t nat -D POSTROUTING -o ens4 -j MASQUERADE
+ListenPort = 51820
+PrivateKey = XXX
+
+[Peer]
+PublicKey = XXX
+AllowedIPs = 172.16.0.1/32
+
+...
+```
+Client Config:
+```bash
+[Interface]
+PrivateKey = XXX
+Address = 172.16.0.1/24
+MTU = 1360
+
+[Peer]
+PublicKey = XXX
+AllowedIPs = 172.16.0.0/24, 10.0.0.0/16, 10.150.0.0/20
+Endpoint = VPN_HOST:51820
+PersistentKeepalive = 25
+```
 
 ## Random Useful Stuff
 ```
