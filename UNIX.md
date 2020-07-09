@@ -470,6 +470,12 @@ my_special_command arg1 arg2 || { echo "Some error message!"; exit 1; }
 ssh-keygen -l -E md5 -f ~/.ssh/[PUBLIC KEY FILE]
 ```
 
+## Wireguard
+Restart
+```bash
+wg-quick down /etc/wireguard/wg0.conf && wg-quick up /etc/wireguard/wg0.conf
+```
+
 ## Random Useful Stuff
 ```
 man [command]                     - manual page
