@@ -2,39 +2,6 @@
 ⏣SUPERIOR ULTRABEST™⏣ Bash config. Provides fancy-pants aliases/prompt, sane default settings, and other useful miscellanea:  
 https://github.com/mitochondrion/dotfiles/blob/master/.bash_profile
 
-## systemd
-List everything
-```bash
-systemctl
-```
-List only running services
-```bash
-systemctl list-units --type=service --state=running
-```
-See what port a service is listening on
-```bash
-netstat -ltup | grep service_name
-```
-Service configs live here:
-```bash
-/etc/systemd/system
-```
-Service status with wildcard
-```bash
-systemctl status prefix*
-```
-Start/stop/restart service
-```bash
-systemctl start service_name
-systemctl restart service_name
-systemctl stop service_name
-
-# OR for backwards compatibility with init.d
-service service_name start
-service service_name restart
-service service_name stop
-```
-
 ## SSH web tunnel
 Useful if, for example, ports are not exposed on the remote host.
 
@@ -246,6 +213,39 @@ date -u -r 1498780800
 HUMAN -> UNIX:
 ```bash
 date -u -j -f "%Y%m%d%H%M%S" "20170630000000" "+%s"
+```
+
+## systemd
+List everything
+```bash
+systemctl
+```
+List only running services
+```bash
+systemctl list-units --type=service --state=running
+```
+See what port a service is listening on
+```bash
+netstat -ltup | grep service_name
+```
+Service configs live here:
+```bash
+/etc/systemd/system
+```
+Service status with wildcard
+```bash
+systemctl status prefix*
+```
+Start/stop/restart service
+```bash
+systemctl start service_name
+systemctl restart service_name
+systemctl stop service_name
+
+# OR for backwards compatibility with init.d
+service service_name start
+service service_name restart
+service service_name stop
 ```
 
 ## Commify integer
