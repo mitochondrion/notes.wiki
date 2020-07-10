@@ -1,3 +1,9 @@
+## List and download file from S3 bucket
+```bash
+AWS_ACCESS_KEY_ID=XXX AWS_SECRET_ACCESS_KEY=XXX aws s3 ls s3://S3_BUCKET
+AWS_ACCESS_KEY_ID=XXX AWS_SECRET_ACCESS_KEY=XXX aws s3 cp s3://S3_BUCKET/FILENAME /tmp/FILENAME
+```
+
 ## S3 Bucket Policies
 Give complete access for all objects in a bucket to another account
 ```JSON
