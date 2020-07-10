@@ -199,6 +199,10 @@ find . -name '*media*.mp3' -delete
 ## Rename files in dir
 ```bash
 find . -type f -exec mv '{}' '{}'.jpg \;
+
+# OR
+
+for file in file_prefix*.csv; do mv -- "$file" "${file%.csv}.txt"; done
 ```
 
 ## date
