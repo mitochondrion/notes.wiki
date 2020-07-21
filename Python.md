@@ -30,6 +30,18 @@ Place at the top of the file to disable for entire file
 # pylint: disable=C
 # pylint: disable=W
 ```
+## Flush/unbuffer print
+```python
+# Single print statement
+print(..., flush=True)
+
+# Entire module
+print = partial(print, flush=True)
+```
+All python processes:
+```bash
+PYTHONUNBUFFERED=TRUE
+```
 
 ## Stop urllib3 from spewing
 ```python
