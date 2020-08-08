@@ -12,4 +12,6 @@ Command + Option + -
 Add sum cell below column
 ```
 =SUM(INDIRECT("X2:X" & row() - 1))
+OR
+=SUM(INDIRECT(char(64+column()) & ":" & char(64+column()) & row() + 1))
 ```
