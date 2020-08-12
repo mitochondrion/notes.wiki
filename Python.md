@@ -105,15 +105,33 @@ if __name__ == '__main__':
 
 ## Flask skeleton
 ```python
-from flask import Flask
+'''
+$.ajax({
+    url: "http://127.0.0.1:81/hello",
+    type: "POST",
+    contentType: "application/json",
+    data: JSON.stringify({'inputVar': 1}),
+    success: function( data ) {
+        alert( "success: " + data );
+    }
+});
+
+curl -X POST http://127.0.0.1:81/hello -d '{"foo": "bar"}'
+'''
+
+from flask import Flask, request
+from flask_cors import CORS
 
 app = Flask(__name__)
+CORS(app) # Necessary if you want to hit the API from browser-based javascript
 
-@app.route('/hello')
-def helloIndex():
-    return 'Hello World from Python Flask!'
+@app.route('/hello', methods=['GET', 'POST'])
+def helloWorld():
+    print(f'GOT BODY: {request.get_data()}')
+    return "🌎 Hello, cross-origin-world! 🌏"
 
-app.run(host='0.0.0.0', port= 81)
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port= 81)
 ```
 
 ## Parse timestamp
