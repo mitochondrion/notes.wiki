@@ -352,13 +352,13 @@ driver.implicitly_wait(3)
 driver.delete_all_cookies()
 
 spoon_url = 'https://www.ikea.com/us/en/p/dragon-spoon-stainless-steel-30091763/'
+cart_url = 'https://www.ikea.com/us/en/shoppingcart/'
 delivery_url = 'https://order.ikea.com/us/en/checkout/delivery/'
 
 try:
     driver.get(spoon_url)
     time.sleep(5)
-    add_button = driver.find_element_by_css_selector('[aria-label="Add to bag"]')
-    driver.execute_script("arguments[0].scrollIntoView();", add_button)
+    add_button = driver.find_element_by_css_selector('button[aria-label="Add to bag"]')
     add_button.click()
     time.sleep(5)
 
@@ -368,7 +368,9 @@ try:
         attempt_count += 1
         print(f'Attempt: {attempt_count}')
 
-        driver.get(delivery_url)
+        driver.get(cart_url)
+        checkout_button = driver.find_element_by_css_selector('.checkout button.checkout__button')
+        checkout_button.click()        
         time.sleep(5)
         zip_input = driver.find_element_by_css_selector('#zipcode')
         zip_input.click()
@@ -408,6 +410,9 @@ except Exception as e:
     with open(source_dump_path, 'w') as source_dump_file:
         source_dump_file.write(driver.page_source)
         source_dump_file.close()
+    for i in range(20):
+        os.system('say "ABORT\! ABORT\! ABORT\! FATAL ERROR\!"')
+        time.sleep(5)
 
 driver.close()
 driver.quit()
