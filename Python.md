@@ -349,6 +349,7 @@ driver = webdriver.Chrome(manager, options=options)
 driver.set_window_size(1920, 1080)
 driver.maximize_window()
 driver.implicitly_wait(3)
+driver.delete_all_cookies()
 
 spoon_url = 'https://www.ikea.com/us/en/p/dragon-spoon-stainless-steel-30091763/'
 delivery_url = 'https://order.ikea.com/us/en/checkout/delivery/'
