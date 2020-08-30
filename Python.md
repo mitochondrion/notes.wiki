@@ -333,7 +333,7 @@ import time
 import traceback
 import os
 from selenium import webdriver
-from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support.ui import Select
 
 options = webdriver.ChromeOptions()
 options.add_argument('headless')
@@ -380,7 +380,7 @@ try:
         zip_input.send_keys('10000')
         zip_submit_button = driver.find_element_by_css_selector('.zipin button')
         zip_submit_button.click()
-        time.sleep(8)
+        time.sleep(10)
         collect_button = driver.find_element_by_css_selector('.collect button.delivery__option')
         collect_button.click()
         time.sleep(1)
