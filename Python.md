@@ -358,6 +358,7 @@ try:
     driver.get(spoon_url)
     time.sleep(5)
     add_button = driver.find_element_by_css_selector('[aria-label="Add to bag"]')
+    driver.execute_script("arguments[0].scrollIntoView();", add_button)
     add_button.click()
     time.sleep(5)
 
