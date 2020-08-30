@@ -378,6 +378,7 @@ try:
         zip_input.click()
         zip_input.clear()
         zip_input.send_keys('10000')
+        time.sleep(1)
         zip_submit_button = driver.find_element_by_css_selector('.zipin button')
         zip_submit_button.click()
         time.sleep(10)
@@ -398,7 +399,7 @@ try:
                 driver.quit()
                 for i in range(20):
                     print('🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨')
-                    os.system('say "ALERT\! ALERT\! ALERT\! Ikea pickup available\! ALERT\! ALERT\! ALERT\!"')
+                    os.system('say "ALERT\! ALERT\! ALERT\! Ikea pickup available\! Ikea pickup available\! Ikea pickup available\!"')
                     time.sleep(5)
                 break
             else:
@@ -418,7 +419,7 @@ except Exception as e:
     driver.close()
     driver.quit()
     for i in range(20):
-        os.system('say "ABORT\! ABORT\! ABORT\! FATAL ERROR\!"')
+        os.system('say "ABORT\! ABORT\! ABORT\! FATAL ERROR\! "')
         time.sleep(5)
 ```
 
