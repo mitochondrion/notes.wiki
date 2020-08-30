@@ -325,6 +325,92 @@ for artist in out:
 print(json.dumps(out))
 ```
 
+## IKEA curbside pickup availability monitor
+Turn up volume on speakers and leave running
+```python
+import json
+import time
+import traceback
+from selenium import webdriver
+from selenium.webdriver.support.ui import WebDriverWait
+
+options = webdriver.ChromeOptions()
+options.add_argument('headless')
+options.add_argument('window-size=1920x1080')
+
+capabilities = webdriver.DesiredCapabilities.CHROME
+
+##### Do this if you get an error about wrong chromedriver version #####
+from webdriver_manager.chrome import ChromeDriverManager
+manager = ChromeDriverManager().install()
+driver = webdriver.Chrome(manager, options=options)
+########################################################################
+
+driver.set_window_size(1920, 1080)
+driver.maximize_window()
+driver.implicitly_wait(3)
+
+spoon_url = 'https://www.ikea.com/us/en/p/dragon-spoon-stainless-steel-30091763/'
+delivery_url = 'https://order.ikea.com/us/en/checkout/delivery/'
+
+try:
+    driver.get(spoon_url)
+    time.sleep(5)
+    add_button = driver.find_element_by_css_selector('[aria-label="Add to bag"]')
+    add_button.click()
+    time.sleep(5)
+
+    attempt_count = 0
+
+    while(True):
+        attempt_count += 1
+        print(f'Attempt: {attempt_count}')
+
+        driver.get(delivery_url)
+        time.sleep(5)
+        zip_input = driver.find_element_by_css_selector('#zipcode')
+        zip_input.click()
+        zip_input.clear()
+        zip_input.send_keys('10000')
+        zip_submit_button = driver.find_element_by_css_selector('.zipin button')
+        zip_submit_button.click()
+        time.sleep(8)
+        collect_button = driver.find_element_by_css_selector('.collect button.delivery__option')
+        collect_button.click()
+        time.sleep(1)
+        store_selector = Select(driver.find_element_by_css_selector('[title="Select store where to collect your products"]'))
+        store_selector.select_by_visible_text('NY, IKEA Brooklyn')
+        next_button = driver.find_element_by_css_selector('.delivery__submit button')
+        next_button.click()
+        time.sleep(3)
+        if 'Click & Collect is temporarily unavailable at this store' in driver.page_source:
+            continue
+        else:
+            time.sleep(8)
+            if 'My IKEA Order' in driver.page_source:
+                for i in range(20):
+                    print('🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨')
+                    os.system('say "ALERT\! ALERT\! ALERT\! Ikea pickup available\! ALERT\! ALERT\! ALERT\!"')
+                    time.sleep(5)
+                break
+            else:
+                continue
+except Exception as e:
+    driver.save_screenshot('/tmp/webdriver_fail.png')
+    print(f'🔥☠️🔥☠️🔥☠️🔥☠️🔥☠️🔥☠️🔥\n{type(e).__name__} Exception: {str(e)}')
+    print('⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️ =====> STACK TRACE:')
+    traceback.print_exc()
+    print(f'⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️ =====> Current URL:\n{driver.current_url}')
+    source_dump_path = '/tmp/webdriver_dump.html'
+    print(f'⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️ =====> Dumping page source to: {source_dump_path}')
+    with open(source_dump_path, 'w') as source_dump_file:
+        source_dump_file.write(driver.page_source)
+        source_dump_file.close()
+
+driver.close()
+driver.quit()
+```
+
 ## Find most profitable single trade (one buy, one sell) in stock price tick stream (with visualization)
 ```python
 # Stock tick stream
