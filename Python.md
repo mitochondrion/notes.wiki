@@ -360,6 +360,7 @@ try:
     driver.get(spoon_url)
     time.sleep(5)
     add_button = driver.find_element_by_css_selector('button[aria-label="Add to bag"]')
+    driver.execute_script("arguments[0].scrollIntoView();", add_button)
     add_button.click()
     time.sleep(5)
 
@@ -393,6 +394,8 @@ try:
         else:
             time.sleep(8)
             if 'My IKEA Order' in driver.page_source:
+                driver.close()
+                driver.quit()
                 for i in range(20):
                     print('🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨')
                     os.system('say "ALERT\! ALERT\! ALERT\! Ikea pickup available\! ALERT\! ALERT\! ALERT\!"')
@@ -411,12 +414,12 @@ except Exception as e:
     with open(source_dump_path, 'w') as source_dump_file:
         source_dump_file.write(driver.page_source)
         source_dump_file.close()
+    
+    driver.close()
+    driver.quit()
     for i in range(20):
         os.system('say "ABORT\! ABORT\! ABORT\! FATAL ERROR\!"')
         time.sleep(5)
-
-driver.close()
-driver.quit()
 ```
 
 ## Find most profitable single trade (one buy, one sell) in stock price tick stream (with visualization)
