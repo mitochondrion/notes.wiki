@@ -220,6 +220,13 @@ prox.ssl_proxy = "123.45.67.890:1234"
 prox.add_to_capabilities(caps)
 
 driver = webdriver.Chrome(chrome_options=options)
+
+##### Only do this if you get an error about wrong chromedriver version #####
+# from webdriver_manager.chrome import ChromeDriverManager
+# manager = ChromeDriverManager().install()
+# driver = webdriver.Chrome(manager, chrome_options=options)
+########################################################################
+
 driver.set_window_size(1920, 1080)
 driver.maximize_window()
 driver.implicitly_wait(120)
