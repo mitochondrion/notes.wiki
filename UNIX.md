@@ -32,7 +32,9 @@ Host someotherhostnameprefix*
         User username_for_other_hosts
 ```
 ## jq
-Prettify json
+More: https://programminghistorian.org/en/lessons/json-and-jq. 
+
+Prettify json:
 ```bash
 jq '.' /path/to/input/ugly.json > /path/to/output/pretty.json
 ```
@@ -110,6 +112,37 @@ jq '[ .[] | .inner as $i | { parent, "bars": [ .data[].stuff.bar[] | {$i, a, c} 
   }
 ]
 ```
+Convert to CSV:
+```bash
+# Input:
+{
+  "things": [
+    {
+      "field1": 123,
+      "field2": "456",
+      "doodad": {
+        "field3": 789
+      }
+    },
+    {
+      "field1": 321,
+      "field2": "654",
+      "doodad": {
+        "field3": 987
+      }
+    }
+  ]
+}
+
+# Filter:
+jq -r '.things[] | [.field1, .field2, .doodad.field3] | @csv'
+
+# Result:
+123,"456",789
+321,"654",987
+
+```
+
 ## Conditional assignment
 ```bash
 SET_FLAG="true"
