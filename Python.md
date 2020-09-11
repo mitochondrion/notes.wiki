@@ -328,7 +328,6 @@ print(json.dumps(out))
 ## IKEA curbside pickup availability monitor
 Turn up volume on speakers and leave running
 ```python
-import json
 import time
 import traceback
 import os
