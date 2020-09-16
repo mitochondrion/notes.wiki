@@ -69,3 +69,19 @@ GET index_name_prefix*/_search?size=100
     }
 }
 ```
+Histogram by date:
+```json
+GET index_name/_search
+{
+  "aggs": {
+    "records_monthly": {
+      "date_histogram": {
+        "field": "date_field_name",
+        "interval": "month",
+        "min_doc_count": 1
+      }
+    }
+  },
+  "size": 0
+}
+```
