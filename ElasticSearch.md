@@ -47,10 +47,18 @@ Query by:
 - required non-empty field
 - fuzzy search field
 - required-to-be-empty field
+- order by field ascending
 - and limit results to 100
 ```json
 GET index_name_prefix*/_search?size=100
 {
+    "sort": [
+        {
+            "date": {
+                "order": "asc"
+            }
+        }
+    ],
     "query": {
         "bool": {
             "must": [
