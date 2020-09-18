@@ -54,7 +54,7 @@ GET index_name_prefix*/_search?size=100
 {
     "sort": [
         {
-            "date": {
+            "order_by_field_name": {
                 "order": "asc"
             }
         }
