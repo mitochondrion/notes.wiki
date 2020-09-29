@@ -1,4 +1,4 @@
-# Debugging Steps
+# Debugging Checklist
 From _Debugging_ by David J. Agans:
 - Understand the System
 - Make it Fail
