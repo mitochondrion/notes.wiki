@@ -1,4 +1,9 @@
 ## Console recipes
+Get specific column from table:
+```javascript
+$(`table.SOME_CLASS tr td:nth-child(${INDEX_OF_COLUMN})`).each(function(idx, e) {console.log(e.innerText)})
+```
+
 Delete entire page of reddit comments:
 ```javascript
 // Uses a basic for loop instead of $.each() in order to delay clicks by awaiting promises 
