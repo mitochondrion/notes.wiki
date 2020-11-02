@@ -7,6 +7,7 @@
 - The Great Suspender
 - appear.in
 - Dark Reader
+- https://webscraper.io/
 - Stylus (install styles from https://userstyles.org):
   - GitHub: https://github.com/StylishThemes/GitHub-Dark (Old: https://userstyles.org/styles/37035/github-dark)
   - StackOverflow: https://userstyles.org/styles/35345/stackoverflow-dark
