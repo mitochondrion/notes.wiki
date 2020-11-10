@@ -192,10 +192,10 @@ import datetime
 epoch_time = 1500000000
 date = datetime.datetime.utcfromtimestamp(epoch_time)
 
-date.strftime("%b %d %Y %H:%M")
+date.strftime('%b %d %Y %H:%M')
 # Jul 14 2017 02:40
 
-date.strftime("%Y%m%d%H%M%S")
+date.strftime('%Y%m%d%H%M%S')
 # 20170714024000
 ```
 
@@ -214,9 +214,9 @@ capabilities = webdriver.DesiredCapabilities.CHROME
 
 prox = Proxy()
 prox.proxy_type = ProxyType.MANUAL
-prox.http_proxy = "123.45.67.890:1234"
-prox.socks_proxy = "123.45.67.890:1234"
-prox.ssl_proxy = "123.45.67.890:1234"
+prox.http_proxy = '123.45.67.890:1234'
+prox.socks_proxy = '123.45.67.890:1234'
+prox.ssl_proxy = '123.45.67.890:1234'
 prox.add_to_capabilities(caps)
 
 driver = webdriver.Chrome(chrome_options=options)
@@ -235,13 +235,13 @@ try:
     driver.get('https://api.ipify.org?format=json')
     ipJson = driver.find_element_by_css_selector('pre').text
     ip = json.loads(ipJson)['ip']
-    print("WebDriver requests configured to originate from " + ip)
+    print('WebDriver requests configured to originate from ' + ip)
 except Exception as e:
-    print(type(e).__name__ + " Exception: " + str(e))
+    print(type(e).__name__ + ' Exception: ' + str(e))
     traceback.print_exc()
-    print("=====> Current URL:\n" + driver.current_url)
-    print("=====> Page source:\n" + driver.page_source)
-    print("=====> HAR log:\n" + driver.get_log("har")) # Useful! Will print out console log messages and failed requests, etc.
+    print('=====> Current URL:\n' + driver.current_url)
+    print('=====> Page source:\n' + driver.page_source)
+    print('=====> HAR log:\n' + driver.get_log('har')) # Useful! Will print out console log messages and failed requests, etc.
     driver.save_screenshot('/tmp/webdriver.png')
     driver.close()
     driver.quit()
@@ -289,38 +289,38 @@ def pruneDict(dictionary, keys):
 
 ##########################################
 
-url = "https://api.spotify.com/v1/me/following?type=artist&limit=50"
+url = 'https://api.spotify.com/v1/me/following?type=artist&limit=50'
 
 # Get auth token from website https://developer.spotify.com/console/get-following/
 headers = {
-    'Authorization': "Bearer AUTH_TOKEN_GOES_HERE",
-    'Cache-Control': "no-cache"
+    'Authorization': 'Bearer AUTH_TOKEN_GOES_HERE',
+    'Cache-Control': 'no-cache'
 }
 
 artists = []
-artistKeys = ["name", "genres", "followers", "popularity", "uri"]
+artistKeys = ['name', 'genres', 'followers', 'popularity', 'uri']
 count = 0
 
 while True:
     count += 1
-    response = requests.request("GET", url, headers=headers)
+    response = requests.request('GET', url, headers=headers)
     responseJson = response.json()
-    items = responseJson["artists"]["items"]
+    items = responseJson['artists']['items']
     artists.extend(items)
 
     try:
-        url = responseJson["artists"]["next"]
-        print(str(count) + ": " + url, flush=True)
+        url = responseJson['artists']['next']
+        print(str(count) + ': ' + url, flush=True)
     except Exception as err:
-        print("BREAKING ON COUNT: #" + str(count) + ", " + str(err), flush=True)
-        print("==========\n\n", flush=True)
+        print('BREAKING ON COUNT: #' + str(count) + ', ' + str(err), flush=True)
+        print('==========\n\n', flush=True)
         break
 
     time.sleep(1)
 
 out = [pruneDict(artist, artistKeys) for artist in artists]
 for artist in out:
-    artist["followers"] = artist["followers"]["total"]
+    artist['followers'] = artist['followers']['total']
 
 print(json.dumps(out))
 ```
@@ -359,7 +359,7 @@ try:
     driver.get(spoon_url)
     time.sleep(5)
     add_button = driver.find_element_by_css_selector('button[aria-label="Add to bag"]')
-    driver.execute_script("arguments[0].scrollIntoView();", add_button)
+    driver.execute_script('arguments[0].scrollIntoView();', add_button)
     add_button.click()
     time.sleep(5)
 
@@ -434,19 +434,19 @@ new_lo_time, new_hi_time = best_lo_time, best_hi_time
 best_profit = best_hi - best_lo
 
 for time, price in enumerate(prices):
-    out = "{:3d}".format(time) + " | "
+    out = '{:3d}'.format(time) + ' | '
     if price > new_hi and time != 0:
         new_hi, new_hi_time = price, time
-        out += "H"
+        out += 'H'
     else:
-        out += "."
+        out += '.'
 
     if price < new_lo:
         new_lo, new_lo_time = price, time
         new_hi, new_hi_time = 0, time + 1
-        out += "L"
+        out += 'L'
     else:
-        out += "."
+        out += '.'
 
     new_profit = new_hi - new_lo
 
@@ -454,14 +454,14 @@ for time, price in enumerate(prices):
         best_profit = new_profit
         best_lo, best_lo_time = new_lo, new_lo_time
         best_hi, best_hi_time = new_hi, new_hi_time
-        out += "P"
+        out += 'P'
     else:
-        out += "."
+        out += '.'
 
-    print(out +" " + "*" * price)
+    print(out +' ' + '*' * price)
 
-print("==========")
-print("buy@${}(t{}), sell@${}(t{}), profit: ${}".format(best_lo, best_lo_time, best_hi, best_hi_time, best_profit))
+print('==========')
+print('buy@${}(t{}), sell@${}(t{}), profit: ${}'.format(best_lo, best_lo_time, best_hi, best_hi_time, best_profit))
 ```
 
 
