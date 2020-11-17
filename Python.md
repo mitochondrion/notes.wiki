@@ -52,7 +52,9 @@ requests.packages.urllib3.disable_warnings()
 
 ## Dump iPython history to file
 ```python
-%history -g -f /tmp/ipyhist
+from datetime import datetime
+timestamp = datetime.now().strftime('%Y%m%d%H%M%S')
+%history -g -f /tmp/ipyhist.$timestamp
 ```
 
 ## Command line app skeleton
