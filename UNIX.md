@@ -198,6 +198,7 @@ nmap -v -A --fuzzy [IP OR HOST] # IP can be a range e.g. 192.168.0.0-255
 ```
 
 ## PGP (GPG)
+Send/receive
 ```bash
 # Receiver
 gpg --gen-key
@@ -210,6 +211,15 @@ gpg --output encrypted.gpg --encrypt MY_SECRET_FILE.txt
 
 # Receiver
 gpg --output decrypted.txt --decrypt encrypted.gpg
+```
+Export/import
+bash```
+# Export
+gpg --list-secret-keys user@example.com
+gpg --export-secret-keys KEY_ID_GOES_HERE > private.key
+
+# Import
+gpg --import private.key
 ```
 
 ## Find bash function definition
