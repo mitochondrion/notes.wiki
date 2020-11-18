@@ -213,7 +213,7 @@ gpg --output encrypted.gpg --encrypt MY_SECRET_FILE.txt
 gpg --output decrypted.txt --decrypt encrypted.gpg
 ```
 Export/import
-bash```
+```bash
 # Export
 gpg --list-secret-keys user@example.com
 gpg --export-secret-keys KEY_ID_GOES_HERE > private.key
