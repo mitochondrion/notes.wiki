@@ -56,7 +56,7 @@ class A(Base):
     pass
 
 my_map: Dict[str, Type[Base]] = {
-    "a": A
+    'a': A
 }
 ```
 
@@ -86,7 +86,7 @@ def main(
 ):
     print('string_positional_arg={}\nint_positional_arg={}\nno_arg_flag={}\nflag_with_default={}\nflag_without_default={}\nlist_positional_arg={}'.format(string_positional_arg, int_positional_arg, no_arg_flag, flag_with_default, flag_without_default, list_positional_arg))
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Command description help text.')
     parser.add_argument('string_positional_arg', help='String positional arg help text')
     parser.add_argument('int_positional_arg', type=int, help='Int positional arg help text')
@@ -114,7 +114,7 @@ import unittest
 
 class Test(unittest.TestCase):
     def test_something(self):
-        self.assertEqual(2+2,5)
+        self.assertEqual(2 + 2, 5)
 
 if __name__ == '__main__':
     unittest.main()
@@ -127,7 +127,7 @@ $.ajax({
     url: "http://127.0.0.1:81/hello",
     type: "POST",
     contentType: "application/json",
-    data: JSON.stringify({'inputVar': 1}),
+    data: JSON.stringify({"inputVar": 1}),
     success: function( data ) {
         alert( "success: " + data );
     }
