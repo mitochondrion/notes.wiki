@@ -45,6 +45,21 @@ All python processes:
 PYTHONUNBUFFERED=TRUE
 ```
 
+## Type hinting base class
+```python
+from typing import Dict, Type
+
+class Base:
+    pass
+
+class A(Base):
+    pass
+
+my_map: Dict[str, Type[Base]] = {
+    "a": A
+}
+```
+
 ## Stop urllib3 from spewing
 ```python
 requests.packages.urllib3.disable_warnings()
