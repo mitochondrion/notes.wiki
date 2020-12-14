@@ -31,6 +31,7 @@ Host someotherhostnameprefix*
         IdentityFile ~/.ssh/private_key_for_other_hosts
         User username_for_other_hosts
 ```
+
 ## jq
 More: https://programminghistorian.org/en/lessons/json-and-jq. 
 
@@ -38,6 +39,12 @@ Prettify json:
 ```bash
 jq '.' /path/to/input/ugly.json > /path/to/output/pretty.json
 ```
+
+Find objects in array without key:
+```bash
+jq '.[] | select(has("some_key") | not)' some.json
+```
+
 Extract and concat specific fields from list of objects:
 ```bash
 # Input
@@ -112,6 +119,7 @@ jq '[ .[] | .inner as $i | { parent, "bars": [ .data[].stuff.bar[] | {$i, a, c} 
   }
 ]
 ```
+
 Convert to CSV:
 ```bash
 # Input:
