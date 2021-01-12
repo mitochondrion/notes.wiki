@@ -1,3 +1,18 @@
+## Restart Spotlight Indexer
+```bash
+sudo mdutil -E /
+```
+
+## Sleep display only
+```bash
+pmset displaysleepnow
+```
+
+## Restart CoreAudio daemon
+```bash
+ps aux | grep 'coreaudio[d]' | awk '{print $2}' | xargs sudo kill
+```
+
 ## Clear out old XCode simulator data
 ```bash
 xcrun simctl delete unavailable
@@ -33,16 +48,6 @@ brew cask uninstall jce-unlimited-strength-policy
 ## Remote Login (SSH) Address
 ```bash
 dns-sd -B _ssh._tcp
-```
-
-## Restart Spotlight Indexer
-```bash
-sudo mdutil -E /
-```
-
-## Sleep display only
-```bash
-pmset displaysleepnow
 ```
 
 ## QuarantineEvents DB
