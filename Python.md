@@ -216,6 +216,18 @@ date.strftime('%Y%m%d%H%M%S')
 # 20170714024000
 ```
 
+## Sigmoid compression
+```python
+import numpy
+
+def _s(x: float) -> float:
+    if x >= 1:
+        return 1.
+    if x <= 0:
+        return 0.
+    return 1 / (1 + numpy.exp(10 * (0.5 - x)))
+```
+
 ## Scrape using Selenium WebDriver with a proxy
 ```python
 import json
