@@ -72,6 +72,15 @@ timestamp = datetime.now().strftime('%Y%m%d%H%M%S')
 %history -g -f /tmp/ipyhist.$timestamp
 ```
 
+## Print exception with stack trace
+```python
+import traceback
+try:
+    raise
+except Exception as e:
+    print(traceback.print_tb(e.__traceback__))
+```
+
 ## Command line app skeleton
 ```python
 import argparse
