@@ -17,6 +17,11 @@ ps aux | grep 'coreaudio[d]' | awk '{print $2}' | xargs sudo kill
 ```bash
 xcrun simctl delete unavailable
 ```
+## "Overclock" mouse tracking speed
+```bash
+defaults read -g com.apple.mouse.scaling
+defaults write -g com.apple.mouse.scaling 5.0
+```
 
 ## Homebrew maintenance
 General maintenance:
