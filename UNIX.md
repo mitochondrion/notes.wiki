@@ -525,6 +525,11 @@ my_special_command arg1 arg2 || { echo "Some error message!"; exit 1; }
 ssh-keygen -l -E md5 -f ~/.ssh/[PUBLIC KEY FILE]
 ```
 
+## Base64 decode
+```bash
+echo 'SOME BASE 64' | base64 --decode
+```
+
 ## Wireguard
 Restart
 ```bash
