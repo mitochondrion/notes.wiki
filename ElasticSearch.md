@@ -19,6 +19,19 @@ Query two fields:
 ```json
 GET some_index_name/_search
 {
+"query": {
+    "bool": {
+      "should": [
+        { "match": { "field_1": "some query string" }},
+        { "match": { "field_2": "some other query string" }}
+      ]
+    }
+  }
+}
+
+
+GET some_index_name/_search
+{
   "query": {
     "bool": {
       "must": [
@@ -91,5 +104,42 @@ GET index_name/_search
     }
   },
   "size": 0
+}
+```
+Date range AND field match:
+```json
+GET index_name/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "range": {
+            "date": {
+              "gte": "2018-01-01",
+              "lte": "2019-01-01"
+            }
+          }
+        },
+        {
+          "match": {
+            "field_name": "some query"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+First 100 records:
+```json
+GET some_index/_search?size=100
+{
+  "query": {
+    "query_string": {
+      "query": "some query"
+
+    }
+  }
 }
 ```
