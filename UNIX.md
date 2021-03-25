@@ -235,6 +235,12 @@ gpg --import private.key
 type -a function_name
 ```
 
+## Rsync
+Send directory:
+```bash
+rsync -rhavHEP --stats /path/source_dir user@remote:/path/destination_dir
+```
+
 ## Cut by spaces
 ```bash
 tr -s ' ' | cut -d ' ' -f [column #s]
