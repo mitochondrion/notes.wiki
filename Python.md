@@ -122,8 +122,15 @@ if __name__ == '__main__':
 import unittest
 
 class Test(unittest.TestCase):
+    def setUp(self):
+        self.widget = Widget('The widget')
+
     def test_something(self):
+        self.widget.doSomething()
         self.assertEqual(2 + 2, 5)
+
+    def tearDown(self):
+        self.widget.dispose()
 
 if __name__ == '__main__':
     unittest.main()
