@@ -59,3 +59,10 @@ Delete:
 ```bash
 docker rm [CONTAINER NAME|ID]
 ```
+
+Run an image in the background:
+```bash
+docker run -[i|t] -d centos # run without foreground shell
+docker run -it -d centos # run with foreground shell
+docker run --entrypoint "/bin/sh" -it alpine/git # Alpine requires this for some reason...
+```
