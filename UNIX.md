@@ -308,6 +308,10 @@ service service_name start
 service service_name restart
 service service_name stop
 ```
+## Recursive file permissions
+```bash
+tree -pufid /some/path
+```
 
 ## Commify integer
 ```bash
