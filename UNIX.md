@@ -310,7 +310,7 @@ service service_name stop
 ```
 ## Recursive file permissions
 ```bash
-tree -pufid /some/path
+tree -pufi /some/path
 ```
 
 ## Commify integer
