@@ -239,6 +239,48 @@ gpg --export-secret-keys KEY_ID_GOES_HERE > private.key
 gpg --import private.key
 ```
 
+## Makefile example
+```Makefile
+THIS_FILE := $(lastword $(MAKEFILE_LIST))
+
+SOME_VAR="my special var"
+
+default: foo
+
+.PHONY: all-the-things
+all-the-things: foo bar baz missing-var
+
+.PHONY: foo
+foo: bar
+        @echo "DON'T PRINT MY COMMAND"
+        echo "PRINT MY COMMAND"
+        $(MAKE) -f $(THIS_FILE) baz
+
+.PHONY: bar
+bar:
+        echo "DOING BAR!"
+        ls /asdf || : # don't exit on failure
+
+.PHONY: baz
+baz:
+        echo "DOING BAZ!"
+
+.PHONY: missing-var
+missing-var:
+        echo "CHECKING FOR SOME_VAR..."
+ifeq ($(SOME_VAR), )
+        echo "SOME_VAR NOT FOUND! KTHXBYE."
+        exit -42
+endif
+        echo "SOME_VAR FOUND: ${SOME_VAR}"
+        echo "CHECKING FOR MISSING_VAR..."
+ifeq ($(MISSING_VAR), )
+        echo "MISSING_VAR NOT FOUND! KTHXBYE."
+        exit -42
+endif
+        echo "MISSING_VAR FOUND: ${MISSING_VAR}"
+```
+
 ## Find bash function definition
 ```bash
 type -a function_name
