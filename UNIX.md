@@ -200,8 +200,17 @@ aka _"Who usin' muh port(s)?"_
 lsof -nPi tcp[:PORT]
 ```
 
-## Network and port scan
+## Compare contents/permissions between two dirs
+```bash
+# If you don't care about file size differences
+sdiff <(printf '%s\n' "`tree -pu /path/to/dir/a`") <(printf '%s\n' "`tree -pu /path/to/dir/b`") -w 200 | less
+
+# If you care about file size differences
+sdiff <(printf '%s\n' "`tree -pus /path/to/dir/a`") <(printf '%s\n' "`tree -pus /path/to/dir/b`") -w 200 | less
 ```
+
+## Network and port scan
+```bash
 nmap -v -A --fuzzy [IP OR HOST] # IP can be a range e.g. 192.168.0.0-255
 ```
 
