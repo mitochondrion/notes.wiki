@@ -5,6 +5,7 @@ Add neon borders to all page elements.
 
 #### Bookmarklet:
 ```javascript
+javascript:(function()%7Bvar%20css%20%3D%20'body%20*%20%7B%20border%3A%201px%20dashed%20magenta%20!important%3B%20%7D'%2Cstyle%20%3D%20document.createElement('style')%3Bdocument.head.appendChild(style)%3Bstyle.type%20%3D%20'text%2Fcss'%3Bstyle.appendChild(document.createTextNode(css))%7D)()
 ```
 #### Source
 ```javascript
@@ -20,8 +21,7 @@ Increase content width on sites that often display code that is longer than the 
   
 #### Bookmarklet:
 ```javascript
-(function()%7Bvar%20host%20%3D%20location.hostname%3Bif%20(host.includes('github.com'))%20%7Bdocument.querySelectorAll('.repository-content')%5B0%5D.style.width%20%3D%20%221375px%22%3Bdocument.querySelectorAll('.discussion-timeline')%5B0%5D.style.width%20%3D%20%221150px%22%3Bvar%20containers%20%3D%20document.querySelectorAll('.container')%3Bcontainers.forEach(function(e)%20%7Be.style.marginLeft%20%3D%20%2220px%22%3B%7D)%3B%7Dif%20(host.includes('stackoverflow.com')%20%7C%7C%20host.includes('stackexchange.com'))%20%7Bdocument.querySelectorAll('%23content')%5B0%5D.style.width%20%3D%20%221450px%22%3Bvar%20posts%20%3D%20document.querySelectorAll('.post-text')%3Bposts.forEach(function(e)%20%7Be.style.width%20%3D%20%221150px%22%3B%7D)%3B%7D%7D)()
-// javascript:(function()%7Bvar host %3D location.hostname%3Bif (host.includes('github.com')) %7Bdocument.querySelectorAll('.repository-content')%5B0%5D.style.width %3D "1375px"%3Bdocument.querySelectorAll('.discussion-timeline')%5B0%5D.style.width %3D "1150px"%3Bvar containers %3D document.querySelectorAll('.container')%3Bcontainers.forEach(function(e) %7Be.style.marginLeft %3D "20px"%3B%7D)%3B%7Dif (host.includes('stackoverflow.com') %7C%7C host.includes('stackexchange.com')) %7Bdocument.querySelectorAll('%23content')%5B0%5D.style.width %3D "1450px"%3Bvar posts %3D document.querySelectorAll('.post-text')%3Bposts.forEach(function(e) %7Be.style.width %3D "1150px"%3B%7D)%3B%7D%7D)()
+javascript:(function()%7Bfunction%20callback()%7B(function(%24)%7Bvar%20jQuery%3D%24%3Bvar%20host%20%3D%20location.hostname%3Bif%20(host.includes('github.com'))%20%7Bdocument.querySelectorAll('.repository-content')%5B0%5D.style.width%20%3D%20%221375px%22%3Bdocument.querySelectorAll('.discussion-timeline')%5B0%5D.style.width%20%3D%20%221150px%22%3Bvar%20containers%20%3D%20document.querySelectorAll('.container')%3Bcontainers.forEach(function(e)%20%7Be.style.marginLeft%20%3D%20%2220px%22%3B%7D)%3B%7Dif%20(host.includes('stackoverflow.com')%20%7C%7C%20host.includes('stackexchange.com'))%20%7Bdocument.querySelectorAll('%23content')%5B0%5D.style.width%20%3D%20%221450px%22%3Bvar%20posts%20%3D%20document.querySelectorAll('.post-text')%3Bposts.forEach(function(e)%20%7Be.style.width%20%3D%20%221150px%22%3B%7D)%3B%7D%2F*%20JQuery%20no%20longer%20loads%20on%20githubvar%20host%20%3D%20location.hostname%3Bif%20(host.includes('github.com'))%20%7B%24('.repository-content').width(1100)%3B%7Dif%20(host.includes('stackoverflow.com')%20%7C%7C%20host.includes('stackexchange.com'))%20%7B%24('%23content').width(1450)%3B%24('.post-text').each(function(e)%20%7B%24(this).width(1150)%7D)%3B%7D*%2F%7D)(jQuery.noConflict(true))%7Dvar%20s%3Ddocument.createElement(%22script%22)%3Bs.src%3D%22https%3A%2F%2Fajax.googleapis.com%2Fajax%2Flibs%2Fjquery%2F1.11.1%2Fjquery.min.js%22%3Bif(s.addEventListener)%7Bs.addEventListener(%22load%22%2Ccallback%2Cfalse)%7Delse%20if(s.readyState)%7Bs.onreadystatechange%3Dcallback%7Ddocument.body.appendChild(s)%3B%7D)()
 ```
 #### Source:
 ```javascript
