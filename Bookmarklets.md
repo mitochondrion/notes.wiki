@@ -1,5 +1,20 @@
 Generate bookmarklets from javascript using http://mrcoles.com/bookmarklet/.
 
+# Highlight page layout
+Add neon borders to all page elements.
+
+#### Bookmarklet:
+```javascript
+```
+#### Source
+```javascript
+var css = 'body * { border: 1px dashed magenta !important; }',
+style = document.createElement('style');
+document.head.appendChild(style);
+style.type = 'text/css';
+style.appendChild(document.createTextNode(css));
+```
+
 # Content expander
 Increase content width on sites that often display code that is longer than the content width.  
   
