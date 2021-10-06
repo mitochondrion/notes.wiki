@@ -3,6 +3,25 @@
 await new Promise(resolve => setTimeout(resolve, 500)); // sleep for 500 ms
 ```
 
+## Stale closure value example
+```javascript
+let x = 7;
+const foo = (val) => {
+  return () => { console.log(val); };
+}
+new_func = foo(x);
+new_func(); // => 7
+x = 42;
+new_func(); // STILL => 7!!!!
+```
+
+## Simulate BeforeUnloadEvent (user closing tab/window)
+```javascript
+let event = document.createEvent('BeforeUnloadEvent');
+event.initEvent('beforeunload', true, true);
+let userPromptedBeforeLeavingPage = !dispatchEvent(event);
+```
+
 ## Console recipes
 Get specific column from table:
 ```javascript
