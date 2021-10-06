@@ -16,7 +16,7 @@ new_func(); // STILL => 7!!!!
 ```
 
 ## Simulate BeforeUnloadEvent (user closing tab/window)
-Do this instead of `driver.browser.close` so the window doesn't actually close.
+Do this instead of `selenium_driver.browser.close` so the window doesn't actually close.
 ```javascript
 let event = document.createEvent('BeforeUnloadEvent');
 event.initEvent('beforeunload', true, true);
