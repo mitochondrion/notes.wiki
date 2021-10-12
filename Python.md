@@ -174,6 +174,19 @@ from datetime import datetime
 dt = datetime.strptime('28/Jul/1995:13:32:22.1234567 -0400', '%d/%b/%Y:%H:%M:%S.%f %z')
 ```
 
+## Function name logging wrapper
+```python
+def logName(function):
+  def func_wrapper(*args, **kwargs):
+    print(f'🤡 =====> Inside {function.__name__}')
+    return function(*args, **kwargs)
+  return func_wrapper
+
+@logName
+def foo():
+  # ...
+```
+
 ## Invoke python3 pip module
 ```bash
 pip3 install [module]
