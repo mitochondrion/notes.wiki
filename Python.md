@@ -332,6 +332,17 @@ def filterDict(dictionary, keys):
     return dict(keyValuePairs)
 ```
 
+## Grant browser permissions in Selenium for headless Chromedriver
+```python
+driver.execute_cdp_cmd(
+  "Browser.grantPermissions",
+  {
+    "origin": page.server_url,
+    "permissions": ["clipboardReadWrite", "clipboardSanitizedWrite"]
+  },
+)
+```
+
 ## Scrape Spotify API
 ### Artists
 ```python
