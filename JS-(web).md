@@ -23,6 +23,36 @@ event.initEvent('beforeunload', true, true);
 let userPromptedBeforeLeavingPage = !dispatchEvent(event);
 ```
 
+## Mocking third-party module in Jest
+```javascript
+import { v4 } from 'uuid';
+
+jest.mock('uuid', () => ({
+  v4: jest.fn()
+}));
+
+beforeEach(() => {
+  v4.mockReset();
+});
+
+describe("Mocking uuid", () => {
+  it("mock uuid twice (jk three times)", () => {
+    v4
+    .mockReturnValueOnce("FIRST TIME")
+    .mockReturnValueOnce("SECOND TIME")
+    .mockReturnValueOnce("THIRD TIME")
+
+    const result = [v4(), v4()];
+    expect(result).toEqual(["FIRST TIME", "SECOND TIME"]);
+  });
+
+  it("DO IT AGAIN", () => {
+    v4.mockReturnValueOnce("BLURST TIME")
+    expect(v4()).toEqual("BLURST TIME");
+  })
+});
+```
+
 ## Console recipes
 Get specific column from table:
 ```javascript
