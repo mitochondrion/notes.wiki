@@ -13,6 +13,12 @@ pmset displaysleepnow
 ps aux | grep 'coreaudio[d]' | awk '{print $2}' | xargs sudo kill
 ```
 
+## Nuke touch bar
+```bash
+pkill "Touch Bar agent"
+killall "ControlStrip"
+```
+
 ## Clear out old XCode simulator data
 ```bash
 xcrun simctl delete unavailable
