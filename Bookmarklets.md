@@ -1,4 +1,4 @@
-Generate bookmarklets from javascript using http://mrcoles.com/bookmarklet/.
+Generate bookmarklets from javascript using https://bookmarklets.org/maker/ or http://mrcoles.com/bookmarklet/.
 
 # Highlight page layout
 Add neon borders to all page elements.
