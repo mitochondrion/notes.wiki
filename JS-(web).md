@@ -23,7 +23,41 @@ event.initEvent('beforeunload', true, true);
 let userPromptedBeforeLeavingPage = !dispatchEvent(event);
 ```
 
-## Mocking third-party module in Jest
+## Dump entire body html
+```javascript
+new XMLSerializer().serializeToString(document);
+```
+
+# Jest
+## Mocking async export default function
+```javascript
+import * as ModuleName from "path/moduleName";
+
+let resolver;
+const moduleNameSpy = jest.spyOn(
+  ModuleName,
+  "default"
+).mockReturnValue(
+  new Promise(
+    (resolve, reject) => {
+      resolver = resolve;
+    }
+  )
+);
+
+expect(moduleNameSpy).toHaveBeenCalledWith(
+  arg1,
+  expect.any()
+);
+
+await act(
+  async () => {
+    resolver(someReturnValue);
+  }
+);
+```
+
+## Mocking third-party module
 ```javascript
 import { v4 } from 'uuid';
 
@@ -53,13 +87,13 @@ describe("Mocking uuid", () => {
 });
 ```
 
-## Console recipes
-Get specific column from table:
+# Console recipes
+## Get specific column from table:
 ```javascript
 $(`table.SOME_CLASS tr td:nth-child(${INDEX_OF_COLUMN})`).each(function(idx, e) {console.log(e.innerText)})
 ```
 
-Delete entire page of reddit comments:
+## Delete entire page of reddit comments:
 ```javascript
 // Uses a basic for loop instead of $.each() in order to delay clicks by awaiting promises 
 for (index = 0; index < 25; index++) {
@@ -77,12 +111,13 @@ for (index = 0; index < 25; index++) {
 }
 location.reload();
 ```
-Calculate PnL on TDAmeritrade transaction search page:
+
+## Calculate PnL on TDAmeritrade transaction search page:
 ```js
 alert("PnL: " + $("iframe#main").contents().find(".posChange, .negChange").map( function() { return this.innerText.replace(',', ''); } ).toArray().reduce(function(tot, num) { return parseFloat(tot) + parseFloat(num); }))
 ```
 
-Download entire NHIS dataset:
+## Download entire NHIS dataset:
 ```javascript
 // Uses a basic for loop instead of $.each() in order to delay clicks by awaiting timeouts 
 
