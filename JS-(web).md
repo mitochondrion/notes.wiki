@@ -1,3 +1,5 @@
+See also: [[ReactJS]]
+
 ### Inline blocking sleep()
 ```javascript
 await new Promise(resolve => setTimeout(resolve, 500)); // sleep for 500 ms
