@@ -1,9 +1,9 @@
-## Inline blocking sleep()
+### Inline blocking sleep()
 ```javascript
 await new Promise(resolve => setTimeout(resolve, 500)); // sleep for 500 ms
 ```
 
-## Stale closure value example
+### Stale closure value example
 ```javascript
 let x = 7;
 const foo = (val) => {
@@ -15,7 +15,7 @@ x = 42;
 new_func(); // STILL => 7!!!!
 ```
 
-## Simulate BeforeUnloadEvent (user closing tab/window)
+### Simulate BeforeUnloadEvent (user closing tab/window)
 Do this instead of `selenium_driver.browser.close` so the window doesn't actually close.
 ```javascript
 let event = document.createEvent('BeforeUnloadEvent');
@@ -23,13 +23,13 @@ event.initEvent('beforeunload', true, true);
 let userPromptedBeforeLeavingPage = !dispatchEvent(event);
 ```
 
-## Dump entire body html
+### Dump entire body html
 ```javascript
 new XMLSerializer().serializeToString(document);
 ```
 
 # Jest
-## Mocking async export default function
+### Mocking async export default function
 ```javascript
 import * as ModuleName from "path/moduleName";
 
@@ -57,7 +57,7 @@ await act(
 );
 ```
 
-## Mocking third-party module
+### Mocking third-party module
 ```javascript
 import { v4 } from 'uuid';
 
@@ -88,12 +88,12 @@ describe("Mocking uuid", () => {
 ```
 
 # Console recipes
-## Get specific column from table:
+### Get specific column from table:
 ```javascript
 $(`table.SOME_CLASS tr td:nth-child(${INDEX_OF_COLUMN})`).each(function(idx, e) {console.log(e.innerText)})
 ```
 
-## Delete entire page of reddit comments:
+### Delete entire page of reddit comments:
 ```javascript
 // Uses a basic for loop instead of $.each() in order to delay clicks by awaiting promises 
 for (index = 0; index < 25; index++) {
@@ -112,12 +112,12 @@ for (index = 0; index < 25; index++) {
 location.reload();
 ```
 
-## Calculate PnL on TDAmeritrade transaction search page:
+### Calculate PnL on TDAmeritrade transaction search page:
 ```js
 alert("PnL: " + $("iframe#main").contents().find(".posChange, .negChange").map( function() { return this.innerText.replace(',', ''); } ).toArray().reduce(function(tot, num) { return parseFloat(tot) + parseFloat(num); }))
 ```
 
-## Download entire NHIS dataset:
+### Download entire NHIS dataset:
 ```javascript
 // Uses a basic for loop instead of $.each() in order to delay clicks by awaiting timeouts 
 
@@ -169,7 +169,7 @@ if (noUpdateWaitCount >= 8) {
 }
 ```
 
-## Cookie Clicker lolhax
+### Cookie Clicker lolhax
 ```javascript
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
