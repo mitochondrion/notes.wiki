@@ -1,4 +1,5 @@
 ### useEffect debugger
+Borrowed from: https://stackoverflow.com/a/59843241
 ```javascript
 import { useEffect, useRef } from "react";
 
