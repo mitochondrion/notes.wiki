@@ -1,3 +1,21 @@
+### Private module methods
+```ruby
+module M
+  def self.pub
+    puts "pub!"
+	self.priv
+  end
+  
+  def self.priv
+    puts "priv!"
+  end
+  
+  class << self
+    private :priv
+  end
+end
+```
+
 # Rails
 ## ActiveRecord Queries
 ```ruby
