@@ -2,7 +2,7 @@
 ⏣SUPERIOR ULTRABEST™⏣ Vim config. Provides fancy-pants aliases, sane default settings, and other useful miscellanea:  
 https://github.com/mitochondrion/dotfiles/blob/master/.vimrc
   
-Install:
+# Install:
 ```bash
 # Install vim config
 wget https://raw.githubusercontent.com/mitochondrion/dotfiles/master/.vimrc -O ~/.vimrc
@@ -28,13 +28,13 @@ mkdir ~/.vim/colors
 git clone https://github.com/chriskempson/tomorrow-theme.git ~/.vim/colors/tomorrow-theme
 cp ~/.vim/colors/tomorrow-theme/vim/colors/*.vim ~/.vim/colors/
 ```
-
-## Vim startup diagnostics
+# Vim Commands
+### Vim startup diagnostics
 ```bash
 vim [file] --startuptime ~/vim.log
 ```
 
-## Shell commands
+### Shell commands
 Run from vim command-line mode
 ```bash
 :![COMMAND] # e.g.: :!mv ./thing1 ./thing2
@@ -46,7 +46,7 @@ Ctrl-z # Stop (pause) currently exec'd process (vim)
 fg # Resume (un-pause) vim
 ```
 
-## Chaining commands
+### Chaining commands
 ```bash
 :[COMMAND1] | [COMMAND2] | ...
 ```
@@ -65,7 +65,11 @@ Full path (in case not editing from same dir)
 :w | !python %:p
 ```
 
-## Goto specific byte of file
-```bash
-[BYTE INDEX]go # e.g.: 1234go
-```
+# Editor Commands:
+### Replace word repeatedly without having to re-copy
+- Move cursor over word to copy: `y`, `i`, `w`
+- Move cursor over word to replace: `c`, `i`, `w`, `Ctrl`+`r`, `0`
+- Move cursor over next word to replace: `.` (_repeat this step for subsequent words_)
+
+### Goto specific byte of file
+`[BYTE INDEX]`, `g`, `o` (e.g.: `1234go`)
