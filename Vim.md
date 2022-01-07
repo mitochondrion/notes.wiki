@@ -67,9 +67,25 @@ Full path (in case not editing from same dir)
 
 # Editor Commands:
 ### Replace word repeatedly without having to re-copy
-- Move cursor over word to copy: `y`, `i`, `w`
-- Move cursor over word to replace: `c`, `i`, `w`, `Ctrl`+`r`, `0`
-- Move cursor over next word to replace: `.` (_repeat this step for subsequent words_)
+- Position cursor over word to copy: `y`, `i`, `w`
+- Position cursor over word to replace: `c`, `i`, `w`, `Ctrl`+`r`, `0`
+- Position cursor over next word to replace: `.` (_repeat this step for subsequent words_)
 
 ### Goto specific byte of file
 `[BYTE INDEX]`, `g`, `o` (e.g.: `1234go`)
+
+### Block actions
+Define block
+- Position cursor at beginning of block: `Ctrl`+`v`
+- Move cursor to end of block
+
+Insert
+- From buffer: `Shift`+`i`, `Ctrl`+`r`, `0`, `Esc`
+- New text: `Shift`+`i`, `[NEW TEXT]`, `Esc`
+
+Delete
+- `d`
+
+Replace block
+- With new text: `c`, `[NEW TEXT]`, `Esc`
+- From buffer: `p`
