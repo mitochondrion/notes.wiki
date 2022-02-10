@@ -89,6 +89,93 @@ describe("Mocking uuid", () => {
 });
 ```
 
+### WebCodecs encode stream
+Working example based on https://github.com/w3c/webcodecs/blob/main/explainer.md
+```html
+<html>
+  <head>
+    <style>
+video {
+  border: magenta 2px solid;
+}
+    </style>
+  </head>
+  <body>
+    <video autoplay id="v">asdf</video>
+    <button onclick="clickButtan()">BUTTAN!</button>
+
+    <script>
+let mediaStream;
+
+async function main() {
+  mediaStream = await navigator.mediaDevices.getUserMedia({audio: true, video: true});
+  const video = document.querySelector("#v");
+  video.srcObject = mediaStream;
+}
+
+function readAndEncode(reader, encoder) {
+  reader.read().then((result) => {
+    // App handling for stream closure.
+    if (result.done) {
+      return;
+    }
+
+    // Encode!
+    console.log(`ABOUT TO ENCODE. ENCODER STATE IS ${encoder.state}`);
+    encoder.encode(result.value);
+
+    // Keep reading until the stream closes.
+    readAndEncode(reader, encoder);
+  });
+}
+
+async function clickButtan() {
+  console.log("BUTTAN BUTTEN BUTTUN");
+
+  const audioTrack = mediaStream.getAudioTracks()[0];
+  const videoTrack = mediaStream.getVideoTracks()[0];
+
+  const audio = (new MediaStreamTrackProcessor(audioTrack)).readable;
+  const video = (new MediaStreamTrackProcessor(videoTrack)).readable;
+
+  const audioEncoder = new AudioEncoder({
+    output: (encodedChunk) => {
+      console.log(`CHUNK: `, encodedChunk);
+    },
+    error: (error) => {
+      console.log(`ERROR!!!!!!!!!!: `, error);
+    },
+  });
+
+  const audioTrackSettings = audioTrack.getSettings();
+  const sampleRate = audioTrackSettings.sampleRate;
+  const sampleSize = audioTrackSettings.sampleSize;
+  const channelCount = audioTrackSettings.channelCount;
+
+  try {
+    await audioEncoder.configure({
+      codec: 'opus',
+      numberOfChannels: channelCount,
+      sampleRate: sampleRate,
+      bitrate: sampleRate * sampleSize
+    });
+
+    // Finally, feed the encoders data from the track readers
+    readAndEncode(audio.getReader(), audioEncoder);
+    // readAndEncode(video.getReader(), videoEncoder);
+  } catch (exception) {
+    // Configuration not supported. More elaborate fallback recommended
+    console.log(`CONFIG ERROR!!!!!!!!!!: `, exception);
+    return;
+  }
+}
+
+document.body.onload = main;
+    </script>
+  </body>
+</html>
+```
+
 # Console recipes
 ### Get specific column from table:
 ```javascript
