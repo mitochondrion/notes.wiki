@@ -89,6 +89,19 @@ describe("Mocking uuid", () => {
 });
 ```
 
+### Convert hex to blob
+```javascript
+tinyWavHex = "52494646c400000057415645666d74201000000001000100401f0000803e00000200100064617461a000000000004f2d14404f2d0000b1d2ecbfb1d200004f2d14404f2d0000b1d2ecbfb1d200004f2d14404f2d0000b1d2ecbfb1d200004f2d14404f2d0000b1d2edbfb1d200004f2d14404f2d0000b1d2edbfb1d200004f2d14404f2d0000b1d2ecbfb1d200004f2d14404f2d0000b1d2edbfb1d200004f2d14404f2d0000b1d2edbfb1d200004f2d14404f2d0000b1d2ecbfb1d200004f2d14404f2d0000b1d2edbfb1d2";
+
+var byteArray = new Uint8Array(tinyWavHex.length/2);
+
+for (var idx = 0; idx < byteArray.length; idx++){
+    byteArray[idx] = parseInt(tinyWavHex.substr(idx * 2, 2), 16);
+}
+
+var blob = new Blob([byteArray], {type: "audio/wav"});
+```
+
 ### WebCodecs encode stream
 Working example based on https://github.com/w3c/webcodecs/blob/main/explainer.md
 ```html
