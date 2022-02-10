@@ -154,7 +154,7 @@ async function clickButtan() {
 
   try {
     await audioEncoder.configure({
-      codec: 'opus',
+      codec: 'mp3', // https://www.w3.org/TR/webcodecs-codec-registry/
       numberOfChannels: channelCount,
       sampleRate: sampleRate,
       bitrate: sampleRate * sampleSize
