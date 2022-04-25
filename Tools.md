@@ -1,4 +1,27 @@
-### SCIENCE!
+# Chromedriver options
+### Some Useful Arguments
+- `allow-insecure-localhost`
+- `ignore-certificate-errors`
+- `window-size=1280,720`
+- `start-maximized`
+- `headless`
+- `auto-open-devtools-for-tabs`
+### Some Useful Preferences
+- `download`
+  - `{ "prompt_for_download": false, "default_directory": "/tmp/wherever/" }`
+- `browser`
+  - `{ "set_download_behavior": { "behavior": "allow" } }`
+- `devtools`
+```
+{
+  "preferences": {
+    "currentDockState": "bottom",
+    "network_log.preserve-log": true,
+    "preserveConsoleLog": '"true"'
+}
+```
+
+# Programming Languages for Science
 | | Python | R | Julia | C/C++ | FORTRAN | SAS/SPSS/Stata/Matlab |
 |-|-|-|-|-|-|-|
 | Easy to learn, hard to screw up |✅|⚠️|✅|❌|❌|✅|
@@ -9,6 +32,7 @@
 | Portable |✅|✅|✅|❌|⚠️|✅|
 | FOSS |✅|✅|✅|✅|✅|❌|
 
+# Tools list
 ### Online Tools
 - https://www.howsmyssl.com/a/check
 - https://www.sslshopper.com/ssl-checker.html
