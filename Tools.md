@@ -39,9 +39,6 @@
 - https://jsonlint.com/
 - https://www.webpagefx.com/web-design/hex-to-rgb/
 - https://crontab.guru/
-- https://www.planttext.com/
-- https://www.draw.io/
-- https://docs.google.com/draw
 
 ### JVM Diagnostics
 * jvisualvm
@@ -51,11 +48,22 @@
 * jstack
 * `jconsole <process-id>`
 
+### Docs
+* OAS, https://swagger.io
+* Github wiki/pages
+* https://www.planttext.com/
+* https://www.draw.io/
+* https://docs.google.com/draw
+
 ### Monitoring
 * DataDog
 * New Relic 
 * graphite/grafana/collectD/statsD
   * Docker compose: https://github.com/tvillaluz/synthesize
+
+### Error Reporting
+* Airbrake
+* Sentry
 
 ### Analytics
 * Metabase
@@ -75,10 +83,6 @@
 
 ### Source Indexer
 * OpenGrok
-
-### Asset Pipeline
-* Grunt/Bower
-  * https://yellowpencil.com/blog/getting-started-with-grunt-bower-and-node-js/
 
 ### Style Guides
 * Bootstrap Style Guide Boilerplate
