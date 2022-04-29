@@ -6,7 +6,7 @@ Possible solutions:
 1. Create (or add to) a `declarations.d.ts` file with the line `declare module "my-untyped-module"` and make sure the file is in one of the directories in `tsconfig.json`'s `"include": [...]`.
 
 # Generate return types
-Useful for avoiding manually writing out types for complicated JSON/objects.
+Useful for avoiding manually writing out types for complicated JSON/objects. See also: https://stackoverflow.com/a/42549370
 ```typescript
 type TYPE_HELPER = ReturnType<typeof someFunction>;
 ```
