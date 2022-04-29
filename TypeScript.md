@@ -5,7 +5,8 @@ Possible solutions:
 1. Try running `npm i @types/my-untyped-module` to see if someone has added type declarations to [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped)
 1. Create (or add to) a `declarations.d.ts` file with the line `declare module "my-untyped-module"` and make sure the file is in one of the directories in `tsconfig.json`'s `"include": [...]`.
 
-# Generate types for complicated JSON/objects returned from function
+# Generate return types
+Useful for avoiding manually writing out types for complicated JSON/objects.
 ```typescript
 type TYPE_HELPER = ReturnType<typeof someFunction>;
 ```
