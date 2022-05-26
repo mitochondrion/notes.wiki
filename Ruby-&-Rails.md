@@ -29,7 +29,18 @@ latest_things = Thing.where(some_column: "some value").sort_by(&:created_at)
 ```
 
 # Rspec
-**Capybara** (_browser-based test scenarios in ruby_) -> **Selenium ruby API** (_ruby API that maps to Selenese, the Selenium browser-automation scripting language_) -> **Driver** (_e.g. Chromedriver; browser-specific bindings for executing Selenese scripts against a particular browser_)
+```
+Capybara (browser based test scenarios; ruby)
+                  │
+                  ▼
+Selenium ruby API (ruby API that maps to Selenese,
+the Selenium browser-automation scripting language)
+                  │
+                  ▼
+Driver (e.g. Chromedriver; browser-specific bindings
+for executing Selenese scripts against a particular browser)
+```
+
 
 # Gems
 ## Wavefile
