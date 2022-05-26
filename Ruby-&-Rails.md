@@ -1,3 +1,8 @@
+### Upgrade rbenv ruby version
+```bash
+brew update && brew upgrade ruby-build && rbenv install 3.1.2 && rbenv global 3.1.2
+```
+
 ### Private module methods
 ```ruby
 module M
