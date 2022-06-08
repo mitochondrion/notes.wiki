@@ -28,10 +28,21 @@ mkdir ~/.vim/colors
 git clone https://github.com/chriskempson/tomorrow-theme.git ~/.vim/colors/tomorrow-theme
 cp ~/.vim/colors/tomorrow-theme/vim/colors/*.vim ~/.vim/colors/
 ```
+
 # Vim Commands
 ### Vim startup diagnostics
 ```bash
 vim [file] --startuptime ~/vim.log
+```
+
+### Vim debug logging
+```bash
+vim -V20vimlog [file]
+
+# In another terminal
+less -NM vimlog # Press F to start tailing
+# OR
+tail -f vimlog
 ```
 
 ### Shell commands
