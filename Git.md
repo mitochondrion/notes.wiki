@@ -88,3 +88,8 @@ Tag of current commit:
 ```bash
 git tag -l --points-at HEAD
 ```
+
+## Show all commits for a file
+```bash
+git log --follow BRANCH -- FILE
+```
