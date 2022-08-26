@@ -46,8 +46,12 @@ for executing Selenese scripts against a particular browser)
 ## HTTParty
 Turn on debug logging:
 ```ruby
-response = HTTParty.post("https://tw.yahoo.com", headers: headers, body: body.to_json, debug_output: $stdout)
-
+response = HTTParty.post(
+  "https://tw.yahoo.com",
+  headers: headers,
+  body: body.to_json,
+  debug_output: $stdout
+)
 ```
 
 ## Wavefile
