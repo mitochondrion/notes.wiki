@@ -43,6 +43,13 @@ for executing Selenese scripts against a particular browser)
 
 
 # Gems
+## HTTParty
+Turn on debug logging:
+```ruby
+response = HTTParty.post("https://tw.yahoo.com", headers: headers, body: body.to_json, debug_output: $stdout)
+
+```
+
 ## Wavefile
 https://wavefilegem.com/
 ### Generate descending saw tone
