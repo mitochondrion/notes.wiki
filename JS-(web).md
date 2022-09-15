@@ -25,6 +25,12 @@ event.initEvent('beforeunload', true, true);
 let userPromptedBeforeLeavingPage = !dispatchEvent(event);
 ```
 
+### Don't do precise math with number
+```
+0.29 - 0.02 === 0.27
+> false
+```
+
 ### Dump entire body html
 ```javascript
 new XMLSerializer().serializeToString(document);
