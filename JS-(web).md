@@ -25,7 +25,7 @@ event.initEvent('beforeunload', true, true);
 let userPromptedBeforeLeavingPage = !dispatchEvent(event);
 ```
 
-### Don't do precise math with number
+### Don't do precise floating point math with 'number'
 ```
 0.29 - 0.02 === 0.27
 > false
