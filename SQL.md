@@ -55,3 +55,20 @@ SELECT * FROM
 ) AS TEMP_TABLE
 WHERE TEMP_TABLE.author_id is NULL
 ```
+
+### HackerNews BigQuery hiring posts
+https://news.ycombinator.com/item?id=31675750
+```sql
+    WITH whoishiring_threads AS (
+      SELECT id FROM `bigquery-public-data.hacker_news.full`
+      WHERE `by` = "whoishiring" 
+      AND REGEXP_CONTAINS(title, "Ask HN: Who is hiring?")
+    )
+
+    SELECT FORMAT_TIMESTAMP("%Y-%m", `timestamp`) as year_month,
+    COUNT(*) as num_toplevel_posts
+    FROM `bigquery-public-data.hacker_news.full`
+    WHERE parent IN (SELECT id FROM whoishiring_threads)
+    GROUP BY 1
+    ORDER BY 1
+```
