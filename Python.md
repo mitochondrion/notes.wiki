@@ -60,6 +60,11 @@ my_map: Dict[str, Type[Base]] = {
 }
 ```
 
+## Serve local directory
+```python
+python -m http.server [PORT]
+```
+
 ## Stop urllib3 from spewing
 ```python
 requests.packages.urllib3.disable_warnings()
