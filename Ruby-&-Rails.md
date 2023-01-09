@@ -28,6 +28,12 @@ end
 latest_things = Thing.where(some_column: "some value").sort_by(&:created_at)
 ```
 
+## Check and run migrations
+```ruby
+rails db:migrate:status
+bundle exec rails db:migrate
+```
+
 # Rspec
 ```
 Capybara (browser based test scenarios; ruby)
