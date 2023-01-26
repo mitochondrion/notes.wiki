@@ -37,6 +37,15 @@ const useEffectDebugger = (effectHook, dependencies, dependencyNames = []) => {
 };
 
 ```
+# Optional valueless attributes
+```jsx
+<MySpecialComponent
+  attribute1="lol"
+  attribute2={whatever}
+  {...(someState ? { optionalAttribute1: true, optionalAttribute2: true } : {})}
+  onClick={doStuff}
+/>
+```
 
 # Jest
 ### Mock React Router useHistory
