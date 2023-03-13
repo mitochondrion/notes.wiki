@@ -11,6 +11,8 @@ brew install postgresql
 brew services start postgresql
 # Logs
 less /usr/local/var/log/postgres.log
+# Postmaster.pid
+cat /usr/local/var/postgres/postmaster.pid
 ```
 
 ## Special commands
