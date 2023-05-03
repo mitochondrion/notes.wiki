@@ -9,6 +9,11 @@ Allow git hooks to be checked in with the repo
 git config core.hooksPath .githooks
 ```
 
+## Debug git command
+```bash
+GIT_TRACE=2 [GIT_COMMAND]
+```
+
 ## Grep across all branches/commits 
 ```bash
 git log -G[REGEX] --branches --all
