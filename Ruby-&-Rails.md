@@ -22,6 +22,13 @@ end
 ```
 
 # Rails
+## Run code after rails starts
+```ruby
+config.after_initialize do
+  puts "SOME_VAR: #{ENV.fetch('SOME_VAR')}"
+end
+```
+
 ## ActiveRecord Queries
 ```ruby
 # Get all Things sorted by creation time
