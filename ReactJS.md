@@ -35,10 +35,23 @@ const useEffectDebugger = (effectHook, dependencies, dependencyNames = []) => {
 
   useEffect(effectHook, dependencies);
 };
-
 ```
+# Default props
+```javascript
+const MyComponent: React.FC<{
+  foo?: string;
+  bar?: string;
+}> = ({ foo = "whatever", bar = "lol" }) => {
+  return (
+    <div>
+      {foo} {bar}
+    </div>
+  );
+}
+```
+
 # Optional valueless attributes
-```jsx
+```javascript
 <MySpecialComponent
   attribute1="lol"
   attribute2={whatever}
