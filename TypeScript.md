@@ -27,5 +27,5 @@ const giveMeFoo = (): Foo => {
 }
 
 // Requires two args wtf?
-bar().foo(7, 8);
+giveMeFoo().twoArgs(7, 8);
 ```
