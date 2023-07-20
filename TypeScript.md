@@ -21,7 +21,7 @@ const giveMeFoo = (): Foo => {
   return {
     // Only one arg lol
     twoArgs: (x: number) => {
-      console.log(`There is no "y" (R.I.P Kurt).`);
+      console.log(`There is no "y" (R.I.P Kurt)`);
     }
   };
 }
