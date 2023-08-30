@@ -19,6 +19,11 @@ GIT_TRACE=2 [GIT_COMMAND]
 git log -G[REGEX] --branches --all
 ```
 
+## Find commits that add/remove specific text in a file
+```bash
+git log -c -S'missingtext' /path/to/file
+```
+
 ## Bisect
 ```bash
 git bisect start
