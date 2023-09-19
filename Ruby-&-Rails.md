@@ -53,6 +53,41 @@ the Selenium browser-automation scripting language)
 Driver (e.g. Chromedriver; browser-specific bindings
 for executing Selenese scripts against a particular browser)
 ```
+## Test ActiveJob retry_on
+```ruby
+class MyJob < ApplicationJob
+  @@foo = 0
+  def perform()
+    @@foo += 1
+    puts("TRYING... #{@@foo}")
+    raise "LOLFAIL #{@@foo}"
+  end
+
+  retry_on StandardError, attempts: 5, wait: 1 do |job, error|
+    FooService.foo
+    puts("FAIL... #{@@foo}: #{error}")
+  end
+end
+
+class FooService
+  def self.foo
+  end
+end
+
+RSpec.describe MyJob, type: :model do
+  include ActiveJob::TestHelper
+
+  describe "#perform" do
+    it "performs job 5 times and finally calls foo" do
+      expect(FooService).to receive(:foo)
+
+      assert_performed_jobs 5 do
+        MyJob.perform_later rescue nil
+      end
+    end
+  end
+end
+```
 
 
 # Gems
