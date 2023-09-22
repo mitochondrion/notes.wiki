@@ -33,6 +33,9 @@ end
 ```ruby
 # Get all Things sorted by creation time
 latest_things = Thing.where(some_column: "some value").sort_by(&:created_at)
+
+# Get set of possible values of field not equal to "whatever"
+Thing.where.not(muh_field: 'whatever').pluck(:muh_field).to_set
 ```
 
 ## Check and run migrations
