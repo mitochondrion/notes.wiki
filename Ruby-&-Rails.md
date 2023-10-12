@@ -91,7 +91,36 @@ RSpec.describe MyJob, type: :model do
   end
 end
 ```
+## Mock controller module method
+```ruby
+module FooModule
+  extend ActiveSupport::Concern
+  
+  private
+  
+  def foo
+    "FOO!"
+  end
+end
 
+class FooController < ActionController::API
+  include FooModule
+
+  def index
+    render json: { key: foo }, status: 666
+  end
+end
+
+feature 'Foo', type: :request do
+  scenario "foo" do
+    allow_any_instance_of(FooController).to receive(:foo).and_return("BAR!")
+  
+    get "/foo"
+    expect(response).to have_http_status(666)
+    expect(response.body).to eq('{"key":"BAR!"}')
+  end
+end
+```
 
 # Gems
 ## HTTParty
