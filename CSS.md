@@ -60,3 +60,16 @@ footer {
     <footer id="footer" >This is a footer</footer>
 </div>
 ```
+### Floating corner debug panel
+```css
+.debug-panel {
+    border: "1px dashed magenta",
+    padding: "6px",
+    background: "lightcyan",
+    position: "fixed",
+    width: "600px",
+    overflow: "auto",
+    bottom: 0,
+    right: 0,
+}
+```
