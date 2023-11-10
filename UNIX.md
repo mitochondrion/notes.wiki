@@ -479,6 +479,11 @@ file '/path/to/file2.mp4'
 ffmpeg -f concat -safe 0 -i whatever.txt -c copy output.mp4
 ```
 
+Merge two audio files into panned channels:
+```bash
+ffmpeg -i left_source.mp3 -i ~/Downloads/right.mp3 -filter_complex "[0:a]pan=1c|c0=c0[left];[1:a]pan=1c|c0=c0[right];[left][right]amerge=inputs=2[aout]" -map "[aout]" -ac 2 panned.wav
+```
+
 ## View SSL cert for a remote server
 Raw:
 ```bash
