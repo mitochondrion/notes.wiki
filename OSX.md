@@ -37,6 +37,10 @@ brew cleanup -s
 brew doctor
 brew upgrade [package]
 ```
+List all symlinks for package:
+```
+brew unlink PACKAGE --dry-run | xargs ls -l
+```
 
 If you get the following:
 ```
