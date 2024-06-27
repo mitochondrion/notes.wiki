@@ -56,6 +56,11 @@ the Selenium browser-automation scripting language)
 Driver (e.g. Chromedriver; browser-specific bindings
 for executing Selenese scripts against a particular browser)
 ```
+## List specs in order they would be run for a given seed
+```bash
+bundle exec rspec --dry-run --seed 12345 -f json | jq -r '.examples[].file_path' | uniq
+```
+
 ## Test ActiveJob retry_on
 ```ruby
 class MyJob < ApplicationJob
