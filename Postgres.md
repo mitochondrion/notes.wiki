@@ -13,6 +13,11 @@ brew services start postgresql
 less /usr/local/var/log/postgres.log
 # Postmaster.pid
 cat /usr/local/var/postgres/postmaster.pid
+
+# Cleanup after crash
+brew services stop postgresql
+rm /usr/local/var/postgres/postmaster.pid
+brew services restart postgresql
 ```
 
 ## Special commands
