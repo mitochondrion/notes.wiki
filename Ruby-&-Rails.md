@@ -29,6 +29,11 @@ config.after_initialize do
 end
 ```
 
+## Clear ActiveJob queue
+```ruby
+Delayed::Job.destroy_all
+```
+
 ## ActiveRecord Queries
 ```ruby
 # Get all Things sorted by creation time
