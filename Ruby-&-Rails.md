@@ -131,6 +131,11 @@ feature 'Foo', type: :request do
   end
 end
 ```
+## Screenshot during test
+```ruby
+timestamp = DateTime.now.strftime("%Y%m%d%H%M%S")
+page.save_screenshot("/tmp/rspec_screenshots/screenshot.#{timestamp}.png", full: true)
+```
 
 # Gems
 ## HTTParty
