@@ -1,5 +1,22 @@
 Generate bookmarklets from javascript using https://bookmarklets.org/maker/ or http://mrcoles.com/bookmarklet/.
 
+# Add to Pocket
+Add current page to Pocket.
+
+#### Bookmarklet:
+```javascript
+javascript:(function(){var url = encodeURIComponent(window.location.href); var pocketUrl = 'https://getpocket.com/save?url=%27%20+%20url;%20window.open(pocketUrl,%20%27_blank%27);})();
+```
+#### Source:
+https://efe.me/posts/2025-03-02-pocket-universal-browser-extension/
+```javascript
+javascript:(function(){
+    var url = encodeURIComponent(window.location.href);
+    var pocketUrl = "https://getpocket.com/save?url=" + url;
+    window.open(pocketUrl, '_blank');
+})();
+```
+
 # Highlight page layout
 Add neon borders to all page elements.
 
