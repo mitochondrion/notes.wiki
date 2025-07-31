@@ -83,7 +83,7 @@ footer {
   }
 ```
 ### Scroll content fade-out
-```
+```html
 <head>
   <style>
     body {
